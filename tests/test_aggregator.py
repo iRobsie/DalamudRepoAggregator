@@ -1,7 +1,5 @@
 
 import datetime as dt
-import gzip
-import http.client
 import json
 from pathlib import Path
 import subprocess
@@ -12,8 +10,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from aggregate import (Fetcher, PinnedHTTPS, atomic, encode, load_manifest, retry_delay,
-                       select, sync, update_source, version)
-from manage import edit, extract, import_sources, load_registry, read_input, registry_lock, resolve
+                       select, sync, version)
+from manage import edit, extract, import_sources, read_input, registry_lock, resolve
 from aggregate import normalize
 
 ONE = "https://one.example/index"
@@ -208,6 +206,15 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(stamp, self.manifest.stat().st_mtime_ns)
         self.assertEqual([item["InternalName"] for item in json.loads(self.manifest.read_bytes())],
                          ["Aye", "Bee"])
+
+    def test_download_count_churn_does_not_publish(self):
+        self.run_sync({ONE: [entry(DownloadCount=10)], TWO: []})
+        result = self.run_sync({ONE: [entry(DownloadCount=11)], TWO: 304})
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["updated"], 0)
+        current = self.run_sync({ONE: [entry(DownloadCount=12, AssemblyVersion="2.0")], TWO: 304})
+        self.assertEqual(current["updated"], 1)
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0]["DownloadCount"], 12)
 
     def test_outages_and_recovery(self):
         self.run_sync({ONE: [entry("A")], TWO: [entry("B"), entry("C"), entry("D")]})

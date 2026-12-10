@@ -364,6 +364,13 @@ def ownership_changed(before, after):
     return a != b or bool(set(hosts_b) - set(hosts_a))
 
 
+def retain_count(entry, previous):
+    if previous and "DownloadCount" in previous and "DownloadCount" in entry:
+        if {**entry, "DownloadCount": previous["DownloadCount"]} == previous:
+            return previous
+    return entry
+
+
 def utc_day():
     return dt.datetime.now(dt.UTC).date().isoformat()
 
@@ -395,6 +402,9 @@ def update_source(url, old, client, today, approve):
             if not approve and any(ownership_changed(previous[k], entries[k])
                                    for k in previous.keys() & entries.keys()):
                 raise ValueError("plugin author or download host changed")
+        if old:
+            entries = {name: retain_count(entry, old["entries"].get(name))
+                       for name, entry in entries.items()}
         snapshot = {"entries": entries, "final": final, "seen": today}
         for key in ("etag", "last-modified"):
             if headers.get(key):
@@ -405,7 +415,8 @@ def update_source(url, old, client, today, approve):
 
 
 def fingerprint(entry):
-    return hashlib.sha256(encode(entry)).hexdigest()
+    return hashlib.sha256(encode({key: value for key, value in entry.items()
+                                  if key != "DownloadCount"})).hexdigest()
 
 
 def select(entries_by_url, registry, previous):
@@ -420,6 +431,7 @@ def select(entries_by_url, registry, previous):
     for name, items in sorted(candidates.items()):
         items.sort(key=lambda pair: (-settings[pair[0]].get("priority", 0), pair[0]))
         by_url = dict(items)
+        hashes = {url: fingerprint(entry) for url, entry in items}
         pin = overrides.get(name)
         trusted = previous.get(name)
         if pin:
@@ -431,15 +443,15 @@ def select(entries_by_url, registry, previous):
         if trusted:
             trusted_url, trusted_hash = trusted
             safe = [(url, entry) for url, entry in items
-                    if url == trusted_url or fingerprint(entry) == trusted_hash]
+                    if url == trusted_url or hashes[url] == trusted_hash]
             if safe:
                 chosen[name] = next((pair for pair in safe if pair[0] == trusted_url), safe[0])
             else:
                 conflicts.append(f"{name}: prior source unavailable; explicit override required")
-            if len(items) > 1 and any(entry != items[0][1] for _, entry in items):
+            if len(set(hashes.values())) > 1:
                 conflicts.append(f"{name}: retained prior source where available")
             continue
-        if all(entry == items[0][1] for _, entry in items):
+        if len(set(hashes.values())) == 1:
             chosen[name] = items[0]
             continue
         # A version number, display author, or shared hosting domain cannot establish ownership.
@@ -488,8 +500,10 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     for name, (url, entry) in previous.items():
         anchors.setdefault(name, [url, fingerprint(entry)])
     chosen, duplicates, conflicts = select(entries, registry, anchors)
-    output = [entry for _, entry in chosen.values()]
-    written = encode(output)
+    output = [retain_count(entry, previous.get(name, (None, None))[1])
+              for name, (_, entry) in chosen.items()]
+    written = (json.dumps(output, ensure_ascii=True, allow_nan=False, sort_keys=True,
+                          indent=2) + "\n").encode()
     if len(written) > MAX_MANIFEST:
         raise ValueError("aggregate exceeded size limit")
     load_manifest(written, "https://raw.githubusercontent.com/", allow_empty=True)
@@ -505,7 +519,7 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         not output and prior and not intentional and (failed or any(entries.values())))
     for message in diagnostics + conflicts:
         print(message)
-    current = {name: entry for name, (_, entry) in chosen.items()}
+    current = {entry["InternalName"].lower(): entry for entry in output}
     report = dict(configured=len(configured), enabled=len(enabled), disabled=len(explicitly_disabled),
                   fetched=counts["fetched"], unchanged=counts["unchanged"], failed=len(enabled)-success,
                   cached=counts["cached"], expired=counts["expired"], invalid=counts["invalid"],
@@ -515,7 +529,7 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
                   removed=len(previous.keys()-current.keys()), published=False, changed=False)
     if not preserve and not dry_run:
         report["changed"] = atomic(manifest_path, written)
-        anchors.update({name: [url, fingerprint(entry)] for name, (url, entry) in chosen.items()})
+        anchors.update({name: [url, fingerprint(current[name])] for name, (url, _) in chosen.items()})
         state_bytes = encode({"sources": snapshots, "selected": {k: v[0] for k, v in chosen.items()},
                               "anchors": anchors, "manifest_sha256": hashlib.sha256(written).hexdigest()})
         atomic(cache_path, state_bytes)
