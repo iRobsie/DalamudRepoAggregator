@@ -1,0 +1,536 @@
+
+import concurrent.futures
+import datetime as dt
+import email.utils
+import http.client
+import hashlib
+import gzip
+import ipaddress
+import math
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import ssl
+import tempfile
+import threading
+import time
+from collections import Counter, defaultdict
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+LIMIT = 8 * 1024 * 1024
+MAX_MANIFEST = 40 * 1024 * 1024
+IDENTITY = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}")
+LINKS = ("DownloadLinkInstall", "DownloadLinkUpdate", "DownloadLinkTesting")
+RETRY = {408, 429, 500, 502, 503, 504}
+
+
+def unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return result
+
+
+def bad_constant(_):
+    raise ValueError("non-finite JSON value")
+
+
+def finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError("non-finite JSON value")
+    return parsed
+
+
+def parse(data):
+    return json.loads(data, object_pairs_hook=unique_keys, parse_constant=bad_constant,
+                      parse_float=finite_float)
+
+
+def read_json(path, default):
+    return parse(path.read_bytes()) if path.exists() else default
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=True, allow_nan=False, sort_keys=True,
+                       separators=(",", ":")) + "\n").encode()
+
+
+def atomic(path, data):
+    if path.exists() and path.read_bytes() == data:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+            stream.close()
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+    return True
+
+
+def public_ip(address):
+    ip = ipaddress.ip_address(address)
+    if getattr(ip, "ipv4_mapped", None):
+        ip = ip.ipv4_mapped
+    return ip.is_global and not (ip.is_multicast or ip.is_reserved or ip.is_site_local
+                                 if ip.version == 6 else ip.is_multicast or ip.is_reserved)
+
+
+def url_parts(url):
+    if len(url) > 4096 or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        raise ValueError("invalid URL characters")
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if (parts.scheme != "https" or not host or parts.username is not None
+            or parts.password is not None or parts.port not in (443, None)):
+        raise ValueError("requires public HTTPS on port 443 without credentials")
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        if (not re.fullmatch(r"[A-Za-z0-9.-]+", host) or "." not in host.rstrip(".")
+                or re.fullmatch(r"(?:0x[0-9a-f]+|[0-9]+)(?:\.(?:0x[0-9a-f]+|[0-9]+))*\.?",
+                                host, re.I)):
+            raise ValueError("invalid public hostname") from None
+        if host.rstrip(".").endswith((".localhost", ".local", ".internal", ".test", ".onion")):
+            raise ValueError("restricted hostname")
+    else:
+        if not public_ip(str(literal)):
+            raise ValueError("restricted address")
+    return parts
+
+
+def normalize(url):
+    p = url_parts(url)
+    host = p.hostname.rstrip(".")
+    path = p.path or "/"
+    segments = path.strip("/").split("/")
+    query = p.query
+    if host == "github.com" and len(segments) >= 5 and segments[2] in ("blob", "raw"):
+        host = "raw.githubusercontent.com"
+        rest = segments[3:]
+        if rest[:2] == ["refs", "heads"]:
+            rest = rest[2:]
+        path = "/" + "/".join(segments[:2] + rest)
+        if query == "raw=true":
+            query = ""
+    elif host == "raw.githubusercontent.com" and segments[2:4] == ["refs", "heads"]:
+        path = "/" + "/".join(segments[:2] + segments[4:])
+    if ":" in host:
+        host = f"[{host}]"
+    return urlunsplit(("https", host, path, query, ""))
+
+
+class PinnedHTTPS(http.client.HTTPSConnection):
+    def connect(self):
+        addresses = socket.getaddrinfo(self.host, 443, type=socket.SOCK_STREAM)
+        if not addresses or any(not public_ip(item[4][0]) for item in addresses):
+            raise ValueError("restricted DNS destination")
+        last = None
+        for family, kind, protocol, _, address in addresses[:4]:
+            stream = socket.socket(family, kind, protocol)
+            try:
+                stream.settimeout(self.timeout)
+                stream.connect(address)
+                self.sock = self._context.wrap_socket(stream, server_hostname=self.host)
+                return
+            except OSError as exc:
+                stream.close()
+                last = exc
+        raise last or OSError("no usable address")
+
+
+def retry_delay(value, attempt, now=None):
+    if value:
+        try:
+            return max(0, int(value))
+        except ValueError:
+            try:
+                target = email.utils.parsedate_to_datetime(value)
+                return max(0, (target - (now or dt.datetime.now(dt.UTC))).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return 2 ** attempt
+
+
+class Fetcher:
+    def __init__(self, per_host=3):
+        self.per_host = per_host
+        self.hosts = {}
+        self.cooldowns = {}
+        self.lock = threading.Lock()
+        self.tls = ssl.create_default_context()
+
+    def get(self, url, previous=None):
+        previous = previous or {}
+        for attempt in range(3):
+            try:
+                status, headers, body, final = self.request(url, previous)
+            except ssl.SSLCertVerificationError:
+                raise ValueError("TLS certificate verification failed") from None
+            except (OSError, http.client.HTTPException):
+                if attempt == 2:
+                    raise ValueError("network failure or timeout") from None
+                time.sleep(2 ** attempt)
+                continue
+            if status not in RETRY:
+                if status not in (200, 304):
+                    raise ValueError(f"HTTP {status}")
+                return status, headers, body, final
+            delay = retry_delay(headers.get("retry-after"), attempt)
+            if status in (429, 503):
+                with self.lock:
+                    host = urlsplit(final).hostname
+                    self.cooldowns[host] = max(self.cooldowns.get(host, 0),
+                                               time.monotonic() + delay)
+            if delay > 15 or attempt == 2:
+                raise ValueError(f"HTTP {status}, retry deferred")
+            time.sleep(delay)
+        raise AssertionError("unreachable")
+
+    def request(self, url, previous):
+        deadline = time.monotonic() + 30
+        for _ in range(6):
+            parts = url_parts(url)
+            host = parts.hostname
+            headers = {"User-Agent": "DalamudRepoAggregator/1", "Accept": "application/json, text/html;q=0.5",
+                       "Accept-Encoding": "identity"}
+            if url == previous.get("final"):
+                for key, field in (("etag", "If-None-Match"), ("last-modified", "If-Modified-Since")):
+                    if previous.get(key):
+                        headers[field] = previous[key]
+            with self.lock:
+                if host not in self.hosts:
+                    self.hosts[host] = threading.BoundedSemaphore(self.per_host)
+                slot = self.hosts[host]
+            with slot:
+                with self.lock:
+                    if self.cooldowns.get(host, 0) > time.monotonic():
+                        raise ValueError("provider retry window in effect")
+                connection = PinnedHTTPS(host, timeout=8, context=self.tls)
+                try:
+                    connection.request("GET", urlunsplit(("", "", parts.path or "/", parts.query, "")),
+                                       headers=headers)
+                    response = connection.getresponse()
+                    fields = {key.lower(): value for key, value in response.getheaders()}
+                    if response.status in (301, 302, 303, 307, 308):
+                        if not fields.get("location"):
+                            raise ValueError("redirect missing location")
+                        url = urljoin(url, fields["location"])
+                        continue
+                    body = bytearray()
+                    if response.status == 200:
+                        while chunk := response.read1(65536):
+                            body.extend(chunk)
+                            if len(body) > LIMIT or time.monotonic() > deadline:
+                                raise ValueError("response exceeded time or size limit")
+                    return response.status, fields, bytes(body), url
+                finally:
+                    connection.close()
+        raise ValueError("redirect limit exceeded")
+
+
+def version(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,10}(?:\.[0-9]{1,10}){1,3}", value):
+        raise ValueError("invalid assembly version")
+    parts = tuple(map(int, value.split(".")))
+    if max(parts) > 2147483647:
+        raise ValueError("assembly version overflow")
+    return parts + (-1,) * (4 - len(parts))
+
+
+def manifest_entry(entry, base):
+    if not isinstance(entry, dict):
+        raise ValueError("plugin entry must be an object")
+    entry = dict(entry)
+    if len(entry) != len({key.casefold() for key in entry}):
+        raise ValueError("ambiguous case-insensitive manifest property")
+    for key in ("Author", "Punchline", "Description", "Changelog", "TestingChangelog",
+                "FeedbackMessage", "_Dip17Channel", "IconUrl", "RepoUrl"):
+        if entry.get(key) is not None and not isinstance(entry[key], str):
+            raise ValueError(f"invalid {key}")
+    for key in ("Tags", "CategoryTags"):
+        if entry.get(key) is not None and (not isinstance(entry[key], list) or
+                                          any(not isinstance(item, str) for item in entry[key])):
+            raise ValueError(f"invalid {key}")
+    for key in ("LoadRequiredState", "LoadPriority", "DownloadCount", "LastUpdate"):
+        if key not in entry:
+            continue
+        value = entry[key]
+        if isinstance(value, str) and re.fullmatch(r"-?[0-9]{1,19}", value):
+            entry[key] = value = int(value)
+        bits = 64 if key in ("DownloadCount", "LastUpdate") else 32
+        if type(value) is not int or not -(2 ** (bits - 1)) <= value < 2 ** (bits - 1):
+            raise ValueError(f"invalid {key}")
+    applicable = entry.get("ApplicableVersion")
+    if applicable is not None and (not isinstance(applicable, str) or
+            not re.fullmatch(r"any|[0-9]{4}(?:\.[0-9]{2}){4}", applicable, re.I)):
+        raise ValueError("invalid ApplicableVersion")
+    name = entry.get("InternalName")
+    if not isinstance(name, str) or not IDENTITY.fullmatch(name) or name.endswith("."):
+        raise ValueError("unsafe InternalName")
+    if name.split(".")[0].upper() in {"CON", "NUL", "PRN", "AUX", *(f"COM{i}" for i in range(1, 10)),
+                                     *(f"LPT{i}" for i in range(1, 10))}:
+        raise ValueError("reserved InternalName")
+    if not isinstance(entry.get("Name"), str) or not entry["Name"].strip():
+        raise ValueError("missing display name")
+    for key in ("IsHide", "IsTestingExclusive", "SupportsProfiles", "CanUnloadAsync",
+                "LoadSync", "AcceptsFeedback"):
+        if key in entry and type(entry[key]) is not bool:
+            raise ValueError(f"invalid {key}")
+    testing_only = entry.get("IsTestingExclusive", False)
+    for key in ("AssemblyVersion", "TestingAssemblyVersion", "MinimumDalamudVersion"):
+        if entry.get(key) is not None:
+            version(entry[key])
+    if not entry.get("AssemblyVersion"):
+        raise ValueError("missing stable version")
+    if testing_only and not entry.get("TestingAssemblyVersion"):
+        raise ValueError("missing testing version")
+    for key in ("DalamudApiLevel", "TestingDalamudApiLevel"):
+        value = entry.get(key)
+        if isinstance(value, str) and re.fullmatch(r"[0-9]{1,10}", value):
+            entry[key] = value = int(value)
+        if key == "DalamudApiLevel" or value is not None:
+            if type(value) is not int or not 0 <= value <= 2147483647:
+                raise ValueError(f"invalid {key}")
+    for key in (*LINKS, "IconUrl", "RepoUrl"):
+        if entry.get(key):
+            if not isinstance(entry[key], str):
+                raise ValueError(f"invalid {key}")
+            absolute = urljoin(base, entry[key])
+            if key in LINKS:
+                url_parts(absolute)
+            entry[key] = absolute
+        elif key in LINKS and entry.get(key) not in ("", None):
+            raise ValueError(f"invalid {key}")
+    if not testing_only and not entry.get("DownloadLinkInstall"):
+        raise ValueError("missing stable download")
+    if entry.get("TestingAssemblyVersion") and not entry.get("DownloadLinkTesting"):
+        raise ValueError("missing testing download")
+    if entry.get("ImageUrls") is not None:
+        images = entry["ImageUrls"]
+        if not isinstance(images, list) or any(not isinstance(item, str) for item in images):
+            raise ValueError("invalid image URLs")
+        entry["ImageUrls"] = [urljoin(base, item) for item in images]
+    return entry
+
+
+def load_manifest(body, base, allow_empty=False):
+    data = parse(body)
+    if isinstance(data, dict):
+        data = next((data[key] for key in ("plugins", "Plugins", "entries") if key in data), None)
+    if not isinstance(data, list) or (not data and not allow_empty):
+        raise ValueError("expected a nonempty plugin array")
+    entries = {}
+    rejected = Counter()
+    for raw in data:
+        try:
+            entry = manifest_entry(raw, base)
+            name = entry["InternalName"].lower()
+            if name in entries and entry != entries[name]:
+                raise ValueError("conflicting identity within upstream")
+            entries[name] = entry
+        except ValueError as exc:
+            rejected[str(exc)] += 1
+    if "conflicting identity within upstream" in rejected or (data and not entries):
+        raise ValueError("upstream has conflicting or no valid entries: " + str(dict(rejected)))
+    return entries, rejected
+
+
+def publisher(url):
+    parts = urlsplit(url)
+    path = parts.path.strip("/").split("/")
+    if parts.hostname in {"github.com", "raw.githubusercontent.com"} and len(path) >= 2:
+        return parts.hostname, tuple(path[:2])
+    if parts.hostname == "puni.sh" and path[:3] == ["api", "plugins", "download"]:
+        return parts.hostname, tuple(path[3:5])
+    return parts.hostname, ()
+
+
+def origin(entry):
+    return (str(entry.get("Author", "")).strip().casefold(),
+            tuple(publisher(entry[field]) for field in LINKS if entry.get(field)))
+
+
+def ownership_changed(before, after):
+    a, hosts_a = origin(before)
+    b, hosts_b = origin(after)
+    return a != b or bool(set(hosts_b) - set(hosts_a))
+
+
+def utc_day():
+    return dt.datetime.now(dt.UTC).date().isoformat()
+
+
+def update_source(url, old, client, today, approve):
+    try:
+        status, headers, body, final = client.get(url, old)
+        if status == 304:
+            if old is None:
+                raise ValueError("unexpected conditional response")
+            return {**old, "seen": today}, "unchanged", Counter(), None
+        if old and publisher(old["final"]) != publisher(final) and not approve:
+            raise ValueError("manifest redirected to a different host")
+        entries, invalid = load_manifest(body, final, allow_empty=True)
+        if old:
+            previous = old["entries"]
+            removed = previous.keys() - entries.keys()
+            if (len(removed) > max(1, len(previous) / 2) or (removed and not entries)) and not approve:
+                fingerprint = hashlib.sha256(encode(sorted(removed))).hexdigest()
+                pending = old.get("pending") or {}
+                if pending.get("fingerprint") != fingerprint or pending.get("day") == today:
+                    pending = pending if pending.get("fingerprint") == fingerprint else {
+                        "fingerprint": fingerprint, "day": today}
+                    held = {key: value for key, value in old.items()
+                            if key not in ("etag", "last-modified")}
+                    return {**held, "pending": pending}, "cached", invalid, "large removal awaiting confirmation"
+            if removed and invalid and not approve:
+                raise ValueError("invalid entries coincided with removals")
+            if not approve and any(ownership_changed(previous[k], entries[k])
+                                   for k in previous.keys() & entries.keys()):
+                raise ValueError("plugin author or download host changed")
+        snapshot = {"entries": entries, "final": final, "seen": today}
+        for key in ("etag", "last-modified"):
+            if headers.get(key):
+                snapshot[key] = headers[key]
+        return snapshot, "fetched", invalid, None
+    except (ValueError, RecursionError) as exc:
+        return old, "cached" if old else "failed", Counter(), str(exc)
+
+
+def fingerprint(entry):
+    return hashlib.sha256(encode(entry)).hexdigest()
+
+
+def select(entries_by_url, registry, previous):
+    candidates = defaultdict(list)
+    for url, entries in entries_by_url.items():
+        for key, entry in entries.items():
+            candidates[key].append((url, entry))
+    settings = {item["url"]: item for item in registry["repositories"]}
+    overrides = {name.lower(): url for name, url in registry.get("overrides", {}).items()}
+    chosen, conflicts = {}, []
+    duplicate = sum(len(items) - 1 for items in candidates.values())
+    for name, items in sorted(candidates.items()):
+        items.sort(key=lambda pair: (-settings[pair[0]].get("priority", 0), pair[0]))
+        by_url = dict(items)
+        pin = overrides.get(name)
+        trusted = previous.get(name)
+        if pin:
+            if pin in by_url:
+                chosen[name] = (pin, by_url[pin])
+            else:
+                conflicts.append(f"{name}: override source unavailable")
+            continue
+        if trusted:
+            trusted_url, trusted_hash = trusted
+            safe = [(url, entry) for url, entry in items
+                    if url == trusted_url or fingerprint(entry) == trusted_hash]
+            if safe:
+                chosen[name] = next((pair for pair in safe if pair[0] == trusted_url), safe[0])
+            else:
+                conflicts.append(f"{name}: prior source unavailable; explicit override required")
+            if len(items) > 1 and any(entry != items[0][1] for _, entry in items):
+                conflicts.append(f"{name}: retained prior source where available")
+            continue
+        if all(entry == items[0][1] for _, entry in items):
+            chosen[name] = items[0]
+            continue
+        # A version number, display author, or shared hosting domain cannot establish ownership.
+        conflicts.append(f"{name}: multiple nonidentical publishers; explicit override required")
+    return chosen, duplicate, conflicts
+
+
+def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=False):
+    started = time.monotonic()
+    today = today or utc_day()
+    cache_path = root / ".state" / "snapshots.json"
+    manifest_path = root / "pluginmaster.json"
+    fallback = root / ".github" / "publication-state.json.gz"
+    state = read_json(cache_path, None)
+    if state is None or (state.get("manifest_sha256") and manifest_path.exists() and
+                         state["manifest_sha256"] != hashlib.sha256(manifest_path.read_bytes()).hexdigest()):
+        state = parse(gzip.decompress(fallback.read_bytes())) if fallback.exists() else {}
+    cached = state.get("sources", {})
+    prior = read_json(manifest_path, [])
+    if prior and not state.get("selected"):
+        raise ValueError("published manifest exists without source state; restore state before syncing")
+    previous = {item["InternalName"].lower(): (state["selected"].get(item["InternalName"].lower()), item)
+                for item in prior}
+    enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
+    snapshots, entries = {}, {}
+    counts, diagnostics = Counter(), []
+
+    def update(url):
+        return update_source(url, cached.get(url), client, today, approve)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for url, (snapshot, status, invalid, error) in zip(enabled, pool.map(update, enabled)):
+            counts[status] += 1
+            counts["invalid"] += sum(invalid.values())
+            if error or invalid:
+                diagnostics.append(f"{url}: {error or 'invalid entries skipped'}; {dict(invalid)}")
+            if snapshot:
+                snapshots[url] = snapshot
+                age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(snapshot["seen"])).days
+                if age <= 7:
+                    entries[url] = snapshot["entries"]
+                else:
+                    diagnostics.append(f"{url}: expired snapshot excluded")
+                    counts["expired"] += 1
+    anchors = state.get("anchors", {})
+    for name, (url, entry) in previous.items():
+        anchors.setdefault(name, [url, fingerprint(entry)])
+    chosen, duplicates, conflicts = select(entries, registry, anchors)
+    output = [entry for _, entry in chosen.values()]
+    written = encode(output)
+    if len(written) > MAX_MANIFEST:
+        raise ValueError("aggregate exceeded size limit")
+    load_manifest(written, "https://raw.githubusercontent.com/", allow_empty=True)
+    success = counts["fetched"] + counts["unchanged"]
+    configured = {item["url"] for item in registry["repositories"]}
+    explicitly_disabled = {item["url"] for item in registry["repositories"] if not item.get("enabled", True)}
+    intentional = not enabled or (bool(prior) and all(previous[name][0] not in enabled for name in previous))
+    failed = len(enabled) > success
+    unintended_removals = set(previous) - set(chosen)
+    unintended_removals = {key for key in unintended_removals if previous[key][0] in enabled}
+    preserve = (bool(enabled) and not success and not intentional) or (
+        failed and prior and len(unintended_removals) > len(prior) / 3) or (
+        not output and prior and not intentional and (failed or any(entries.values())))
+    for message in diagnostics + conflicts:
+        print(message)
+    current = {name: entry for name, (_, entry) in chosen.items()}
+    report = dict(configured=len(configured), enabled=len(enabled), disabled=len(explicitly_disabled),
+                  fetched=counts["fetched"], unchanged=counts["unchanged"], failed=len(enabled)-success,
+                  cached=counts["cached"], expired=counts["expired"], invalid=counts["invalid"],
+                  discovered=sum(map(len, entries.values())), unique=len(chosen), duplicates=duplicates,
+                  conflicts=len(conflicts), added=len(current.keys()-previous.keys()),
+                  updated=sum(current[k] != previous[k][1] for k in current.keys() & previous.keys()),
+                  removed=len(previous.keys()-current.keys()), published=False, changed=False)
+    if not preserve and not dry_run:
+        report["changed"] = atomic(manifest_path, written)
+        anchors.update({name: [url, fingerprint(entry)] for name, (url, entry) in chosen.items()})
+        state_bytes = encode({"sources": snapshots, "selected": {k: v[0] for k, v in chosen.items()},
+                              "anchors": anchors, "manifest_sha256": hashlib.sha256(written).hexdigest()})
+        atomic(cache_path, state_bytes)
+        if report["changed"] or not fallback.exists():
+            atomic(fallback, gzip.compress(state_bytes, mtime=0))
+        report["published"] = True
+    report["seconds"] = round(time.monotonic()-started, 2)
+    print(json.dumps(report, sort_keys=True))
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as stream:
+            stream.write("### Synchronization\n\n" + "\n".join(
+                f"- {key}: {value}" for key, value in report.items()) + "\n")
+    if preserve:
+        if not dry_run and state and snapshots:
+            atomic(cache_path, encode({**state, "sources": {**cached, **snapshots}}))
+        raise ValueError("publication held to preserve last-known-good manifest")
+    return report

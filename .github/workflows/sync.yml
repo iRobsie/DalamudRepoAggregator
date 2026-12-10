@@ -1,0 +1,92 @@
+name: Synchronize plugin index
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - repositories.json
+      - scripts/**
+      - tests/**
+      - .github/workflows/**
+  workflow_call:
+    inputs:
+      operation:
+        type: string
+        default: sync
+      repositories:
+        type: string
+        default: ''
+      dry_run:
+        type: boolean
+        default: false
+      approve_changes:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-dalamud-index
+      queue: max
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        id: state
+        with:
+          path: .state/snapshots.json
+          key: snapshots-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: snapshots-v1-
+      - name: Manage and synchronize
+        id: sync
+        shell: bash
+        env:
+          OPERATION: ${{ inputs.operation || 'sync' }}
+          REPOSITORIES: ${{ inputs.repositories }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          APPROVE: ${{ inputs.approve_changes }}
+        run: |
+          before=$(sha256sum .state/snapshots.json 2>/dev/null || true)
+          args=()
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          if [[ "$APPROVE" == true ]]; then args+=(--approve-changes); fi
+          status=0
+          printf '%s' "$REPOSITORIES" | python scripts/manage.py "$OPERATION" --stdin "${args[@]}" || status=$?
+          after=$(sha256sum .state/snapshots.json 2>/dev/null || true)
+          if [[ -n "$after" && "$before" != "$after" ]]; then echo 'cache_changed=true' >> "$GITHUB_OUTPUT"; fi
+          exit "$status"
+      - name: Publish changed index and registry
+        if: inputs.operation != 'validate' && inputs.operation != 'discover' && !inputs.dry_run
+        shell: bash
+        run: |
+          git add -- repositories.json pluginmaster.json .github/publication-state.json.gz
+          if git diff --cached --quiet; then
+            echo 'Publication unchanged.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: synchronize Dalamud plugin index'
+          git push origin HEAD:refs/heads/main
+          echo 'Publication pushed to main.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        if: '!cancelled() && steps.sync.outputs.cache_changed == ''true'''
+        with:
+          path: .state/snapshots.json
+          key: snapshots-v1-${{ github.run_id }}-${{ github.run_attempt }}

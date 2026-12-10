@@ -1,0 +1,68 @@
+{
+  "repositories": [
+    {
+      "url": "https://love.puni.sh/ment.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json"
+    },
+    {
+      "url": "https://puni.sh/api/repository/kawaii"
+    },
+    {
+      "url": "https://puni.sh/api/repository/taurenkey"
+    },
+    {
+      "url": "https://puni.sh/api/repository/veyn"
+    },
+    {
+      "url": "https://puni.sh/api/repository/croizat"
+    },
+    {
+      "url": "https://puni.sh/api/repository/ice"
+    },
+    {
+      "url": "https://puni.sh/api/repository/jukka"
+    },
+    {
+      "url": "https://puni.sh/api/repository/erdelf"
+    },
+    {
+      "url": "https://puni.sh/api/repository/sourpuh"
+    },
+    {
+      "url": "https://puni.sh/api/repository/knightmore"
+    },
+    {
+      "url": "https://puni.sh/api/repository/wah"
+    },
+    {
+      "url": "https://puni.sh/api/repository/det"
+    },
+    {
+      "url": "https://puni.sh/api/repository/gid"
+    },
+    {
+      "url": "https://puni.sh/api/repository/kage"
+    },
+    {
+      "url": "https://puni.sh/api/repository/vera"
+    },
+    {
+      "url": "https://puni.sh/api/repository/asuna"
+    },
+    {
+      "url": "https://puni.sh/api/repository/boxu"
+    },
+    {
+      "url": "https://ffxiv.ohkannaduh.com/plugins.json"
+    },
+    {
+      "url": "https://puni.sh/api/repository/nexai"
+    },
+    {
+      "url": "https://puni.sh/api/repository/abe"
+    }
+  ],
+  "overrides": {}
+}

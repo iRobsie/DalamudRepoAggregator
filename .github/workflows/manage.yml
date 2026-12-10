@@ -1,0 +1,32 @@
+name: Manage upstream repositories
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Registry operation
+        type: choice
+        required: true
+        options: [add, import, remove, disable, enable, validate, sync, discover]
+      repositories:
+        description: Paste repository URLs or text containing them
+        type: string
+      dry_run:
+        description: Preview only
+        type: boolean
+        default: false
+      approve_changes:
+        description: Accept reviewed upstream ownership or removal changes
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  manage:
+    uses: ./.github/workflows/sync.yml
+    with:
+      operation: ${{ inputs.operation }}
+      repositories: ${{ inputs.repositories }}
+      dry_run: ${{ inputs.dry_run }}
+      approve_changes: ${{ inputs.approve_changes }}
