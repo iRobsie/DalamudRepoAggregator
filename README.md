@@ -2,7 +2,7 @@
 
 **Dalamud manifest:** [pluginmaster.json](https://raw.githubusercontent.com/iRobsie/DalamudRepoAggregator/main/pluginmaster.json)
 
-This index combines public third-party manifests and retains the original authors, release channels, and download URLs. Dalamud downloads packages from the publishers. No local service is required.
+I made this because I wanted to be lazy and add one URL in Dalamud instead of a million different repositories. I maintain this index. The upstream plugins and repositories belong to their respective developers, and Dalamud still downloads each plugin from its publisher.
 
 ## Install and migrate
 
