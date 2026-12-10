@@ -38,7 +38,7 @@
     },
     {
       "url": "https://puni.sh/api/repository/det",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://puni.sh/api/repository/gid"
