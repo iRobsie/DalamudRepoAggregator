@@ -6,8 +6,15 @@ I made this because I wanted to be lazy and add one URL in Dalamud instead of a 
 
 Add it under `/xlsettings → Experimental → Custom Plugin Repositories`. Keep the original repos enabled for plugins you already installed until you've verified a reinstall from the aggregate. Dalamud ties updates to the URL each plugin was installed from.
 
-## Credits
+## Sources and credits
 
-Thanks to [goatcorp and the Dalamud contributors](https://github.com/goatcorp/Dalamud), [Puni.sh](https://puni.sh/), [NightmareXIV](https://github.com/NightmareXIV), [OhKannaDuh](https://github.com/OhKannaDuh), and all the plugin authors and maintainers behind the [upstream repos](repositories.json).
+Thanks to [goatcorp and the Dalamud contributors](https://github.com/goatcorp/Dalamud), [Puni.sh](https://puni.sh/), [NightmareXIV](https://github.com/NightmareXIV), [OhKannaDuh](https://github.com/OhKannaDuh), and all the authors and maintainers behind the [upstream feeds](repositories.json).
 
-I maintain the index. The plugins and upstream repos belong to their respective creators, and downloads come directly from their publishers.
+The index also includes selected plugins from:
+
+- [Sea of Stars](https://github.com/Ottermandias/SeaOfStars) and the maintainers of Penumbra, Glamourer, Customize+, Simple Heels, Heliosphere, Brio, and Moodles.
+- [UnknownX7](https://github.com/UnknownX7/DalamudPluginRepo) for Cammy, NoClippy, and ReAction.
+- [FFXIV Combat Reborn](https://github.com/FFXIV-CombatReborn/CombatRebornRepo) for BossMod Reborn, GatherBuddy Reborn, Passport Checker Reborn, and Rotation Solver Reborn.
+- [anomalousgamer and contributors](https://github.com/anomalousgamer/FriendLoginNotifier) for Friend Activity, and [monstersghost and contributors](https://github.com/monstersghost/PenumbraOrganizerPlugin) for Penumbra Organizer.
+
+An optional per-feed `include` list in the registry limits what this index publishes from that feed. I maintain the index, not the plugins. The plugins belong to their respective creators; the index links to upstream downloads and does not host or modify their packages.

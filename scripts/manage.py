@@ -45,6 +45,13 @@ def load_registry(root):
             raise ValueError("duplicate configured source")
         if type(item.get("enabled", True)) is not bool or type(item.get("priority", 0)) is not int:
             raise ValueError("invalid repository settings")
+        if "include" in item:
+            only = item["include"]
+            if (not isinstance(only, list) or not only
+                    or any(not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", name)
+                           for name in only)
+                    or len({name.lower() for name in only}) != len(only)):
+                raise ValueError("invalid repository include list")
         known.add(item["url"])
     for name, url in registry.get("overrides", {}).items():
         if not name or source_url(url) not in known:

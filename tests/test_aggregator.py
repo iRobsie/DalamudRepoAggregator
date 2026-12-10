@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from aggregate import (Fetcher, PinnedHTTPS, atomic, encode, load_manifest, retry_delay,
                        select, sync, version)
-from manage import edit, extract, import_sources, read_input, registry_lock, resolve
+from manage import edit, extract, import_sources, load_registry, read_input, registry_lock, resolve
 from aggregate import normalize
 
 ONE = "https://one.example/index"
@@ -57,6 +57,30 @@ class ManifestTests(unittest.TestCase):
                 self.assertEqual(got["FutureField"], {"example": True})
                 self.assertFalse(invalid)
 
+    def test_legacy_flags_are_normalized_without_truthiness(self):
+        rows = [
+            entry("Stable", IsHide="False", IsTestingExclusive="FALSE"),
+            entry("Testing", IsTestingExclusive="True", TestingAssemblyVersion="1.10",
+                  DownloadLinkTesting="/test.zip"),
+            entry("Malformed", IsHide="0"),
+            entry("OtherFlag", LoadSync="False"),
+        ]
+        got, invalid = load_manifest(encode(rows), ONE)
+        self.assertIs(got["stable"]["IsHide"], False)
+        self.assertIs(got["stable"]["IsTestingExclusive"], False)
+        self.assertIs(got["testing"]["IsTestingExclusive"], True)
+        self.assertEqual(sum(invalid.values()), 2)
+
+    def test_source_include_does_not_claim_excluded_identities(self):
+        cfg = registry(ONE, TWO)
+        cfg["repositories"][0]["include"] = ["Wanted"]
+        manifests = {ONE: {"wanted": entry("Wanted"), "excluded": entry("Excluded")},
+                     TWO: {"excluded": entry("Excluded", Author="Other")}}
+        chosen, duplicates, conflicts = select(manifests, cfg, {})
+        self.assertEqual({name: result[0] for name, result in chosen.items()},
+                         {"wanted": ONE, "excluded": TWO})
+        self.assertEqual((duplicates, conflicts), (0, []))
+
     def test_version_matches_numeric_order(self):
         self.assertGreater(version("1.10"), version("1.9"))
         self.assertGreater(version("1.2.0.0"), version("1.2"))
@@ -88,6 +112,15 @@ class ManifestTests(unittest.TestCase):
 
 
 class ImportTests(unittest.TestCase):
+    def test_invalid_source_include_lists(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for only in ([], None, "Example", ["Example", "example"], ["../x"], [7]):
+                with self.subTest(only=only), self.assertRaisesRegex(ValueError, "include"):
+                    (root / "repositories.json").write_bytes(encode(
+                        {"repositories": [{"url": ONE, "include": only}]}))
+                    load_registry(root)
+
     def test_formats(self):
         for sample in (ONE, f"random {ONE}, {TWO}!", f"[first]({ONE})\n<{TWO}>",
                        json.dumps({"PluginRepos": [{"Url": ONE}]}), f'<a href="{ONE}">repo</a>'):

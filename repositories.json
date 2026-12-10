@@ -63,6 +63,47 @@
     },
     {
       "url": "https://puni.sh/api/repository/abe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Ottermandias/SeaOfStars/main/repo.json",
+      "include": [
+        "Penumbra",
+        "Glamourer",
+        "CustomizePlus",
+        "SimpleHeels",
+        "heliosphere-plugin",
+        "Brio",
+        "Moodles"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/UnknownX7/DalamudPluginRepo/master/pluginmaster.json",
+      "include": [
+        "Cammy",
+        "NoClippy",
+        "ReAction"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+      "include": [
+        "BossModReborn",
+        "GatherBuddyReborn",
+        "PassportCheckerReborn",
+        "RotationSolver"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anomalousgamer/FriendLoginNotifier/master/repo.json",
+      "include": [
+        "FriendLoginNotifier"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/monstersghost/PenumbraOrganizerPlugin/main/repo.json",
+      "include": [
+        "PenumbraOrganizer.Plugin"
+      ]
     }
   ],
   "overrides": {}

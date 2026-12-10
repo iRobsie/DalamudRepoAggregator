@@ -282,6 +282,10 @@ def manifest_entry(entry, base):
         raise ValueError("missing display name")
     for key in ("IsHide", "IsTestingExclusive", "SupportsProfiles", "CanUnloadAsync",
                 "LoadSync", "AcceptsFeedback"):
+        value = entry.get(key)
+        if key in ("IsHide", "IsTestingExclusive") and isinstance(value, str):
+            if value.casefold() in {"true", "false"}:
+                entry[key] = value.casefold() == "true"
         if key in entry and type(entry[key]) is not bool:
             raise ValueError(f"invalid {key}")
     testing_only = entry.get("IsTestingExclusive", False)
@@ -421,10 +425,13 @@ def fingerprint(entry):
 
 def select(entries_by_url, registry, previous):
     candidates = defaultdict(list)
-    for url, entries in entries_by_url.items():
-        for key, entry in entries.items():
-            candidates[key].append((url, entry))
     settings = {item["url"]: item for item in registry["repositories"]}
+    for url, entries in entries_by_url.items():
+        only = settings[url].get("include")
+        allowed = None if only is None else {name.lower() for name in only}
+        for key, entry in entries.items():
+            if allowed is None or key in allowed:
+                candidates[key].append((url, entry))
     overrides = {name.lower(): url for name, url in registry.get("overrides", {}).items()}
     chosen, conflicts = {}, []
     duplicate = sum(len(items) - 1 for items in candidates.values())
