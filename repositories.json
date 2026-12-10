@@ -37,7 +37,8 @@
       "url": "https://puni.sh/api/repository/wah"
     },
     {
-      "url": "https://puni.sh/api/repository/det"
+      "url": "https://puni.sh/api/repository/det",
+      "enabled": false
     },
     {
       "url": "https://puni.sh/api/repository/gid"
