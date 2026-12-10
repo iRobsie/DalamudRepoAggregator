@@ -196,9 +196,9 @@
     "Changelog": "- Added \"Don't disable other plugins during Multi Mode\" checkbox",
     "DalamudApiLevel": 15,
     "Description": "Collect and assign ventures to your retainers from the comfort of your bed.",
-    "DownloadCount": 2873966,
+    "DownloadCount": 2875611,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.31/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.29/install/testing.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.32/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.31/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/24",
     "InternalName": "AutoRetainer",
@@ -207,7 +207,7 @@
     "Punchline": "Collect and assign ventures to your retainers from the comfort of your bed.",
     "RepoUrl": "https://github.com/PunishXIV/AutoRetainer",
     "Tags": [],
-    "TestingAssemblyVersion": "4.6.2.29",
+    "TestingAssemblyVersion": "4.6.2.32",
     "TestingDalamudApiLevel": 15
   },
   {
@@ -1774,9 +1774,9 @@
     "Changelog": "- Fix seasonal ipc trying to do completed seasonal quests - Kage",
     "DalamudApiLevel": 15,
     "Description": "A small quest helper plugin designed to automatically do your quests for you where possible. Utilizes navmesh to automatically travel to all quest waypoints and (attempts to) complete all steps along the way (excluding dungeons, single-player duties and combat).\n\nNot all quests are supported.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream",
-    "DownloadCount": 2664018,
+    "DownloadCount": 2664247,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/94/Questionable/versions/15.756.3.64/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/94/Questionable/versions/16.0.0.29/install/testing.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/94/Questionable/versions/16.0.0.30/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/94/Questionable/versions/15.756.3.64/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/94",
     "InternalName": "Questionable",
@@ -1790,7 +1790,7 @@
       "qol",
       "utility"
     ],
-    "TestingAssemblyVersion": "16.0.0.29",
+    "TestingAssemblyVersion": "16.0.0.30",
     "TestingDalamudApiLevel": 15
   },
   {
