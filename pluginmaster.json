@@ -1,6 +1,26 @@
 [
   {
     "ApplicableVersion": "any",
+    "AssemblyVersion": "2.10.3.3",
+    "Author": "Mora",
+    "DalamudApiLevel": 15,
+    "Description": "This plugin allows you and your friends to control each other, and optionally allows even more control utilizing glamourer & mare",
+    "DownloadLinkInstall": "https://github.com/aetherremote/AetherRemote/releases/download/2.10.3.3/latest.zip",
+    "DownloadLinkTesting": "https://github.com/aetherremote/AetherRemote/releases/download/2.10.3.3/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/aetherremote/AetherRemote/releases/download/2.10.3.3/latest.zip",
+    "IconUrl": "https://raw.githubusercontent.com/aetherremote/AetherRemote/main/Images/icon.jpg",
+    "InternalName": "AetherRemoteClient",
+    "LoadPriority": 0,
+    "Name": "Aether Remote",
+    "Punchline": "Control other player's speech, emotes, and appearance.",
+    "RepoUrl": "https://github.com/aetherremote/AetherRemote",
+    "Tags": [
+      "chat",
+      "customization"
+    ]
+  },
+  {
+    "ApplicableVersion": "any",
     "AssemblyVersion": "2.1.0.11",
     "Author": "NightmareXIV",
     "Changelog": "- 7.5",
@@ -411,6 +431,32 @@
     ]
   },
   {
+    "AcceptsFeedback": true,
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "2.4.0.3",
+    "Author": "Aspher0",
+    "CanUnloadAsync": false,
+    "DalamudApiLevel": 15,
+    "Description": "A simple plugin that lets you play any game emote, whether you unlocked it or not.\nJust type the emote command as you would normally.\nWorks with custom animations and usable on Sync Services.",
+    "DownloadLinkInstall": "https://github.com/Aspher0/BypassEmote/releases/download/v2.4.0.3/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Aspher0/BypassEmote/releases/download/v2.4.0.3/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Aspher0/BypassEmote/releases/download/v2.4.0.3/latest.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Aspher0/BypassEmote/main/Data/BypassEmote_LOGO.png",
+    "InternalName": "BypassEmote",
+    "LoadPriority": 0,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "Name": "Bypass Emote",
+    "Punchline": "Lets you play any emote, without restriction.",
+    "Tags": [
+      "emotes",
+      "unlocked",
+      "bypass",
+      "animations",
+      "sync"
+    ]
+  },
+  {
     "ApplicableVersion": "any",
     "AssemblyVersion": "2.1.1.2",
     "Author": "UnknownX",
@@ -468,6 +514,31 @@
   },
   {
     "ApplicableVersion": "any",
+    "AssemblyVersion": "5.0.2.0",
+    "Author": "Serifine",
+    "DalamudApiLevel": 15,
+    "Description": "Chat Tools was developed to cut through the cluttered chat that can happen at large RP events, or in crowded environments.\n\nJust some of the things you can do with Chat Tools is:\n- Filter messages in crowded environments\n- Set up windows to watch specific characters of your choice\n- Set up windows to watch for messages from a group of characters\n- Quickly scan what your selected or hovered targets have said\n- Search through your message history\n- Preserve messages on logout",
+    "DownloadCount": 10236,
+    "DownloadLinkInstall": "https://github.com/serifine/XIV-Chat-Tools/releases/download/5.0.2/ChatTools.zip",
+    "DownloadLinkTesting": "https://github.com/serifine/XIV-Chat-Tools/releases/download/5.0.2/ChatTools.zip",
+    "DownloadLinkUpdate": "https://github.com/serifine/XIV-Chat-Tools/releases/download/5.0.2/ChatTools.zip",
+    "IconUrl": "https://raw.githubusercontent.com/serifine/XIV-Chat-Tools/main/ChatTools/images/icon.png",
+    "InternalName": "ChatTools",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1777573804615,
+    "Name": "Chat Tools",
+    "Punchline": "Filter messages in crowded environments, bringing some sanity back to RP.",
+    "RepoUrl": "https://github.com/serifine/XIV-Chat-Tools",
+    "Tags": [
+      "Social",
+      "UI",
+      "Chat",
+      "RP"
+    ]
+  },
+  {
+    "ApplicableVersion": "any",
     "AssemblyVersion": "1.0.2.7",
     "Author": "Ice",
     "Changelog": "- Added the options to self repair, as well as use stylist to equip gear before initiating a gathering leve\n    - These should help with anyone who is actually using these to level (could be passively, could actually be full steam, good for you guys tho)\n- Some general code optimizations (should no longer cause a massive hitch upon loading. . . icons should also not freak out)\n- Fixed some save issues as well where it couldn't possibly save at times. ",
@@ -509,6 +580,26 @@
       "gold saucer",
       "race",
       "mgp"
+    ]
+  },
+  {
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "0.0.3.1",
+    "Author": "xan_0",
+    "Changelog": "",
+    "DalamudApiLevel": 15,
+    "Description": "Auto melds your gear",
+    "DownloadCount": 6958,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/69/CopeSeetheMeld/versions/0.0.3.1/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/69/CopeSeetheMeld/versions/0.0.3.1/update/latest.zip",
+    "InternalName": "CopeSeetheMeld",
+    "LastUpdate": 1783019821,
+    "Name": "Cope, Seethe, Meld",
+    "Punchline": "Why would you make a plugin for something you do once or twice an expansion?",
+    "RepoUrl": "https://github.com/xanunderscore/CopeSeetheMeld",
+    "Tags": [
+      "melding",
+      "automation"
     ]
   },
   {
@@ -708,6 +799,33 @@
   },
   {
     "ApplicableVersion": "any",
+    "AssemblyVersion": "2.5.3.0",
+    "Author": "Aireil",
+    "Changelog": "-2.5.3.0\n    Update the default layout.\n-2.5.2.1\n    Update unreal in the default layout (by NicolasJOnGithub).\n-2.5.2.0\n    Enable context menus on Chat 2.\n-2.5.1.3\n    Fix resizing not properly working on fixed window size.\n-2.5.1.2\n    Fix player name parsing on CN version.\n-2.5.1.1\n    Fix clipboard search not working due to Dalamud-related changes.\n-2.5.1.0\n    Add support for CN client. Thank you to Nukoooo for the changes and for having supported it since 2022.\n-2.5.0.1\n    Update for 7.5 patch.",
+    "DalamudApiLevel": 15,
+    "Description": "View FF Logs ranking percentiles in-game. Add a context menu to open someone's logs. Layout, style, stats, default metric, and more are all customizable in the settings.",
+    "DownloadCount": 0,
+    "DownloadLinkInstall": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip",
+    "IconUrl": "https://github.com/Aireil/FFLogsViewer/raw/master/res/icon.png",
+    "ImageUrls": [
+      "https://github.com/Aireil/FFLogsViewer/raw/master/res/image1.png",
+      "https://github.com/Aireil/FFLogsViewer/raw/master/res/image2.png"
+    ],
+    "InternalName": "FFLogsViewer",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1780391324,
+    "Name": "FF Logs Viewer",
+    "Punchline": "View FF Logs ranking percentiles in-game.",
+    "RepoUrl": "https://github.com/Aireil/FFLogsViewer",
+    "Tags": [
+      "FFLogs"
+    ]
+  },
+  {
+    "ApplicableVersion": "any",
     "AssemblyVersion": "0.0.0.4",
     "Author": "sourpuh",
     "Changelog": "hyperspin! Spin speeds can now go up to 10x which is way higher than other people can even see.",
@@ -775,20 +893,20 @@
   {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
-    "AssemblyVersion": "7.5.8.16",
+    "AssemblyVersion": "7.5.8.18",
     "Author": "The Combat Reborn Team",
     "CanUnloadAsync": false,
     "CategoryTags": [
       "Jobs",
       "Utility"
     ],
-    "Changelog": "## What's Changed\r\n* Hotifx for dark matter and certain vendor behaviour by @LTS-FFXIV in https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/pull/694\r\n\r\n\r\n**Full Changelog**: https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/compare/7.5.8.15...7.5.8.16",
+    "Changelog": "**Full Changelog**: https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/compare/7.5.8.17...7.5.8.18",
     "DalamudApiLevel": 15,
     "Description": "Adds commands that find gathering nodes, fish and their locations by item name, and a UI that tracks special uptimes and weather. It can also gather the items on your lists automatically when those conditions are met. Automated gathering requires vnavmesh.",
-    "DownloadCount": 1243614,
-    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/7.5.8.16/GatherbuddyReborn.zip",
+    "DownloadCount": 1246069,
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/7.5.8.18/latest.zip",
     "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/7.5.8.2/GatherbuddyReborn.zip",
-    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/7.5.8.16/GatherbuddyReborn.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/7.5.8.18/latest.zip",
     "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/GBR_Icon.png",
     "InternalName": "GatherBuddyReborn",
     "IsTestingExclusive": false,
@@ -935,6 +1053,38 @@
     "Tags": [
       "glamour"
     ]
+  },
+  {
+    "AcceptsFeedback": true,
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "0.1.861",
+    "Author": "CandyApple",
+    "CanUnloadAsync": false,
+    "DalamudApiLevel": 15,
+    "Description": "18+ only.\n\nHold your grab key (Alt) and click a character's body: a quick click slaps, holding grabs and pulls - your character reaches out with a hand, and it all jiggles back when you let go.\n\n- Group grab (Ctrl): both cheeks or both breasts at once.\n- Hand lock (L): your hands keep holding after you let go of the mouse.\n- Up / down mirror (.): group grabs move one side up, the other down.\n- Hold someone's hand and walk off: they walk with you, NPCs included.\n- Leashes (/slappy leash): leashes, chains, retractables, handcuffs and more - on NPCs, your own minion, or pairs who accept.\n\nSync: pair with friends using sync codes and you see each other's grabs and leashes. Holding hands, you really walk together - whoever moves last leads. Pairs are asked first before hand holding or being leashed, unless you chose to always allow them.\n\nSettings: /slappy",
+    "DownloadCount": 12478,
+    "DownloadLinkInstall": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
+    "DownloadLinkTesting": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
+    "InternalName": "GrabbySlappy",
+    "IsTestingExclusive": false,
+    "LastUpdate": 1796873412,
+    "LoadPriority": 0,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "Name": "Slappy & Grabby",
+    "Punchline": "Grab, slap, hold hands and leash characters - with your own hands, synced with your pairs (18+)",
+    "RepoUrl": "https://github.com/CandyAppleUwU/SlappyGrabby",
+    "Tags": [
+      "physics",
+      "jiggle",
+      "fun",
+      "hands",
+      "sync",
+      "leash",
+      "nsfw"
+    ],
+    "TestingAssemblyVersion": "0.1.861"
   },
   {
     "ApplicableVersion": "any",
@@ -1238,6 +1388,54 @@
   },
   {
     "ApplicableVersion": "any",
+    "AssemblyVersion": "3.3.3.0",
+    "Author": "Lightless Team",
+    "DalamudApiLevel": 15,
+    "Description": "This plugin will synchronize your Penumbra mods and current Glamourer state with other paired clients automatically.",
+    "DownloadLinkInstall": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/3.3.3.0/LightlessClient.zip",
+    "DownloadLinkTesting": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/testing/LightlessClient.zip",
+    "DownloadLinkUpdate": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/3.3.3.0/LightlessClient.zip",
+    "IconUrl": "https://git.lightless-sync.org/Lightless-Sync/LightlessSync/raw/branch/main/LightlessSync/icon.png",
+    "InternalName": "LightlessSync",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LoadPriority": 0,
+    "Name": "Lightless Sync",
+    "Punchline": "Let others see you as you see yourself.",
+    "RepoUrl": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient",
+    "Tags": [
+      "customization",
+      "sync"
+    ],
+    "TestingAssemblyVersion": "3.3.3.5",
+    "TestingDalamudApiLevel": 15
+  },
+  {
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "1.15.3.0",
+    "Author": "Huggingway",
+    "CanUnloadAsync": true,
+    "DalamudApiLevel": 15,
+    "Description": "This plugin will synchronize your Penumbra mods and current Glamourer state with other paired clients automatically.",
+    "DownloadLinkInstall": "https://plugin.lop-sync.com/download/LoporritSync-v1.15.3.0.zip",
+    "DownloadLinkTesting": "https://plugin.lop-sync.com/download/LoporritSync-v1.15.3.0.zip",
+    "DownloadLinkUpdate": "https://plugin.lop-sync.com/download/LoporritSync-v1.15.3.0.zip",
+    "IconUrl": "https://plugin.lop-sync.com/images/icon.png",
+    "InternalName": "LoporritSync",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LoadPriority": 0,
+    "Name": "Loporrit Sync",
+    "Punchline": "Social modding for everyone!",
+    "RepoUrl": "https://github.com/loporrit/MareClient",
+    "Tags": [
+      "customization"
+    ],
+    "TestingAssemblyVersion": "1.15.3.0",
+    "TestingDalamudApiLevel": 15
+  },
+  {
+    "ApplicableVersion": "any",
     "AssemblyVersion": "1.0.0.23",
     "Author": "Knightmore",
     "Changelog": "- Added IPC support for finding and routing to reachable menders.\n- Improved approaches to scripted aethernet shards.\n- Improved diagnostics for untargetable objects.",
@@ -1256,6 +1454,29 @@
       "navigation",
       "routing",
       "smartnav"
+    ]
+  },
+  {
+    "AcceptsFeedback": true,
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "1.15.6.4",
+    "Author": "The PlayerSync Team",
+    "CanUnloadAsync": false,
+    "DalamudApiLevel": 15,
+    "Description": "This plugin will synchronize your Penumbra mods and current Glamourer state with other paired clients automatically.",
+    "DownloadLinkInstall": "https://delivery-enam.playersync.io/download/plugin/install.zip",
+    "DownloadLinkTesting": "https://delivery-enam.playersync.io/download/plugin/testing.zip",
+    "DownloadLinkUpdate": "https://delivery-enam.playersync.io/download/plugin/update.zip",
+    "IconUrl": "https://maresempiterne.io/download/plugin/icon.png",
+    "InternalName": "MareSempiterne",
+    "LoadPriority": 0,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "Name": "PlayerSync",
+    "Punchline": "Let others see you as you see yourself.",
+    "RepoUrl": "",
+    "Tags": [
+      "customization"
     ]
   },
   {
@@ -1717,6 +1938,36 @@
   },
   {
     "ApplicableVersion": "any",
+    "AssemblyVersion": "2.2.5.0",
+    "Author": "Cordelia",
+    "DalamudApiLevel": 15,
+    "Description": "GagSpeak 2.0 Release. 20+ Modules, 100+ Features, 50+ Configurations. No Paywalls!",
+    "DownloadCount": 90860,
+    "DownloadLinkInstall": "https://files.kinkporium.studio/releases/gagspeak/2.2.5.0.zip",
+    "DownloadLinkTesting": "https://files.kinkporium.studio/releases/gagspeak/2.2.5.0.zip",
+    "DownloadLinkUpdate": "https://files.kinkporium.studio/releases/gagspeak/2.2.5.0.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Project-GagSpeak/repo/main/ProjectGagSpeak/images/icon.png",
+    "InternalName": "ProjectGagSpeak",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LoadPriority": 69,
+    "Name": "Project GagSpeak",
+    "Punchline": "The Only BDSM Plugin You'll Ever Need!",
+    "RepoUrl": "https://github.com/Project-GagSpeak/client",
+    "Tags": [
+      "BDSM",
+      "Bondage",
+      "GagSpeak",
+      "Speech",
+      "Appearance",
+      "Hardcore",
+      "Pleasure",
+      "Lovense",
+      "Control"
+    ]
+  },
+  {
+    "ApplicableVersion": "any",
     "AssemblyVersion": "15.756.3.64",
     "Author": "the Puni.sh Quest Squad",
     "Changelog": "- Fix seasonal ipc trying to do completed seasonal quests - Kage",
@@ -1855,19 +2106,19 @@
   {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
-    "AssemblyVersion": "7.5.8.16",
+    "AssemblyVersion": "7.5.8.18",
     "Author": "The Combat Reborn Team",
     "CanUnloadAsync": false,
     "CategoryTags": [
       "jobs"
     ],
-    "Changelog": "## What's Changed\r\n* Fixes for NIN mudra usage, settings description clarity stuff by @LTS-FFXIV in https://github.com/FFXIV-CombatReborn/RotationSolverReborn/pull/1438\r\n\r\n\r\n**Full Changelog**: https://github.com/FFXIV-CombatReborn/RotationSolverReborn/compare/7.5.8.15...7.5.8.16",
+    "Changelog": "## What's Changed\r\n* Update some UI bits to reborn material standard by @LTS-FFXIV in https://github.com/FFXIV-CombatReborn/RotationSolverReborn/pull/1440\r\n\r\n\r\n**Full Changelog**: https://github.com/FFXIV-CombatReborn/RotationSolverReborn/compare/7.5.8.17...7.5.8.18",
     "DalamudApiLevel": 15,
     "Description": "Analyses combat information every frame and finds the best action.\n\nThis means almost all the information available in one frame in combat, including the status of all players in the party, the status of any hostile targets, skill cooldowns, the MP and HP of characters, the location of characters, casting status of the hostile target, combo, combat duration, player level, etc.\nThen, it will highlight the best action on the hot bar, or help you to click on it.\nIt is designed for `general combat`, not for savage or ultimate. Use it carefully.",
-    "DownloadCount": 3675083,
-    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/7.5.8.16/latest.zip",
+    "DownloadCount": 3676416,
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/7.5.8.18/latest.zip",
     "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/7.4.1.2/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/7.5.8.16/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/7.5.8.18/latest.zip",
     "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/RSR_Icon.png",
     "InternalName": "RotationSolver",
     "IsTestingExclusive": false,
@@ -2127,6 +2378,30 @@
     "SupportsProfiles": true,
     "TestingAssemblyVersion": "2.0.0.4",
     "TestingDalamudApiLevel": 15
+  },
+  {
+    "AssemblyVersion": "1.2.5.2",
+    "Author": "The Sundouleia Team",
+    "DalamudApiLevel": 15,
+    "Description": "Handled with care. Always careful of the impacts our choices make, and how they affect the future ahead of us.",
+    "DownloadCount": 0,
+    "DownloadLinkInstall": "https://files.kinkporium.studio/releases/sundouleia/1.2.5.2.zip",
+    "DownloadLinkTesting": "https://files.kinkporium.studio/releases/sundouleia/1.2.5.2.zip",
+    "DownloadLinkUpdate": "https://files.kinkporium.studio/releases/sundouleia/1.2.5.2.zip",
+    "IconUrl": "https://raw.githubusercontent.com/Sundouleia/repo/main/Images/icon.png",
+    "InternalName": "Sundouleia",
+    "IsTestingExclusive": false,
+    "LoadPriority": 69,
+    "Name": "Sundouleia",
+    "Punchline": "A fresh approach to datasync, placed through a different lens, free of constraint.",
+    "RepoUrl": "https://github.com/Sundouleia/client",
+    "Tags": [
+      "Alteration",
+      "Visual",
+      "Transfer",
+      "Appearance",
+      "Sundouleia"
+    ]
   },
   {
     "ApplicableVersion": "any",

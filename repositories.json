@@ -104,6 +104,72 @@
       "include": [
         "PenumbraOrganizer.Plugin"
       ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aetherremote/AetherRemote/main/repo.json",
+      "include": [
+        "AetherRemoteClient"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Aspher0/BypassEmote/main/repo.json",
+      "include": [
+        "BypassEmote"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/serifine/XIV-Chat-Scanner/main/repo.json",
+      "include": [
+        "ChatTools"
+      ]
+    },
+    {
+      "url": "https://puni.sh/api/repository/xan",
+      "include": [
+        "CopeSeetheMeld"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Aireil/MyDalamudPlugins/master/pluginmaster.json",
+      "include": [
+        "FFLogsViewer"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CandyAppleUwU/SlappyGrabby/main/repo.json",
+      "include": [
+        "GrabbySlappy"
+      ]
+    },
+    {
+      "url": "https://repo.lightless-sync.org/",
+      "include": [
+        "LightlessSync"
+      ]
+    },
+    {
+      "url": "https://plugin.lop-sync.com/repo.json",
+      "include": [
+        "LoporritSync"
+      ]
+    },
+    {
+      "url": "https://playersync.io/download/plugin/repo.json",
+      "include": [
+        "MareSempiterne"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Project-GagSpeak/repo/main/projectgagspeak.json",
+      "include": [
+        "ProjectGagSpeak"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Sundouleia/repo/main/sundouleia.json",
+      "include": [
+        "Sundouleia"
+      ]
     }
   ],
   "overrides": {}
