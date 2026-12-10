@@ -69,7 +69,6 @@
       "include": [
         "Penumbra",
         "Glamourer",
-        "CustomizePlus",
         "SimpleHeels",
         "heliosphere-plugin",
         "Brio",
@@ -145,12 +144,6 @@
       "url": "https://repo.lightless-sync.org/",
       "include": [
         "LightlessSync"
-      ]
-    },
-    {
-      "url": "https://plugin.lop-sync.com/repo.json",
-      "include": [
-        "LoporritSync"
       ]
     },
     {
