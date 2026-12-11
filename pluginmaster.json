@@ -1777,9 +1777,9 @@
     "Changelog": "- Fix seasonal ipc trying to do completed seasonal quests - Kage",
     "DalamudApiLevel": 15,
     "Description": "A small quest helper plugin designed to automatically do your quests for you where possible. Utilizes navmesh to automatically travel to all quest waypoints and (attempts to) complete all steps along the way (excluding dungeons, single-player duties and combat).\n\nNot all quests are supported.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream",
-    "DownloadCount": 2664247,
+    "DownloadCount": 2665272,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/94/Questionable/versions/15.756.3.64/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/94/Questionable/versions/16.0.0.30/install/testing.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/94/Questionable/versions/16.0.0.31/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/94/Questionable/versions/15.756.3.64/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/94",
     "InternalName": "Questionable",
@@ -1793,7 +1793,7 @@
       "qol",
       "utility"
     ],
-    "TestingAssemblyVersion": "16.0.0.30",
+    "TestingAssemblyVersion": "16.0.0.31",
     "TestingDalamudApiLevel": 15
   },
   {
