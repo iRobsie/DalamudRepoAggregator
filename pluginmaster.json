@@ -1281,7 +1281,7 @@
       "customization",
       "sync"
     ],
-    "TestingAssemblyVersion": "3.3.3.5",
+    "TestingAssemblyVersion": "3.3.3.6",
     "TestingDalamudApiLevel": 15
   },
   {
@@ -1945,17 +1945,17 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "2.2.1.0",
+    "AssemblyVersion": "2.2.1.1",
     "Author": "Taurenkey, Kage, NightmareXIV",
-    "Changelog": "- Saucy is now available in German, French, Japanese, Korean and Traditional Chinese, as well as English and Simplified Chinese. Pick a language in the settings or let it follow Dalamud's.\n- Triple Triad card, NPC and rule names now show in your chosen language.\n- New per-game option: visit a summoning bell when your retainers are ready. Works for Cuff-a-Cur, Out on a Limb, The Finer Miner and the GATE runner.\n- New commands: /saucy jumbo go and /saucy brawler go take you to the Jumbo Cactpot broker or the Keybound Brawler entry from anywhere.\n- The GATE runner now says why it skips a GATE (for example when Boss Mod isn't loaded) instead of skipping it silently.\n- Stopping the GATE runner mid-game now finishes the current round first.\n- Triple Triad reads the game directly instead of reading the screen: turns, results, rules, forced cards and deck selection are more reliable and work in every client language.\n- Triple Triad handles Sudden Death rematches.\n- A fixed number of Triple Triad matches is respected again; MGP farming no longer keeps playing past it.\n- The deck builder no longer builds the same deck twice and throws the first one away.\n- Languages your current font can't show are greyed out in the language picker, with a tip on how to enable them.",
+    "Changelog": "- New: Chocobo Racing. Races on its own against NPCs or friends: paces stamina, uses items and abilities, steers around rivals and jumps (thanks to kawaii and wah)\n- Triple Triad now also plays tournament matches and Battle Hall matches against other players instead of stopping\n- GATE Runner stays on when you queue for Leap of Faith or other content, or leave the Gold Saucer, and picks up again when you're back\n- GATE Runner no longer gives up and runs back to the arcade machine when it reaches a GATE before entry opens\n- GATE times now follow the game's server clock instead of your PC clock\n- General code cleanup",
     "DalamudApiLevel": 15,
     "Description": "Automates certain Gold Saucer mini-games.",
-    "DownloadCount": 1284687,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/7/Saucy/versions/2.2.1.0/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/7/Saucy/versions/2.2.1.0/update/latest.zip",
+    "DownloadCount": 1288306,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/7/Saucy/versions/2.2.1.1/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/7/Saucy/versions/2.2.1.1/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/7",
     "InternalName": "Saucy",
-    "LastUpdate": 1796683294,
+    "LastUpdate": 1797019338,
     "Name": "Saucy",
     "Punchline": "When working for MGP is too much effort.",
     "RepoUrl": "https://github.com/PunishXIV/Saucy",
