@@ -449,18 +449,18 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "1.4.2.0",
+    "AssemblyVersion": "1.5.0.0",
     "Author": "Boxu",
     "Changelog": "",
     "DalamudApiLevel": 15,
     "Description": "Pull up a chair, grab a warm drink and let Cat look after the little things for you!\n\nCat offers you a cozy bundle of small QoL tweaks that smooth out the bumpy bits of your day and make your general experience more to your liking, so you can spend less time fiddling around and more time enjoying the game.\n\nEverything lives in one friendly menu: switch on what you like, leave the rest, and have fun!",
-    "DownloadCount": 107,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.4.2.0/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.4.2.0/install/testing.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.4.2.0/update/latest.zip",
+    "DownloadCount": 133,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/install/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/install/testing.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/190",
     "InternalName": "CatTweaks",
-    "LastUpdate": 1796349891,
+    "LastUpdate": 1796986110,
     "Name": "Cat Tweaks",
     "Punchline": "Small tweaks, cozy vibes. Let Cat handle the little things.",
     "RepoUrl": "https://github.com/BoxuChan/CatTweaks",
@@ -474,7 +474,7 @@
       "QuickLogin",
       "AbilityFix"
     ],
-    "TestingAssemblyVersion": "1.4.2.0",
+    "TestingAssemblyVersion": "1.5.0.0",
     "TestingDalamudApiLevel": 15
   },
   {
