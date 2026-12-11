@@ -1200,8 +1200,9 @@
     "Changelog": "- Added **Compact spacing** and **Use Dalamud theme** to the Appearance menu.\n- Added a **Held** column to shopping lists. It includes saddlebag and retainer counts when MogVault totals are enabled.\n- Added drag-and-drop reordering for saved shopping lists.",
     "DalamudApiLevel": 15,
     "Description": "Your personal shopper who will take care of all your currency spendings!\n\nKnightshopper: because even knights deserve a squire for their shopping.",
-    "DownloadCount": 20252,
+    "DownloadCount": 21007,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.5/install/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.6/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.5/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/173",
     "InternalName": "Knightshopper",
@@ -1209,7 +1210,9 @@
     "Name": "Knightshopper",
     "Punchline": "Knightshopping made easy - ShopMore, click less.",
     "RepoUrl": "https://github.com/Knightmore/Knightshopper",
-    "Tags": []
+    "Tags": [],
+    "TestingAssemblyVersion": "1.1.0.6",
+    "TestingDalamudApiLevel": 15
   },
   {
     "ApplicableVersion": "any",
