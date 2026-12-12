@@ -449,18 +449,18 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "1.5.0.0",
+    "AssemblyVersion": "1.5.1.0",
     "Author": "Boxu",
-    "Changelog": "",
+    "Changelog": "QuickLogin: Fixed Same Physical Datacenter Travel. QuickLogin: Sped Up Button Interactions. QuickLogin: Fixed World Pick on Datacenter. QuickLogin: Fixed an issue where the wrong character would be logged in.",
     "DalamudApiLevel": 15,
     "Description": "Pull up a chair, grab a warm drink and let Cat look after the little things for you!\n\nCat offers you a cozy bundle of small QoL tweaks that smooth out the bumpy bits of your day and make your general experience more to your liking, so you can spend less time fiddling around and more time enjoying the game.\n\nEverything lives in one friendly menu: switch on what you like, leave the rest, and have fun!",
-    "DownloadCount": 133,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/install/testing.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.0.0/update/latest.zip",
+    "DownloadCount": 193,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.1.0/install/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.1.0/install/testing.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/1.5.1.0/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/190",
     "InternalName": "CatTweaks",
-    "LastUpdate": 1796986110,
+    "LastUpdate": 1797048840,
     "Name": "Cat Tweaks",
     "Punchline": "Small tweaks, cozy vibes. Let Cat handle the little things.",
     "RepoUrl": "https://github.com/BoxuChan/CatTweaks",
@@ -474,7 +474,7 @@
       "QuickLogin",
       "AbilityFix"
     ],
-    "TestingAssemblyVersion": "1.5.0.0",
+    "TestingAssemblyVersion": "1.5.1.0",
     "TestingDalamudApiLevel": 15
   },
   {
@@ -2025,21 +2025,21 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "2.3.0.0",
+    "AssemblyVersion": "2.3.1.0",
     "Author": "Boxu",
-    "Changelog": "",
+    "Changelog": "UI: Fixed Infinite Scroll Bar. UI: Fixed Rising Scroll Bar on Page Switch. Gold Saucer: Fixed Chocobo Racing not properly skipping.",
     "DalamudApiLevel": 15,
     "Description": "Skip all of the Cutscenes that bother you (MSQ Roulette for example) so you can actually play the game!",
-    "DownloadCount": 8238,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.0.0/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.0.0/install/testing.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.0.0/update/latest.zip",
+    "DownloadCount": 8378,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.1.0/install/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.1.0/install/testing.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/130/Skippy/versions/2.3.1.0/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/130",
     "ImageUrls": [
       "https://s3.puni.sh/media/plugin/130/image-oxn9cs0hnsm.png"
     ],
     "InternalName": "Skippy",
-    "LastUpdate": 1796349935,
+    "LastUpdate": 1797048785,
     "Name": "Skippy",
     "Punchline": "Allows you to skip a lot of categories of cutscenes, including MSQ Roulette Dungeons & Trials, Inn Login Sequence, Ocean Fishing and more!",
     "RepoUrl": "https://github.com/BoxuChan/Skippy",
@@ -2050,7 +2050,7 @@
       "Skip",
       "Cutscene"
     ],
-    "TestingAssemblyVersion": "2.3.0.0",
+    "TestingAssemblyVersion": "2.3.1.0",
     "TestingDalamudApiLevel": 15
   },
   {
