@@ -287,15 +287,15 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "7.5.8.24",
+    "AssemblyVersion": "7.5.8.25",
     "Author": "veyn, xan_0",
     "Changelog": "",
     "DalamudApiLevel": 15,
     "Description": "A bunch of utilities to simplify bosses. Currently supports endwalker content.",
-    "DownloadCount": 3010392,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.24/install/latest.zip",
+    "DownloadCount": 3022746,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.25/install/latest.zip",
     "DownloadLinkTesting": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.23/install/testing.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.24/update/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/30/BossMod/versions/7.5.8.25/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/30",
     "ImageUrls": [
       "https://s3.puni.sh/media/plugin/30/image-4mbxiq5k4pl.png",
@@ -303,7 +303,7 @@
       "https://s3.puni.sh/media/plugin/30/image-3nufuhgwbhl.png"
     ],
     "InternalName": "BossMod",
-    "LastUpdate": 1797095599,
+    "LastUpdate": 1797188971,
     "Name": "Boss Mod",
     "Punchline": "Don't fail at raid mechanics anymore",
     "RepoUrl": "https://github.com/awgil/ffxiv_bossmod",
