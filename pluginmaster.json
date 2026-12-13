@@ -196,9 +196,9 @@
     "Changelog": "- More logging at plugin enabling",
     "DalamudApiLevel": 15,
     "Description": "Collect and assign ventures to your retainers from the comfort of your bed.",
-    "DownloadCount": 2880459,
+    "DownloadCount": 2881175,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.32/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.33/install/testing.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.34/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/4.6.2.32/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/24",
     "InternalName": "AutoRetainer",
@@ -207,7 +207,7 @@
     "Punchline": "Collect and assign ventures to your retainers from the comfort of your bed.",
     "RepoUrl": "https://github.com/PunishXIV/AutoRetainer",
     "Tags": [],
-    "TestingAssemblyVersion": "4.6.2.33",
+    "TestingAssemblyVersion": "4.6.2.34",
     "TestingDalamudApiLevel": 15
   },
   {
