@@ -320,9 +320,9 @@
     "Changelog": "## What's Changed\r\n* Core fix ups and post-ARR module fixes by @LTS-FFXIV in https://github.com/FFXIV-CombatReborn/BossmodReborn/pull/1416\r\n\r\n\r\n**Full Changelog**: https://github.com/FFXIV-CombatReborn/BossmodReborn/compare/7.5.8.14...7.5.8.15",
     "DalamudApiLevel": 15,
     "Description": "A bunch of utilities to simplify boss mechanics",
-    "DownloadCount": 4096383,
+    "DownloadCount": 4100242,
     "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/7.5.8.15/latest.zip",
-    "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/7.5.8.16/latest.zip",
+    "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/7.5.8.17/latest.zip",
     "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/7.5.8.15/latest.zip",
     "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/BMR_Icon.png",
     "InternalName": "BossModReborn",
@@ -342,7 +342,7 @@
       "raids",
       "trials"
     ],
-    "TestingAssemblyVersion": "7.5.8.16",
+    "TestingAssemblyVersion": "7.5.8.17",
     "TestingDalamudApiLevel": 15
   },
   {
