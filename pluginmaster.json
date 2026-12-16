@@ -957,19 +957,19 @@
   {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
-    "AssemblyVersion": "0.1.1427",
+    "AssemblyVersion": "0.1.1434",
     "Author": "CandyApple",
     "CanUnloadAsync": false,
     "DalamudApiLevel": 15,
     "Description": "18+ only.\n\nHold your grab key (Alt) and click a character's body: a quick click slaps, holding grabs and pulls - your character reaches out with a hand, and it all jiggles back when you let go.\n\n- Group grab (Ctrl): both cheeks or both breasts at once.\n- Hand lock (L): your hands keep holding after you let go of the mouse.\n- Up / down mirror (.): group grabs move one side up, the other down.\n- Hold someone's hand and walk off: they walk with you, NPCs included.\n- Leashes (/slappy leash): leashes, chains, retractables, handcuffs and more - on NPCs, your own minion, or pairs who accept.\n\nSync: pair with friends using sync codes and you see each other's grabs and leashes. Holding hands, you really walk together - whoever moves last leads. Pairs are asked first before hand holding or being leashed, unless you chose to always allow them.\n\nSettings: /slappy",
-    "DownloadCount": 64394,
+    "DownloadCount": 64848,
     "DownloadLinkInstall": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
     "DownloadLinkTesting": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
     "DownloadLinkUpdate": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
     "IconUrl": "https://raw.githubusercontent.com/CandyAppleUwU/SlappyGrabby/main/images/icon.png",
     "InternalName": "GrabbySlappy",
     "IsTestingExclusive": false,
-    "LastUpdate": 1797459226,
+    "LastUpdate": 1797461973,
     "LoadPriority": 0,
     "LoadRequiredState": 0,
     "LoadSync": false,
@@ -985,7 +985,7 @@
       "leash",
       "nsfw"
     ],
-    "TestingAssemblyVersion": "0.1.1427"
+    "TestingAssemblyVersion": "0.1.1434"
   },
   {
     "ApplicableVersion": "any",
@@ -1107,15 +1107,15 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "1.0.0.7",
+    "AssemblyVersion": "1.0.0.8",
     "Author": "Ice",
-    "Changelog": "- Added some event ipc things per request (hopefully they work)\n- Last major update before I just rework the whole plugin. ",
+    "Changelog": "- Some IPC changes for relic tracker\n- Hopefully helped with loading speed of plugin (should no longer take like... 15s to load sometimes)",
     "DalamudApiLevel": 15,
     "Description": "The one-stop shop to your cosmic exploration needs! This plugin is meant to be a collective source of being able to grind out your gather and crafter relics, while also being able to help grind out the score to 500k on each class for that sleek black mech that you want ~.\n\n- Has the ability to re-roll missions for you until you get the desired one that you want to farm\n- Crafters can be fully automated with support of artisan. \n- Fisher can also be fully automated with the support of AutoHook and Navmesh\n- Botanist/Miner only need Navmesh, thanks to having gathering built in directly to the plugin <3. \n- Setup what items you want to buy from the shop for cosmocredits, or spend your planetary tokens on the cosmowheel of fortune!",
-    "DownloadCount": 1376626,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.7/install/latest.zip",
+    "DownloadCount": 1379084,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.8/install/latest.zip",
     "DownloadLinkTesting": "https://puni.sh/api/plugins/download/70/ICE/versions/0.0.78.2/install/testing.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.7/update/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.8/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/70",
     "ImageUrls": [
       "https://s3.puni.sh/media/plugin/70/image-48mo2sqihqq.png",
@@ -1124,7 +1124,7 @@
       "https://s3.puni.sh/media/plugin/70/image-tnps9neyhx.png"
     ],
     "InternalName": "ICE",
-    "LastUpdate": 1795218640,
+    "LastUpdate": 1797461507,
     "Name": "Ice's Cosmic Exploration (ICE)",
     "Punchline": "Welcome to, the dark side of, the MOOOON",
     "RepoUrl": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
