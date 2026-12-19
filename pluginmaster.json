@@ -1202,9 +1202,8 @@
     "Changelog": "- Added an optional **Group by vendor** checkbox to the import preview so you can buy more items at each stop.\n- Imported and synced shopping lists now keep the supplied item order. Enable **Group by vendor** in the preview to reorder by vendor.",
     "DalamudApiLevel": 15,
     "Description": "Your personal shopper who will take care of all your currency spendings!\n\nKnightshopper: because even knights deserve a squire for their shopping.",
-    "DownloadCount": 21135,
+    "DownloadCount": 25463,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.7/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.7/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/1.1.0.7/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/173",
     "InternalName": "Knightshopper",
@@ -1212,9 +1211,7 @@
     "Name": "Knightshopper",
     "Punchline": "Knightshopping made easy - ShopMore, click less.",
     "RepoUrl": "https://github.com/Knightmore/Knightshopper",
-    "Tags": [],
-    "TestingAssemblyVersion": "1.1.0.7",
-    "TestingDalamudApiLevel": 15
+    "Tags": []
   },
   {
     "ApplicableVersion": "any",
