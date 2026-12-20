@@ -1328,7 +1328,9 @@
     "RepoUrl": "",
     "Tags": [
       "customization"
-    ]
+    ],
+    "TestingAssemblyVersion": "1.15.6.12",
+    "TestingDalamudApiLevel": 15
   },
   {
     "ApplicableVersion": "any",
