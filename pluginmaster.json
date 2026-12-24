@@ -959,7 +959,7 @@
   {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
-    "AssemblyVersion": "0.1.1874",
+    "AssemblyVersion": "0.1.1880",
     "Author": "CandyApple",
     "CanUnloadAsync": false,
     "DalamudApiLevel": 15,
@@ -971,7 +971,7 @@
     "IconUrl": "https://raw.githubusercontent.com/CandyAppleUwU/SlappyGrabby/main/images/icon.png",
     "InternalName": "GrabbySlappy",
     "IsTestingExclusive": false,
-    "LastUpdate": 1798083647,
+    "LastUpdate": 1798086816,
     "LoadPriority": 0,
     "LoadRequiredState": 0,
     "LoadSync": false,
@@ -987,7 +987,7 @@
       "leash",
       "nsfw"
     ],
-    "TestingAssemblyVersion": "0.1.1874",
+    "TestingAssemblyVersion": "0.1.1880",
     "TestingDalamudApiLevel": 15
   },
   {
