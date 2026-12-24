@@ -1871,7 +1871,7 @@
     "Changelog": "- Most relics you no longer own now count as done, based on your achievements.\n- One-time materials disappear from your list once you've finished the quest that needs them.\n- Matte replicas now count as their relic.\n- Relic pages open on your current job in German and French too.\n- Armor pages open on the right role for Beastmaster.",
     "DalamudApiLevel": 15,
     "Description": "Working on a relic? Reliquary shows what every relic weapon, tool and armor set still needs, on all your jobs. For weapons and tools, press \"Do this step\": with helper plugins like Questionable, Artisan, Knightshopper and AutoDuty, it does the quests, shopping, gathering, crafting, farming and trading for you. You see what's left for you before you start, and you can stop it at any time. Get MogVault too, so it can count everything you own.",
-    "DownloadCount": 9687,
+    "DownloadCount": 9890,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/159/RelicTracker/versions/2.0.0.1/install/latest.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/159/RelicTracker/versions/2.0.0.1/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/159",
@@ -1879,7 +1879,7 @@
     "LastUpdate": 1796430975,
     "Name": "Reliquary",
     "Punchline": "All the relics, a lot less grind.",
-    "RepoUrl": "https://github.com/Kagekazu/RelicTracker",
+    "RepoUrl": "https://github.com/Kagekazu/Reliquary",
     "Tags": [
       "relic",
       "relic weapons",
