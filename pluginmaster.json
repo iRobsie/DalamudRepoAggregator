@@ -2096,9 +2096,9 @@
     "Changelog": "- OnActionEffectApplied: a new script event raised when an action actually lands on a target (EffectResult), linked back to its ActionEffect. (by Redmoonwow)\n- Experimental: status events from hooks: OnGainBuffEffect / OnRemoveBuffEffect / OnUpdateBuffEffect raised from the game functions that write status slots, instead of comparing every status of every object each frame. Off by default, nothing changes unless it is enabled. (by Redmoonwow)",
     "DalamudApiLevel": 15,
     "Description": "Splatoon is a scriptable telegraph and overlay engine for Final Fantasy XIV, built on the Dalamud plugin framework. It allows scripts to draw shapes, markers, labels, and indicators directly in the game world. These overlays can be attached to actors, positions, or events, and are rendered with precise positioning.\n\nSplatoon does not include presets or encounter logic by default. If you want presets, you must create them yourself or import them from others.\n\nIn short, Splatoon draws things. What it draws is up to you!",
-    "DownloadCount": 2397637,
+    "DownloadCount": 2421097,
     "DownloadLinkInstall": "https://puni.sh/api/plugins/download/10/Splatoon/versions/3.9.2.34/install/latest.zip",
-    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/10/Splatoon/versions/3.9.2.34/install/testing.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/10/Splatoon/versions/3.9.3.0/install/testing.zip",
     "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/10/Splatoon/versions/3.9.2.34/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/10",
     "InternalName": "Splatoon",
@@ -2110,7 +2110,7 @@
       "Utility",
       "Accessibility"
     ],
-    "TestingAssemblyVersion": "3.9.2.34",
+    "TestingAssemblyVersion": "3.9.3.0",
     "TestingDalamudApiLevel": 15
   },
   {
