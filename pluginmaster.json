@@ -1287,28 +1287,6 @@
     "TestingDalamudApiLevel": 15
   },
   {
-    "ApplicableVersion": "any",
-    "AssemblyVersion": "1.9.9.9",
-    "Author": "Knightmore",
-    "Changelog": "- Prepared the move to the main Puni.sh repository. Your update source switches automatically.\n- Version 2 starts with fresh settings.",
-    "DalamudApiLevel": 15,
-    "Description": "Mapping The Realm plans routes across FFXIV zones, using vnavmesh to find paths within each zone and linking them by walking, flying, ferry, teleport and other movement options. Pick a destination and find the shortest route.",
-    "DownloadCount": 68701,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.9.9.9/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/189/MappingTheRealm/versions/1.9.9.9/update/latest.zip",
-    "IconUrl": "https://puni.sh/api/plugins/icon/189",
-    "InternalName": "MappingTheRealm",
-    "LastUpdate": 1798228511,
-    "Name": "MappingTheRealm",
-    "Punchline": "From here to there, by land, sea, sky, or aetheryte.",
-    "RepoUrl": "https://github.com/Knightmore/MappingTheRealm",
-    "Tags": [
-      "navigation",
-      "routing",
-      "smartnav"
-    ]
-  },
-  {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
     "AssemblyVersion": "1.15.6.4",
