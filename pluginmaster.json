@@ -1114,14 +1114,14 @@
   },
   {
     "ApplicableVersion": "any",
-    "AssemblyVersion": "1.0.0.9",
+    "AssemblyVersion": "1.0.0.13",
     "Author": "Ice",
-    "Changelog": "- Added MTR support\n  - Vnavmesh is still currently supported (no forks) but this will be depreciated in the future for full MTR support (with less of the jank I had to work with back in the day)\n- If Gather & Chill's Passive mode is enabled, it should pause when running (this was causing issues for specific missions)",
+    "Changelog": "- Added a best missions, as well as history tab in the all missions\n    - Keeps track of your missions that you've completed, as well as the time it took, and what you completed it with (score as well for you nerds)\n- Cosmic Agenda got reworked. It now works similarly to rules",
     "DalamudApiLevel": 15,
     "Description": "The one-stop shop to your cosmic exploration needs! This plugin is meant to be a collective source of being able to grind out your gather and crafter relics, while also being able to help grind out the score to 500k on each class for that sleek black mech that you want ~.\n\n- Has the ability to re-roll missions for you until you get the desired one that you want to farm\n- Crafters can be fully automated with support of artisan. \n- Fisher can also be fully automated with the support of AutoHook and Navmesh\n- Botanist/Miner only need Navmesh, thanks to having gathering built in directly to the plugin <3. \n- Setup what items you want to buy from the shop for cosmocredits, or spend your planetary tokens on the cosmowheel of fortune!",
-    "DownloadCount": 1404634,
-    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.9/install/latest.zip",
-    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.9/update/latest.zip",
+    "DownloadCount": 1422177,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.13/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/70/ICE/versions/1.0.0.13/update/latest.zip",
     "IconUrl": "https://puni.sh/api/plugins/icon/70",
     "ImageUrls": [
       "https://s3.puni.sh/media/plugin/70/image-48mo2sqihqq.png",
@@ -1130,7 +1130,7 @@
       "https://s3.puni.sh/media/plugin/70/image-tnps9neyhx.png"
     ],
     "InternalName": "ICE",
-    "LastUpdate": 1798337059,
+    "LastUpdate": 1798582517,
     "Name": "Ice's Cosmic Exploration (ICE)",
     "Punchline": "Welcome to, the dark side of, the MOOOON",
     "RepoUrl": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
