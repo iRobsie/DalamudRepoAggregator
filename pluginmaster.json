@@ -1287,6 +1287,30 @@
     "TestingDalamudApiLevel": 15
   },
   {
+    "ApplicableVersion": "any",
+    "AssemblyVersion": "1.9.9.9",
+    "Author": "Knightmore",
+    "Changelog": "DON'T INSTALL THIS! ONLY UPDATE FROM IT!",
+    "DalamudApiLevel": 15,
+    "Description": "DON'T INSTALL THIS! ONLY UPDATE FROM IT!",
+    "DownloadCount": 2,
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/198/MappingTheRealm/versions/1.9.9.9/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/198/MappingTheRealm/versions/1.9.9.9/update/latest.zip",
+    "InternalName": "MappingTheRealm",
+    "LastUpdate": 1798592559,
+    "Name": "MappingTheRealm",
+    "Punchline": "DON'T INSTALL THIS! ONLY UPDATE FROM IT!",
+    "RepoUrl": null,
+    "Tags": [
+      "navigation",
+      "routing",
+      "jumping",
+      "jump puzzles",
+      "smartnav",
+      "fishing spots"
+    ]
+  },
+  {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
     "AssemblyVersion": "1.15.6.4",
