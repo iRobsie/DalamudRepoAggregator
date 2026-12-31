@@ -1,5 +1,6 @@
 
 import concurrent.futures
+import copy
 import datetime as dt
 import email.utils
 import http.client
@@ -427,7 +428,99 @@ def fingerprint(entry):
                                   if key != "DownloadCount"})).hexdigest()
 
 
+def announced_feeds(entry):
+    # Only a directive from the existing publisher can nominate a successor.
+    text = entry.get("Changelog") or ""
+    targets = set()
+    for line in text.splitlines():
+        match = re.fullmatch(
+            r"(?i)[\s*-]*(?:new (?:official )?(?:repository|repo|feed)(?: url)?\s*:|"
+            r"(?:repository |repo |feed )?(?:moved|migrated|moving|switch) to:?)[ \t]+"
+            r"(https://[A-Za-z0-9._/-]+)[ \t]*", line)
+        if match:
+            targets.add(match[1])
+        elif re.fullmatch(r"(?i)[\s*-]*(?:moved|migrated|moving|switch) to (?:the )?main "
+                          r"puni\.sh repo(?:sitory)?[.!]?\s*", line):
+            targets.add("https://love.puni.sh/ment.json")
+    return targets
+
+
+def compatible_move(current, candidate):
+    if (not candidate or candidate["InternalName"] != current["InternalName"]
+            or not (current.get("Author") or "").strip() or ownership_changed(current, candidate)
+            or candidate.get("IsHide") or retirement_notice(candidate)
+            or current.get("IsTestingExclusive", False) != candidate.get("IsTestingExclusive", False)):
+        return False
+    for key in ("AssemblyVersion", "TestingAssemblyVersion"):
+        if current.get(key) and (not candidate.get(key) or version(candidate[key]) < version(current[key])):
+            return False
+    return all((candidate.get(key) or 0) >= (current.get(key) or 0)
+               for key in ("DalamudApiLevel", "TestingDalamudApiLevel"))
+
+
+def migrate_sources(registry, previous, entries, snapshots, fresh, client, today, counts):
+    settings = {item["url"]: item for item in registry["repositories"]}
+    pins = registry.setdefault("overrides", {})
+    keys = {name.lower(): name for name in pins}
+    discovered = {}
+    moves = []
+    for name, (source, prior) in previous.items():
+        targets = announced_feeds(prior)
+        if len(targets) != 1:
+            continue
+        try:
+            target = normalize(targets.pop())
+        except ValueError:
+            continue
+        if target == source or source not in fresh or source not in entries:
+            continue
+        current = entries[source].get(name)
+        if not current or fingerprint(current) != fingerprint(prior):
+            continue  # Publish changes from the original feed before moving.
+        key = keys.get(name, prior["InternalName"])
+        if pins.get(key, source) != source:
+            continue
+        if target in settings:
+            allowed = settings[target].get("include")
+            if target not in fresh or target not in entries:
+                continue
+            if allowed and name not in {x.lower() for x in allowed}:
+                continue
+            candidate = entries[target].get(name)
+        else:
+            # Bound discovery to public manifest paths. Never import sibling plugins.
+            if not re.fullmatch(r"https://(?:raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/[\w./-]+\.json"
+                                r"|puni\.sh/api/repository/[\w-]+|love\.puni\.sh/ment\.json)", target):
+                continue
+            if "/irobsie/dalamudrepoaggregator/" in target.lower() or "/../" in target:
+                continue
+            if target not in discovered:
+                if len(discovered) >= 5:
+                    continue
+                snapshot, status, invalid, error = update_source(target, None, client, today, False)
+                discovered[target] = snapshot if status == "fetched" and not invalid and not error else None
+            snapshot = discovered[target]
+            if not snapshot or publisher(snapshot["final"]) != publisher(target):
+                continue
+            candidate = snapshot["entries"].get(name)
+        if not compatible_move(current, candidate):
+            continue
+        if target not in settings:
+            if target not in snapshots:
+                registry["repositories"].append({"url": target, "include": []})
+                snapshots[target] = snapshot
+                entries[target] = snapshot["entries"]
+                counts["fetched"] += 1
+            row = next(item for item in registry["repositories"] if item["url"] == target)
+            row["include"].append(prior["InternalName"])
+        pins[key] = target
+        moves.append(f"{name}: {source} -> {target}")
+    return moves
+
+
 def retirement_notice(entry):
+    if announced_feeds(entry):
+        return True
     text = " ".join(entry.get(key) or "" for key in ("Changelog", "Punchline", "Description"))
     return bool(re.search(
         r"\b(?:don['’]t install this|do not install this|only update from (?:it|this)|"
@@ -530,6 +623,7 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
                 for item in prior}
     enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
     snapshots, entries = {}, {}
+    fresh = set()
     review = []
     counts, diagnostics = Counter(), []
 
@@ -541,6 +635,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
             counts[status] += 1
             if status in ("cached", "failed") or invalid:
                 review.append(f"{url}: {error or 'invalid entries skipped'}")
+            if status in ("fetched", "unchanged") and not invalid and not error:
+                fresh.add(url)
             counts["invalid"] += sum(invalid.values())
             if error or invalid:
                 diagnostics.append(f"{url}: {error or 'invalid entries skipped'}; {dict(invalid)}")
@@ -555,11 +651,17 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     anchors = state.get("anchors", {})
     for name, (url, entry) in previous.items():
         anchors.setdefault(name, [url, fingerprint(entry)])
+    original_registry = registry
+    registry = copy.deepcopy(registry)
+    moves = migrate_sources(registry, previous, entries, snapshots, fresh, client, today, counts)
+    enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
     chosen, duplicates, conflicts = select(entries, registry, anchors, review=review)
+    pins = {key.lower(): url for key, url in registry["overrides"].items()}
     for item in registry["repositories"]:
         if item["url"] in enabled:
             for name in item.get("include", []):
-                if name.lower() not in entries.get(item["url"], {}):
+                if (pins.get(name.lower(), item["url"]) == item["url"]
+                        and name.lower() not in entries.get(item["url"], {})):
                     review.append(f"{name}: missing from configured include source")
     output = [retain_count(published_entry(url, entry), previous.get(name, (None, None))[1])
               for name, (url, entry) in chosen.items()]
@@ -579,14 +681,14 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         failed and prior and len(unintended_removals) > len(prior) / 3) or (
         not output and prior and not intentional and (failed or any(entries.values())))
     review.extend(f"{name}: previously published plugin disappeared" for name in sorted(unintended_removals))
-    for message in diagnostics + conflicts + review:
+    for message in diagnostics + conflicts + review + moves:
         print(message)
     current = {entry["InternalName"].lower(): entry for entry in output}
     report = dict(configured=len(configured), enabled=len(enabled), disabled=len(explicitly_disabled),
                   fetched=counts["fetched"], unchanged=counts["unchanged"], failed=len(enabled)-success,
                   cached=counts["cached"], expired=counts["expired"], invalid=counts["invalid"],
                   discovered=sum(map(len, entries.values())), unique=len(chosen), duplicates=duplicates,
-                  source_reviews=len(review), conflicts=len(conflicts),
+                  source_reviews=len(review), migrations=len(moves), conflicts=len(conflicts),
                   added=len(current.keys()-previous.keys()),
                   updated=sum(current[k] != previous[k][1] for k in current.keys() & previous.keys()),
                   removed=len(previous.keys()-current.keys()), published=False, changed=False)
@@ -599,6 +701,9 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         if (report["changed"] or not fallback.exists()
                 or state.get("selected") != {k: v[0] for k, v in chosen.items()}):
             atomic(fallback, gzip.compress(state_bytes, mtime=0))
+        if moves:
+            original_registry.update(registry)
+            atomic(root / "repositories.json", (json.dumps(registry, indent=2) + "\n").encode())
         report["published"] = True
     report["seconds"] = round(time.monotonic()-started, 2)
     print(json.dumps(report, sort_keys=True))
@@ -610,6 +715,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         with open(summary, "a", encoding="utf-8") as stream:
             stream.write("### Synchronization\n\n" + "\n".join(
                 f"- {key}: {value}" for key, value in report.items()) + "\n")
+            for move in moves:
+                stream.write(f"- Verified source move: {move}\n")
             for issue in review:
                 stream.write(f"- Source review: {issue}\n")
     if preserve:

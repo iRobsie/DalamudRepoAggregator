@@ -10,6 +10,16 @@ Add it under `/xlsettings → Experimental → Custom Plugin Repositories`. Keep
 
 Every sync checks all eligible plugins, including pinned ones, for newer stable or testing
 versions at competing feeds, retirement notices, missing entries and failed upstream checks.
+Healthy updates publish before the workflow fails on unresolved source checks.
+
+Publish changes from the previous official source first. On a subsequent sync the same
+published changelog must still direct the move, for example with a line such as
+"New repository: https://raw.githubusercontent.com/owner/project/main/repo.json".
+Both feeds must pass fresh checks, retain plugin identity and publisher, and preserve
+stable and testing versions and API levels without downgrade. Only the named plugin moves.
+New feed discovery accepts raw GitHub JSON and Puni.sh repositories, up to five per run.
+Existing disabled feeds and include filters are respected. Ambiguous moves require review.
+
 Review the synchronization summary when a source is flagged. Verify the publisher's migration
 notice or canonical repository redirect, plugin identity, API levels and download locations
 before changing a feed. Update a renamed feed in place or select the confirmed destination

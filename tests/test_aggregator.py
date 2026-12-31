@@ -284,6 +284,69 @@ class SyncTests(unittest.TestCase):
             self.run_sync({ONE: []})
         self.assertEqual(self.run_sync({ONE: []}, today="2026-12-10")["removed"], 1)
 
+    def test_handoff_publishes_old_source_changes_first_and_persists_pin(self):
+        link = "https://github.com/owner/project/releases/download/v1/plugin.zip"
+        old = entry(DownloadLinkInstall=link)
+        announcement = {**old, "Changelog": "New repository: " + TWO, "AssemblyVersion": "1.10"}
+        new = entry(DownloadLinkInstall=link.replace("v1", "v2"), AssemblyVersion="2.0")
+        self.config["overrides"]["Example"] = ONE
+        self.run_sync({ONE: [old], TWO: []})
+        first = self.run_sync({ONE: [announcement], TWO: [new]})
+        self.assertEqual(first["migrations"], 0)
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0]["AssemblyVersion"], "1.10")
+        self.assertGreater(first["source_reviews"], 0)
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304}, dry_run=True)["migrations"], 1)
+        self.assertEqual(self.config["overrides"]["Example"], ONE)
+        result = self.run_sync({ONE: 304, TWO: 304})
+        self.assertEqual((result["migrations"], result["source_reviews"]), (1, 0))
+        self.assertEqual(load_registry(self.root)["overrides"], {"Example": TWO})
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0]["AssemblyVersion"], "2.0")
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304})["migrations"], 0)
+
+    def test_discovered_feed_only_adds_announced_plugin(self):
+        url = "https://raw.githubusercontent.com/org/project/main/repo.json"
+        old = entry(Changelog="Moved to " + url, DownloadLinkInstall=ONE)
+        self.config = registry(ONE)
+        self.run_sync({ONE: [old]})
+        result = self.run_sync({ONE: 304, url: [entry(DownloadLinkInstall=ONE), entry("Sibling")]})
+        self.assertEqual((result["migrations"], result["unique"]), (1, 1))
+        self.assertEqual(load_registry(self.root)["repositories"][-1], {"url": url, "include": ["Example"]})
+
+    def test_handoff_respects_disabled_and_filtered_targets(self):
+        old = entry(Changelog="New feed: " + TWO, DownloadLinkInstall=ONE)
+        self.config["repositories"][1]["enabled"] = False
+        self.run_sync({ONE: [old]})
+        self.assertEqual(self.run_sync({ONE: 304})["migrations"], 0)
+        self.config["repositories"][1].update(enabled=True, include=["Other"])
+        result = self.run_sync({ONE: 304, TWO: [entry(DownloadLinkInstall=ONE), entry("Other")]})
+        self.assertEqual(result["migrations"], 0)
+        self.assertGreater(result["source_reviews"], 0)
+
+    def test_handoff_requires_unambiguous_source_and_preserves_testing(self):
+        old = entry(Changelog="New feed: " + TWO, DownloadLinkInstall=ONE,
+                    TestingAssemblyVersion="2.0", DownloadLinkTesting=ONE)
+        self.run_sync({ONE: [old], TWO: [entry(DownloadLinkInstall=ONE)]})
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304})["migrations"], 0)
+        old["Changelog"] += "\nNew feed: https://other.example/repo.json"
+        self.run_sync({ONE: [old], TWO: [{**old, "Changelog": ""}]})
+        result = self.run_sync({ONE: 304, TWO: 304})
+        self.assertEqual(result["migrations"], 0)
+        self.assertGreater(result["source_reviews"], 0)
+
+    def test_handoff_rejects_stale_conflicting_or_downgraded_sources(self):
+        old = entry(Changelog="New feed: " + TWO, DownloadLinkInstall=ONE)
+        self.run_sync({ONE: [old], TWO: []})
+        for changes in ({"Author": "Other"}, {"DownloadLinkInstall": TWO},
+                        {"AssemblyVersion": "1.8"}, {"DalamudApiLevel": 14}, {"IsHide": True}):
+            with self.subTest(changes=changes):
+                new = {**entry(DownloadLinkInstall=ONE), **changes}
+                result = self.run_sync({ONE: 304, TWO: [new]}, dry_run=True)
+                self.assertEqual(result["migrations"], 0)
+                self.assertGreater(result["source_reviews"], 0)
+        stale = self.run_sync({ONE: ValueError("offline"), TWO: [entry(DownloadLinkInstall=ONE)]})
+        self.assertEqual(stale["migrations"], 0)
+        self.assertEqual(self.run_sync({ONE: 304, TWO: ValueError("offline")})["migrations"], 0)
+
     def test_playersync_repair_only_affects_verified_release(self):
         url = "https://playersync.io/download/plugin/repo.json"
         base = "https://delivery-enam.playersync.io/download/plugin/"
