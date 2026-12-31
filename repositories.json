@@ -154,5 +154,7 @@
       ]
     }
   ],
-  "overrides": {}
+  "overrides": {
+    "MappingTheRealm": "https://love.puni.sh/ment.json"
+  }
 }
