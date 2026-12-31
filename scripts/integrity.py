@@ -9,7 +9,7 @@ import ssl
 import time
 from urllib.parse import urljoin
 
-from aggregate import (LINKS, PinnedHTTPS, approved_package, atomic, package_version,
+from aggregate import (LINKS, PinnedHTTPS, load_approvals, approved_package, atomic, package_version,
                        parse, url_parts)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +73,7 @@ def record(ledger, key, sha, today):
 
 
 def main():
-    policy = parse((ROOT / "approved-plugins.json").read_bytes())
+    policy = load_approvals(ROOT)
     manifest = parse((ROOT / "pluginmaster.json").read_bytes())
     path = ROOT / ".github/package-hashes.json"
     ledger = parse(path.read_bytes())

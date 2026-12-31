@@ -6,6 +6,7 @@ on:
     paths:
       - repositories.json
       - approved-plugins.json
+      - approvals/**
       - hosted-sync/**
       - scripts/**
       - tests/**
@@ -35,6 +36,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      pull-requests: write
     concurrency:
       group: publish-dalamud-index
       queue: max
@@ -57,10 +59,18 @@ jobs:
           path: .state/snapshots.json
           key: snapshots-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: snapshots-v1-
+      - name: Read existing approval decisions
+        if: inputs.operation != 'validate' && inputs.operation != 'discover' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Publishing approved updates can proceed during a PR API outage.
+        continue-on-error: true
+        run: python scripts/approval_queue.py --history
       - name: Manage and synchronize
         id: sync
         shell: bash
         env:
+          APPROVAL_QUEUE: .state/pending-plugins.json
           OPERATION: ${{ inputs.operation || 'sync' }}
           REPOSITORIES: ${{ inputs.repositories }}
           DRY_RUN: ${{ inputs.dry_run }}
@@ -94,6 +104,11 @@ jobs:
           echo "::add-mask::$auth"
           GIT_AUTH_HEADER="AUTHORIZATION: basic $auth" git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER push origin HEAD:refs/heads/main
           echo 'Publication pushed to main.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Queue new plugins for human approval
+        if: inputs.operation != 'validate' && inputs.operation != 'discover' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/approval_queue.py
       - name: Check plugin sources
         if: inputs.operation != 'discover' && (!inputs.dry_run || inputs.operation == 'sync' || inputs.operation == 'validate')
         env:

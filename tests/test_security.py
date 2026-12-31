@@ -6,13 +6,13 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate import approved_package, filter_approved, parse
+from aggregate import approved_package, filter_approved, load_approvals
 from integrity import allowed_redirect, digest, record
 
 
 class PolicyTests(unittest.TestCase):
     def test_policy_format(self):
-        rules = parse((ROOT / "approved-plugins.json").read_bytes())
+        rules = load_approvals(ROOT)
         self.assertTrue(rules)
         for name, rule in rules.items():
             self.assertEqual(name, name.lower())

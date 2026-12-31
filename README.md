@@ -8,6 +8,25 @@ Add it under `/xlsettings → Experimental → Custom Plugin Repositories`. Keep
 
 ## Plugin approvals
 
+Open [Pull requests](https://github.com/iRobsie/DalamudRepoAggregator/pulls) and
+look for **Approve plugin**. Each automated request proposes one file in
+`approvals/`. Review the untrusted metadata, publisher and every URL in Files
+changed. A request is a snapshot. Check that the source is still current.
+There is no automatic approval or package execution.
+
+- **Merge** to approve the rule. A push to main triggers validation and publication.
+- **Close without merging** to reject the case-insensitive internal name across
+  versions and feeds. To reconsider, reopen the original request if possible or
+  add a reviewed approval manually.
+- **Leave open** to keep it pending. Syncs do not comment, refresh or reissue it.
+
+The queue uses the repository's bot PR history, including closed requests, and
+creates at most five requests per sync. Keep that history intact. Revoked or
+previously published plugins, ambiguous sources and security changes to approved
+plugins require separate review. Feed failures can still trigger Actions alerts.
+GitHub's repository setting allowing Actions to create and approve pull requests
+must stay enabled. The queue only creates requests.
+
 The initial approved-plugins.json records the existing published set. Review a new
 plugin independently before adding its lowercase InternalName, exact manifest URL
 (source), author and each allowed download URL. Use {version} for the channel

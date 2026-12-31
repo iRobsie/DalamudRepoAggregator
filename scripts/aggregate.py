@@ -384,7 +384,7 @@ def utc_day():
     return dt.datetime.now(dt.UTC).date().isoformat()
 
 
-def update_source(url, old, client, today, approve):
+def update_source(url, old, client, today, approve, ignored=None):
     try:
         status, headers, body, final = client.get(url, old)
         if status == 304:
@@ -397,6 +397,8 @@ def update_source(url, old, client, today, approve):
         if old:
             previous = old["entries"]
             removed = previous.keys() - entries.keys()
+            if ignored:
+                removed = {name for name in removed if not ignored(name)}
             if (len(removed) > max(1, len(previous) / 2) or (removed and not entries)) and not approve:
                 fingerprint = hashlib.sha256(encode(sorted(removed))).hexdigest()
                 pending = old.get("pending") or {}
@@ -409,7 +411,7 @@ def update_source(url, old, client, today, approve):
             if removed and invalid and not approve:
                 raise ValueError("invalid entries coincided with removals")
             if not approve and any(ownership_changed(previous[k], entries[k])
-                                   for k in previous.keys() & entries.keys()):
+                                   for k in previous.keys() & entries.keys() if not ignored or not ignored(k)):
                 raise ValueError("plugin author or download host changed")
         if old:
             entries = {name: retain_count(entry, old["entries"].get(name))
@@ -628,10 +630,31 @@ def approved_package(rule, source, entry):
     return True
 
 
-def filter_approved(chosen, previous, approvals, review):
+def load_approvals(root):
+    rules = parse((root / "approved-plugins.json").read_bytes())
+    if not isinstance(rules, dict) or not rules:
+        raise ValueError("missing plugin approvals")
+    for path in sorted((root / "approvals").glob("*.json")):
+        document = parse(path.read_bytes())
+        if not isinstance(document, dict) or len(document) != 1:
+            raise ValueError("expected one approval per file")
+        name, rule = next(iter(document.items()))
+        if name in rules or name != name.lower() or not IDENTITY.fullmatch(name):
+            raise ValueError("duplicate or invalid plugin approval")
+        rules[name] = rule
+    return rules
+
+
+def filter_approved(chosen, previous, approvals, review, *, pending=None, fresh=(), anchors=()):
     for name, (source, raw) in list(chosen.items()):
         rule = approvals.get(name)
         if approved_package(rule, source, published_entry(source, raw)):
+            continue
+        if (pending is not None and name not in approvals and name not in previous
+                and name not in anchors):
+            if source in fresh and not raw.get("IsHide") and not retirement_notice(raw):
+                pending[name] = [source, raw]
+            del chosen[name]
             continue
         review.append(f"{name}: plugin, publisher or package path needs approval")
         old = previous.get(name)
@@ -663,8 +686,20 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     review = []
     counts, diagnostics = Counter(), []
 
+    policy = root / "approved-plugins.json"
+    approvals = None
+    if policy.exists() or root.resolve() == Path(__file__).resolve().parents[1]:
+        approvals = load_approvals(root)
+    known = set(read_json(root / ".state/known-approvals.json", [])) if os.getenv("APPROVAL_QUEUE") else set()
+
+    def ignored(name):
+        # History can suppress only unpublished candidates, never active security checks.
+        return (known and approvals is not None and name not in approvals and name not in previous
+                and name not in state.get("anchors", {})
+                and "plugin-approval/" + hashlib.sha256(name.encode()).hexdigest() in known)
+
     def update(url):
-        return update_source(url, cached.get(url), client, today, approve)
+        return update_source(url, cached.get(url), client, today, approve, ignored if known else None)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for url, (snapshot, status, invalid, error) in zip(enabled, pool.map(update, enabled)):
@@ -680,7 +715,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
                 snapshots[url] = snapshot
                 age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(snapshot["seen"])).days
                 if age <= 7:
-                    entries[url] = snapshot["entries"]
+                    entries[url] = {name: entry for name, entry in snapshot["entries"].items()
+                                    if not ignored(name)} if known else snapshot["entries"]
                 else:
                     diagnostics.append(f"{url}: expired snapshot excluded")
                     counts["expired"] += 1
@@ -689,12 +725,6 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         anchors.setdefault(name, [url, fingerprint(entry)])
     original_registry = registry
     registry = copy.deepcopy(registry)
-    policy = root / "approved-plugins.json"
-    approvals = None
-    if policy.exists() or root.resolve() == Path(__file__).resolve().parents[1]:
-        approvals = parse(policy.read_bytes())
-        if not isinstance(approvals, dict) or not approvals:
-            raise ValueError("missing plugin approvals")
     movable = previous
     if approvals is not None:
         movable = {}
@@ -707,13 +737,15 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     moves = migrate_sources(registry, movable, entries, snapshots, fresh, client, today, counts)
     enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
     chosen, duplicates, conflicts = select(entries, registry, anchors, review=review)
+    queue = os.getenv("APPROVAL_QUEUE") if not dry_run else None
+    pending = {} if queue else None
     if approvals is not None:
-        filter_approved(chosen, previous, approvals, review)
+        filter_approved(chosen, previous, approvals, review, pending=pending, fresh=fresh, anchors=anchors)
     pins = {key.lower(): url for key, url in registry["overrides"].items()}
     for item in registry["repositories"]:
         if item["url"] in enabled:
             for name in item.get("include", []):
-                if (pins.get(name.lower(), item["url"]) == item["url"]
+                if (not ignored(name.lower()) and pins.get(name.lower(), item["url"]) == item["url"]
                         and name.lower() not in entries.get(item["url"], {})):
                     review.append(f"{name}: missing from configured include source")
     output = [retain_count(published_entry(url, entry), previous.get(name, (None, None))[1])
@@ -758,6 +790,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
             original_registry.update(registry)
             atomic(root / "repositories.json", (json.dumps(registry, indent=2) + "\n").encode())
         report["published"] = True
+    if queue and report["published"]:
+        atomic(Path(queue), encode(pending))
     report["seconds"] = round(time.monotonic()-started, 2)
     print(json.dumps(report, sort_keys=True))
     if os.getenv("SOURCE_CHECK_OUTPUT"):
