@@ -1319,7 +1319,7 @@
     "Description": "This plugin will synchronize your Penumbra mods and current Glamourer state with other paired clients automatically.",
     "DownloadLinkInstall": "https://delivery-enam.playersync.io/download/plugin/install.zip",
     "DownloadLinkTesting": "https://delivery-enam.playersync.io/download/plugin/testing.zip",
-    "DownloadLinkUpdate": "https://delivery-enam.playersync.io/download/plugin/update.zip",
+    "DownloadLinkUpdate": "https://delivery-enam.playersync.io/download/plugin/install.zip",
     "IconUrl": "https://maresempiterne.io/download/plugin/icon.png",
     "InternalName": "MareSempiterne",
     "LoadPriority": 0,
