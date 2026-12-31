@@ -1,1 +1,1018 @@
-{}
+{
+  "aetherremoteclient/DownloadLinkInstall/2.10.3.3": {
+    "checked": "2026-12-31",
+    "sha256": "0f97be7f8850f98266b8a5ae0e439e81efacee2f3e796b8604380bc574b4aa94"
+  },
+  "aetherremoteclient/DownloadLinkTesting/2.10.3.3": {
+    "checked": "2026-12-31",
+    "sha256": "0f97be7f8850f98266b8a5ae0e439e81efacee2f3e796b8604380bc574b4aa94"
+  },
+  "aetherremoteclient/DownloadLinkUpdate/2.10.3.3": {
+    "checked": "2026-12-31",
+    "sha256": "0f97be7f8850f98266b8a5ae0e439e81efacee2f3e796b8604380bc574b4aa94"
+  },
+  "antiafkkick-dalamud/DownloadLinkInstall/2.1.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "e092ae41a499e1a2cf0a69eefcd4032b63ce7cc888218b38d25c932e88c2ab59"
+  },
+  "antiafkkick-dalamud/DownloadLinkUpdate/2.1.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "e092ae41a499e1a2cf0a69eefcd4032b63ce7cc888218b38d25c932e88c2ab59"
+  },
+  "ardiscard/DownloadLinkInstall/8.5": {
+    "checked": "2026-12-31",
+    "sha256": "54b139a1d62acc833b96668aac9ddb0fbe17d97dda83a0974b0eaf47dce72f2c"
+  },
+  "ardiscard/DownloadLinkUpdate/8.5": {
+    "checked": "2026-12-31",
+    "sha256": "54b139a1d62acc833b96668aac9ddb0fbe17d97dda83a0974b0eaf47dce72f2c"
+  },
+  "artisan/DownloadLinkInstall/5.0.5.0": {
+    "checked": "2026-12-31",
+    "sha256": "9abb9ac2472e8ebffd043b5aaf06836516117dae61f8337ad0d83550d917f0c9"
+  },
+  "artisan/DownloadLinkTesting/4.0.5.16": {
+    "checked": "2026-12-31",
+    "sha256": "72f295a521529303ca8e313e9ec8006e9a19194fda41c59c0486bd17dea0e529"
+  },
+  "artisan/DownloadLinkUpdate/5.0.5.0": {
+    "checked": "2026-12-31",
+    "sha256": "9abb9ac2472e8ebffd043b5aaf06836516117dae61f8337ad0d83550d917f0c9"
+  },
+  "autoduty/DownloadLinkInstall/0.0.0.410": {
+    "checked": "2026-12-31",
+    "sha256": "b83fbfd3ec40b6511f8666fe38a166e454b585852b37756a3c872cf78303ed53"
+  },
+  "autoduty/DownloadLinkTesting/0.0.0.393": {
+    "checked": "2026-12-31",
+    "sha256": "a1f8ea6717a537755e1ef8720b5a42cc6d76d7ac49384916207f0fd647462da0"
+  },
+  "autoduty/DownloadLinkUpdate/0.0.0.410": {
+    "checked": "2026-12-31",
+    "sha256": "b83fbfd3ec40b6511f8666fe38a166e454b585852b37756a3c872cf78303ed53"
+  },
+  "autohook/DownloadLinkInstall/6.1.1.7": {
+    "checked": "2026-12-31",
+    "sha256": "c8188dce7f13eb6f5eefed238e0fe54e0ba59b8b112746248a6773f90b51455c"
+  },
+  "autohook/DownloadLinkTesting/6.0.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "64b2f7e0f67166139347558697bb9f710dabbde9f8f3abee9d0399eaf14ea1b1"
+  },
+  "autohook/DownloadLinkUpdate/6.1.1.7": {
+    "checked": "2026-12-31",
+    "sha256": "c8188dce7f13eb6f5eefed238e0fe54e0ba59b8b112746248a6773f90b51455c"
+  },
+  "automaton/DownloadLinkInstall/69.242": {
+    "checked": "2026-12-31",
+    "sha256": "4e9d9fd205ae1d66dea376db9c8484bad5be467a4a8694bc46ede7697e7a9f27"
+  },
+  "automaton/DownloadLinkUpdate/69.242": {
+    "checked": "2026-12-31",
+    "sha256": "4e9d9fd205ae1d66dea376db9c8484bad5be467a4a8694bc46ede7697e7a9f27"
+  },
+  "autominion/DownloadLinkInstall/1.1.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "f2bdaeb55f8accf9928cde2b74203832f9bdcb59a15fd5b2b456b076fd844d7d"
+  },
+  "autominion/DownloadLinkUpdate/1.1.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "f2bdaeb55f8accf9928cde2b74203832f9bdcb59a15fd5b2b456b076fd844d7d"
+  },
+  "autoretainer/DownloadLinkInstall/4.6.2.43": {
+    "checked": "2026-12-31",
+    "sha256": "6811a327d28e5604dee485df3a271dac7b3e6b462bd26a6bbe2974465ea3cd0c"
+  },
+  "autoretainer/DownloadLinkTesting/4.6.2.40": {
+    "checked": "2026-12-31",
+    "sha256": "8924a6663117b7a3ae1bb2389055509a4ec8dca3f6d52420f4667593b0f6f6f5"
+  },
+  "autoretainer/DownloadLinkUpdate/4.6.2.43": {
+    "checked": "2026-12-31",
+    "sha256": "6811a327d28e5604dee485df3a271dac7b3e6b462bd26a6bbe2974465ea3cd0c"
+  },
+  "avarice/DownloadLinkInstall/2.2.0.13": {
+    "checked": "2026-12-31",
+    "sha256": "4dd51eabebd8d25a28447a6d0368810168a9141dbbdb097eb6ad52294d21318c"
+  },
+  "avarice/DownloadLinkTesting/2.2.0.15": {
+    "checked": "2026-12-31",
+    "sha256": "9bfe179a88e4dccf6099d31c57af699e5d590b11a667a8b3c3076c9d00d585b3"
+  },
+  "avarice/DownloadLinkUpdate/2.2.0.13": {
+    "checked": "2026-12-31",
+    "sha256": "4dd51eabebd8d25a28447a6d0368810168a9141dbbdb097eb6ad52294d21318c"
+  },
+  "battlevest/DownloadLinkInstall/1.0.2.8": {
+    "checked": "2026-12-31",
+    "sha256": "a0304a91876d7ec6528527ec58b588ff05735201480b111e40674001b1a3d3f4"
+  },
+  "battlevest/DownloadLinkTesting/1.0.2.9": {
+    "checked": "2026-12-31",
+    "sha256": "ef9fd3ab897332a3694e77472bad5301546335aad2b611b32641f856c8c10bb6"
+  },
+  "battlevest/DownloadLinkUpdate/1.0.2.8": {
+    "checked": "2026-12-31",
+    "sha256": "a0304a91876d7ec6528527ec58b588ff05735201480b111e40674001b1a3d3f4"
+  },
+  "bocchi/DownloadLinkInstall/5.1.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "11f86d94e472593798e56dea0a59097e61490879e36fd109b267d66c4edaf29f"
+  },
+  "bocchi/DownloadLinkUpdate/5.1.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "11f86d94e472593798e56dea0a59097e61490879e36fd109b267d66c4edaf29f"
+  },
+  "bossmod/DownloadLinkInstall/7.5.8.31": {
+    "checked": "2026-12-31",
+    "sha256": "4030d2f040f7a903d2f0e2c1c08556d1e53b9471f8709ae47db5184563bd2a8c"
+  },
+  "bossmod/DownloadLinkTesting/7.5.8.23": {
+    "checked": "2026-12-31",
+    "sha256": "7609efa3109a5666430f65a7a8c22d278e8b2595f27a0df60d7d338258ad2415"
+  },
+  "bossmod/DownloadLinkUpdate/7.5.8.31": {
+    "checked": "2026-12-31",
+    "sha256": "4030d2f040f7a903d2f0e2c1c08556d1e53b9471f8709ae47db5184563bd2a8c"
+  },
+  "bossmodreborn/DownloadLinkInstall/7.5.8.39": {
+    "checked": "2026-12-31",
+    "sha256": "b1b3a44f51158e291f5dc0471b915ee112b910d25e4ad9735445d301224532a8"
+  },
+  "bossmodreborn/DownloadLinkTesting/7.5.8.17": {
+    "checked": "2026-12-31",
+    "sha256": "6ff1a12143d90187e737e9628acfe5dd203866054af65edeebe91f81c4423fff"
+  },
+  "bossmodreborn/DownloadLinkUpdate/7.5.8.39": {
+    "checked": "2026-12-31",
+    "sha256": "b1b3a44f51158e291f5dc0471b915ee112b910d25e4ad9735445d301224532a8"
+  },
+  "bsthelper/DownloadLinkInstall/20.0.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "f7d63a17aeb2e430a20de90068836cdc38613f8d40201e9db8cef931deb8f7d6"
+  },
+  "bsthelper/DownloadLinkUpdate/20.0.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "f7d63a17aeb2e430a20de90068836cdc38613f8d40201e9db8cef931deb8f7d6"
+  },
+  "buildingway/DownloadLinkInstall/1.0.1.6": {
+    "checked": "2026-12-31",
+    "sha256": "a0e46fb3cc33a5f6adc2cc97fba2eb1c20fc6f460b91056c4f0856d7dbab9d1b"
+  },
+  "buildingway/DownloadLinkUpdate/1.0.1.6": {
+    "checked": "2026-12-31",
+    "sha256": "a0e46fb3cc33a5f6adc2cc97fba2eb1c20fc6f460b91056c4f0856d7dbab9d1b"
+  },
+  "bypassemote/DownloadLinkInstall/2.4.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "923350e565d4df172d1c4bd23c9995b31cb4da6f429de37417d22ce634c7f0f9"
+  },
+  "bypassemote/DownloadLinkTesting/2.4.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "923350e565d4df172d1c4bd23c9995b31cb4da6f429de37417d22ce634c7f0f9"
+  },
+  "bypassemote/DownloadLinkUpdate/2.4.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "923350e565d4df172d1c4bd23c9995b31cb4da6f429de37417d22ce634c7f0f9"
+  },
+  "cammy/DownloadLinkInstall/2.1.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "87a367ba61ec3ec59aa39a1713eb8cfbb8995222083195bca15b546ea18f5958"
+  },
+  "cammy/DownloadLinkTesting/2.1.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "87a367ba61ec3ec59aa39a1713eb8cfbb8995222083195bca15b546ea18f5958"
+  },
+  "cammy/DownloadLinkUpdate/2.1.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "87a367ba61ec3ec59aa39a1713eb8cfbb8995222083195bca15b546ea18f5958"
+  },
+  "cattweaks/DownloadLinkInstall/1.7.0.1": {
+    "checked": "2026-12-31",
+    "sha256": "53cda24fbd1291c718749108e6a982feeeed460944ca29c2cc40b9ef5ded5c5a"
+  },
+  "cattweaks/DownloadLinkTesting/1.7.0.1": {
+    "checked": "2026-12-31",
+    "sha256": "53cda24fbd1291c718749108e6a982feeeed460944ca29c2cc40b9ef5ded5c5a"
+  },
+  "cattweaks/DownloadLinkUpdate/1.7.0.1": {
+    "checked": "2026-12-31",
+    "sha256": "53cda24fbd1291c718749108e6a982feeeed460944ca29c2cc40b9ef5ded5c5a"
+  },
+  "chattools/DownloadLinkInstall/5.0.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "cfbf8708d6c2cf10f6e187d679da723c004ca2923fdf66f0831c08e177a03eba"
+  },
+  "chattools/DownloadLinkTesting/5.0.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "cfbf8708d6c2cf10f6e187d679da723c004ca2923fdf66f0831c08e177a03eba"
+  },
+  "chattools/DownloadLinkUpdate/5.0.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "cfbf8708d6c2cf10f6e187d679da723c004ca2923fdf66f0831c08e177a03eba"
+  },
+  "chilledleves/DownloadLinkInstall/1.0.2.9": {
+    "checked": "2026-12-31",
+    "sha256": "021cad913854bb985d00f1bb4bfa6d3af9c5930efeb8a66f0abf66bb9fe1cd29"
+  },
+  "chilledleves/DownloadLinkUpdate/1.0.2.9": {
+    "checked": "2026-12-31",
+    "sha256": "021cad913854bb985d00f1bb4bfa6d3af9c5930efeb8a66f0abf66bb9fe1cd29"
+  },
+  "chocoholic/DownloadLinkInstall/0.0.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "4e11939a73bf7e31e829fecf23a854fe0a58eb909b8d4b638b205e0d1e3768d7"
+  },
+  "chocoholic/DownloadLinkUpdate/0.0.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "4e11939a73bf7e31e829fecf23a854fe0a58eb909b8d4b638b205e0d1e3768d7"
+  },
+  "copeseethemeld/DownloadLinkInstall/0.0.3.1": {
+    "checked": "2026-12-31",
+    "sha256": "8740157a26b149983048773451d32334b1ea44ade21bb6110fc93cc7e68b6305"
+  },
+  "copeseethemeld/DownloadLinkUpdate/0.0.3.1": {
+    "checked": "2026-12-31",
+    "sha256": "8740157a26b149983048773451d32334b1ea44ade21bb6110fc93cc7e68b6305"
+  },
+  "deliveroo/DownloadLinkInstall/7.5.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "1e02538808916c6d8c84661f4d4930ba932f7c9e6b4e682d2fe139a603e7bbb0"
+  },
+  "deliveroo/DownloadLinkUpdate/7.5.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "1e02538808916c6d8c84661f4d4930ba932f7c9e6b4e682d2fe139a603e7bbb0"
+  },
+  "dropbox/DownloadLinkInstall/1.0.2.15": {
+    "checked": "2026-12-31",
+    "sha256": "de0a5499368fc649eaf53fd252403780854811d9a7d9183599c28d1633a11b2e"
+  },
+  "dropbox/DownloadLinkTesting/1.0.2.14": {
+    "checked": "2026-12-31",
+    "sha256": "4fdf166259e3d9b2e1549a988c79e03515b783cf79cce59ed30799b8d85be49c"
+  },
+  "dropbox/DownloadLinkUpdate/1.0.2.15": {
+    "checked": "2026-12-31",
+    "sha256": "de0a5499368fc649eaf53fd252403780854811d9a7d9183599c28d1633a11b2e"
+  },
+  "dsreyelocator/DownloadLinkInstall/2.0.1.10": {
+    "checked": "2026-12-31",
+    "sha256": "9e963c22d5d4234893f472a330620c0975ded118274e235093b9782acf3c36da"
+  },
+  "dsreyelocator/DownloadLinkTesting/2.0.1.4": {
+    "checked": "2026-12-31",
+    "sha256": "6dba0b45514d3d6e42e796ebd3976a179e51082aa9a5324ecaa4cf275d37c0d9"
+  },
+  "dsreyelocator/DownloadLinkUpdate/2.0.1.10": {
+    "checked": "2026-12-31",
+    "sha256": "9e963c22d5d4234893f472a330620c0975ded118274e235093b9782acf3c36da"
+  },
+  "dynamicbridge/DownloadLinkInstall/1.0.8.9": {
+    "checked": "2026-12-31",
+    "sha256": "8ecdac764e2195a9c637ab15faafc9e268cb7da4ca9bde6d567d8a6307d3dc26"
+  },
+  "dynamicbridge/DownloadLinkTesting/1.0.8.12": {
+    "checked": "2026-12-31",
+    "sha256": "3632835071a5af7360a9d4576370e14a03f28c1063e590cd77045e9cecc188d2"
+  },
+  "dynamicbridge/DownloadLinkUpdate/1.0.8.9": {
+    "checked": "2026-12-31",
+    "sha256": "8ecdac764e2195a9c637ab15faafc9e268cb7da4ca9bde6d567d8a6307d3dc26"
+  },
+  "explorersicebox/DownloadLinkInstall/1.1.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "6dc89a9eb059531bebdb12c2c73cc40f12a22faa1dc4677d5839f891162a3f53"
+  },
+  "explorersicebox/DownloadLinkUpdate/1.1.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "6dc89a9eb059531bebdb12c2c73cc40f12a22faa1dc4677d5839f891162a3f53"
+  },
+  "fcch/DownloadLinkInstall/2.9.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "8a5dd1e580f90ecc0baa26bfc4946c186a7c4df15a1fb951c6ba3236ccc7c577"
+  },
+  "fcch/DownloadLinkUpdate/2.9.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "8a5dd1e580f90ecc0baa26bfc4946c186a7c4df15a1fb951c6ba3236ccc7c577"
+  },
+  "fctracker/DownloadLinkInstall/0.0.0.45": {
+    "checked": "2026-12-31",
+    "sha256": "a07460b3e75c37072c209ca8172c5d0be6312006939bd56b09885ff264615ee3"
+  },
+  "fctracker/DownloadLinkTesting/0.0.0.35": {
+    "checked": "2026-12-31",
+    "sha256": "0c910d263167fd52b4cce94adc75e90d8b95f5d2ce9affec805d38b704438504"
+  },
+  "fctracker/DownloadLinkUpdate/0.0.0.45": {
+    "checked": "2026-12-31",
+    "sha256": "a07460b3e75c37072c209ca8172c5d0be6312006939bd56b09885ff264615ee3"
+  },
+  "fflogsviewer/DownloadLinkInstall/2.5.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "f58831bd4c119080b4613caedef030947f506b46db6a32a08249c66b4867a46b"
+  },
+  "fflogsviewer/DownloadLinkTesting/2.5.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "f58831bd4c119080b4613caedef030947f506b46db6a32a08249c66b4867a46b"
+  },
+  "fflogsviewer/DownloadLinkUpdate/2.5.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "f58831bd4c119080b4613caedef030947f506b46db6a32a08249c66b4867a46b"
+  },
+  "fidgetspinner/DownloadLinkInstall/0.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "7db1d838e8c06350e3001fd6a49b6ec4cbee50f66ddbb1d6092a860a40eefb75"
+  },
+  "fidgetspinner/DownloadLinkTesting/0.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "7db1d838e8c06350e3001fd6a49b6ec4cbee50f66ddbb1d6092a860a40eefb75"
+  },
+  "fidgetspinner/DownloadLinkUpdate/0.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "7db1d838e8c06350e3001fd6a49b6ec4cbee50f66ddbb1d6092a860a40eefb75"
+  },
+  "fishnotify/DownloadLinkInstall/10.1": {
+    "checked": "2026-12-31",
+    "sha256": "cff9d2a948e2dc4e94aec1c048a7651810f8d6ec6ce2d9f295945d69554e3921"
+  },
+  "fishnotify/DownloadLinkUpdate/10.1": {
+    "checked": "2026-12-31",
+    "sha256": "cff9d2a948e2dc4e94aec1c048a7651810f8d6ec6ce2d9f295945d69554e3921"
+  },
+  "friendloginnotifier/DownloadLinkInstall/1.1.1.0": {
+    "checked": "2026-12-31",
+    "sha256": "260b9b2444497514683c1dbe58ce6aa71c6a523b137ebaf00652f445b815ccf9"
+  },
+  "friendloginnotifier/DownloadLinkUpdate/1.1.1.0": {
+    "checked": "2026-12-31",
+    "sha256": "260b9b2444497514683c1dbe58ce6aa71c6a523b137ebaf00652f445b815ccf9"
+  },
+  "gatherbuddyreborn/DownloadLinkInstall/7.5.8.40": {
+    "checked": "2026-12-31",
+    "sha256": "a184bc4288e62dcd02c85b10fe71de67a8d75896d1ced4f590c3a8a4768032c6"
+  },
+  "gatherbuddyreborn/DownloadLinkTesting/7.5.8.24": {
+    "checked": "2026-12-31",
+    "sha256": "f35c93ae65c3c60b243cfbf2276ee8555056bcb82437dbd210ce0709630883f4"
+  },
+  "gatherbuddyreborn/DownloadLinkUpdate/7.5.8.40": {
+    "checked": "2026-12-31",
+    "sha256": "a184bc4288e62dcd02c85b10fe71de67a8d75896d1ced4f590c3a8a4768032c6"
+  },
+  "gatherchill/DownloadLinkInstall/1.0.0.21": {
+    "checked": "2026-12-31",
+    "sha256": "48f71328bced69dea5d899a258a7d3e67462ab1c42fe48fd0c14de229c523dc3"
+  },
+  "gatherchill/DownloadLinkUpdate/1.0.0.21": {
+    "checked": "2026-12-31",
+    "sha256": "48f71328bced69dea5d899a258a7d3e67462ab1c42fe48fd0c14de229c523dc3"
+  },
+  "gearsetreminder/DownloadLinkInstall/1.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "5bd4522f3061f00f07b18641f6c6bacac51ec038ed2406b03117286a3dee18fd"
+  },
+  "gearsetreminder/DownloadLinkUpdate/1.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "5bd4522f3061f00f07b18641f6c6bacac51ec038ed2406b03117286a3dee18fd"
+  },
+  "gearsetter/DownloadLinkInstall/4.3": {
+    "checked": "2026-12-31",
+    "sha256": "1b1de524c2a17d935f7307066ecee4ff614eb5c182c5ff089cef50993b7b6f03"
+  },
+  "gearsetter/DownloadLinkUpdate/4.3": {
+    "checked": "2026-12-31",
+    "sha256": "1b1de524c2a17d935f7307066ecee4ff614eb5c182c5ff089cef50993b7b6f03"
+  },
+  "glamourlog/DownloadLinkInstall/15.81": {
+    "checked": "2026-12-31",
+    "sha256": "9fa754855b11ed6ff2ab5782b5b00f27035991315ad19e98011b2c396621662c"
+  },
+  "glamourlog/DownloadLinkUpdate/15.81": {
+    "checked": "2026-12-31",
+    "sha256": "9fa754855b11ed6ff2ab5782b5b00f27035991315ad19e98011b2c396621662c"
+  },
+  "grabbyslappy/DownloadLinkInstall/0.2.56.0": {
+    "checked": "2026-12-31",
+    "sha256": "657b565ae680047c4e872b07b07283fb1e4410cd65a611aa327373847956d569"
+  },
+  "grabbyslappy/DownloadLinkTesting/0.2.56.0": {
+    "checked": "2026-12-31",
+    "sha256": "657b565ae680047c4e872b07b07283fb1e4410cd65a611aa327373847956d569"
+  },
+  "grabbyslappy/DownloadLinkUpdate/0.2.56.0": {
+    "checked": "2026-12-31",
+    "sha256": "657b565ae680047c4e872b07b07283fb1e4410cd65a611aa327373847956d569"
+  },
+  "henchman/DownloadLinkInstall/4.0.0.15": {
+    "checked": "2026-12-31",
+    "sha256": "a77266bc64d3ad5419cb9a1b4f442d095ed4cbb88056b25eaecbe382c5873aa1"
+  },
+  "henchman/DownloadLinkUpdate/4.0.0.15": {
+    "checked": "2026-12-31",
+    "sha256": "a77266bc64d3ad5419cb9a1b4f442d095ed4cbb88056b25eaecbe382c5873aa1"
+  },
+  "hoardfarm/DownloadLinkTesting/1.6.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "adce1a398fd2502211cc3f081ddcd6704c3f1f104044a10cde67af1d62299711"
+  },
+  "huntalerts/DownloadLinkInstall/1.4.1.16": {
+    "checked": "2026-12-31",
+    "sha256": "db339b62d9f04b891e3d754a809f652b97082113be8fa777d70f204afaaaa72a"
+  },
+  "huntalerts/DownloadLinkUpdate/1.4.1.16": {
+    "checked": "2026-12-31",
+    "sha256": "db339b62d9f04b891e3d754a809f652b97082113be8fa777d70f204afaaaa72a"
+  },
+  "hunttrainassistant/DownloadLinkInstall/1.0.2.15": {
+    "checked": "2026-12-31",
+    "sha256": "bd05feee1b719b07b9bf00fc4f33a7e4eca22b9220c504f082ed9aef30f348bd"
+  },
+  "hunttrainassistant/DownloadLinkTesting/1.0.2.16": {
+    "checked": "2026-12-31",
+    "sha256": "6c40f13c57e93eb99c2ef1ffe3ab0675fa34fbf760ae4549d52ace0d1e871ec9"
+  },
+  "hunttrainassistant/DownloadLinkUpdate/1.0.2.15": {
+    "checked": "2026-12-31",
+    "sha256": "bd05feee1b719b07b9bf00fc4f33a7e4eca22b9220c504f082ed9aef30f348bd"
+  },
+  "hyperborea/DownloadLinkInstall/1.0.1.3": {
+    "checked": "2026-12-31",
+    "sha256": "ae1c75d9b4700a307b56f3e400030fd6dd0742447217b837e0b850c91ef184e9"
+  },
+  "hyperborea/DownloadLinkTesting/1.0.1.1": {
+    "checked": "2026-12-31",
+    "sha256": "e6daa6082e037bd9be8c0a6fce9dccca6641cd618a239797e41249657f7b93be"
+  },
+  "hyperborea/DownloadLinkUpdate/1.0.1.3": {
+    "checked": "2026-12-31",
+    "sha256": "ae1c75d9b4700a307b56f3e400030fd6dd0742447217b837e0b850c91ef184e9"
+  },
+  "ice/DownloadLinkInstall/1.0.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "f18f34889dc7a533ee5a3836cefd8fae3009c6dd5d746157305ca60d6edf9f0a"
+  },
+  "ice/DownloadLinkUpdate/1.0.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "f18f34889dc7a533ee5a3836cefd8fae3009c6dd5d746157305ca60d6edf9f0a"
+  },
+  "imagenation/DownloadLinkInstall/1.0.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "61ec25298b0a72fca068707705e1627baee0c5ddae1ed9ae5a7df98ba020ed4d"
+  },
+  "imagenation/DownloadLinkUpdate/1.0.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "61ec25298b0a72fca068707705e1627baee0c5ddae1ed9ae5a7df98ba020ed4d"
+  },
+  "interjection/DownloadLinkInstall/0.0.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "b0ed416fae319ab2a4b71099bb740746a6aad499385bf49cf04f4c209ad51d68"
+  },
+  "interjection/DownloadLinkUpdate/0.0.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "b0ed416fae319ab2a4b71099bb740746a6aad499385bf49cf04f4c209ad51d68"
+  },
+  "kitchensink/DownloadLinkInstall/4.0": {
+    "checked": "2026-12-31",
+    "sha256": "1201787971388d05c6657c2e8df58bd5cc6c39641a0cfabc94f63b7f0be611dc"
+  },
+  "kitchensink/DownloadLinkUpdate/4.0": {
+    "checked": "2026-12-31",
+    "sha256": "1201787971388d05c6657c2e8df58bd5cc6c39641a0cfabc94f63b7f0be611dc"
+  },
+  "knightshopper/DownloadLinkInstall/1.1.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "0def981e9f2f8f24de8e960fc8f513c2823092a99d2deba590a86769a69c1779"
+  },
+  "knightshopper/DownloadLinkUpdate/1.1.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "0def981e9f2f8f24de8e960fc8f513c2823092a99d2deba590a86769a69c1779"
+  },
+  "lazyloot/DownloadLinkInstall/5.4.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "ecbea3197921b1b99e34ecbb2dc8ddd8960b78704237e865eb745e35d88472b0"
+  },
+  "lazyloot/DownloadLinkUpdate/5.4.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "ecbea3197921b1b99e34ecbb2dc8ddd8960b78704237e865eb745e35d88472b0"
+  },
+  "lifestream/DownloadLinkInstall/2.6.1.10": {
+    "checked": "2026-12-31",
+    "sha256": "c61c46d28f34154a3daca3cb3168dbeac78387f45f9a3c9cc1c92ca27148dc62"
+  },
+  "lifestream/DownloadLinkTesting/2.6.2.6": {
+    "checked": "2026-12-31",
+    "sha256": "50ad130d7aa4202816c31fe866bac17871d087785eca44d48f03fc1eec7b2b85"
+  },
+  "lifestream/DownloadLinkUpdate/2.6.1.10": {
+    "checked": "2026-12-31",
+    "sha256": "c61c46d28f34154a3daca3cb3168dbeac78387f45f9a3c9cc1c92ca27148dc62"
+  },
+  "lightlesssync/DownloadLinkInstall/3.3.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "3c7a8499490c40393224b19b0ef6d0e8d9cf87d2b95b52ac531436b870b337fc"
+  },
+  "lightlesssync/DownloadLinkTesting/3.3.3.7": {
+    "checked": "2026-12-31",
+    "sha256": "f1fd4c70ccef422eaff6196237233b5272a16e8c35b2922d5f7ae405a465b0f4"
+  },
+  "lightlesssync/DownloadLinkUpdate/3.3.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "3c7a8499490c40393224b19b0ef6d0e8d9cf87d2b95b52ac531436b870b337fc"
+  },
+  "mappingtherealm/DownloadLinkInstall/2.0.0.7": {
+    "checked": "2026-12-31",
+    "sha256": "80aaf05379156a22755be0500922730d2e1c93ac52a70baae4818e24778b0fe6"
+  },
+  "mappingtherealm/DownloadLinkUpdate/2.0.0.7": {
+    "checked": "2026-12-31",
+    "sha256": "80aaf05379156a22755be0500922730d2e1c93ac52a70baae4818e24778b0fe6"
+  },
+  "maresempiterne/DownloadLinkInstall/1.15.6.4": {
+    "checked": "2026-12-31",
+    "sha256": "2d7e36c76bae9f0e5ed41d36f97a1b403bd37de95b494c55e1c621a3b68fb525"
+  },
+  "maresempiterne/DownloadLinkTesting/1.15.6.12": {
+    "checked": "2026-12-31",
+    "sha256": "3691486655a5d1ebb7e81b5510f6e96933ae59fd655d06799689847e5c886d77"
+  },
+  "maresempiterne/DownloadLinkUpdate/1.15.6.4": {
+    "checked": "2026-12-31",
+    "sha256": "2d7e36c76bae9f0e5ed41d36f97a1b403bd37de95b494c55e1c621a3b68fb525"
+  },
+  "marketbuddy/DownloadLinkInstall/0.2.4.2": {
+    "checked": "2026-12-31",
+    "sha256": "88e2dcb809a7dc587a223fc8d5b0291f6b94ddea2e4c1737c25f98707060609e"
+  },
+  "marketbuddy/DownloadLinkUpdate/0.2.4.2": {
+    "checked": "2026-12-31",
+    "sha256": "88e2dcb809a7dc587a223fc8d5b0291f6b94ddea2e4c1737c25f98707060609e"
+  },
+  "maskedcarnivale/DownloadLinkTesting/0.0.0.7": {
+    "checked": "2026-12-31",
+    "sha256": "ac0ceb621f60f75bbb02860bd305de667e33a53caf36e975c5ce4cd8662e21cd"
+  },
+  "meownet/DownloadLinkTesting/0.0.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "3b1845191c7c593524206a704cbd0bfc8cf5fd63383c4ad685caf07287f2c9d6"
+  },
+  "mogmail/DownloadLinkInstall/1.4.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "c11afe3792c761fcfbf3668819be0ebf1ff9a2941e1ca599dd7b51dffe2b4c8b"
+  },
+  "mogmail/DownloadLinkUpdate/1.4.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "c11afe3792c761fcfbf3668819be0ebf1ff9a2941e1ca599dd7b51dffe2b4c8b"
+  },
+  "mogvault/DownloadLinkInstall/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "58adfdad0c9541758d8c60f6f1fe77a2dfec488d027bfa7cf74c64104d61f4a7"
+  },
+  "mogvault/DownloadLinkUpdate/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "58adfdad0c9541758d8c60f6f1fe77a2dfec488d027bfa7cf74c64104d61f4a7"
+  },
+  "necrolens/DownloadLinkInstall/1.0.8.12": {
+    "checked": "2026-12-31",
+    "sha256": "12d3224a2e855115b0fd43705fcb364e8897e0064c838b818c5935302779e334"
+  },
+  "necrolens/DownloadLinkUpdate/1.0.8.12": {
+    "checked": "2026-12-31",
+    "sha256": "12d3224a2e855115b0fd43705fcb364e8897e0064c838b818c5935302779e334"
+  },
+  "noclippy/DownloadLinkInstall/0.5.0.24": {
+    "checked": "2026-12-31",
+    "sha256": "2503c98a29eda1dbac280f8d950741dfc18b0ab2bc3cab9aa9fd9a4f8450e3e2"
+  },
+  "noclippy/DownloadLinkTesting/0.5.0.24": {
+    "checked": "2026-12-31",
+    "sha256": "2503c98a29eda1dbac280f8d950741dfc18b0ab2bc3cab9aa9fd9a4f8450e3e2"
+  },
+  "noclippy/DownloadLinkUpdate/0.5.0.24": {
+    "checked": "2026-12-31",
+    "sha256": "2503c98a29eda1dbac280f8d950741dfc18b0ab2bc3cab9aa9fd9a4f8450e3e2"
+  },
+  "objectexplorer/DownloadLinkInstall/1.0.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "59f95db7fdc4edd4562e71b475782ef6b5286bd93219261c60b55ba6186f29fb"
+  },
+  "objectexplorer/DownloadLinkUpdate/1.0.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "59f95db7fdc4edd4562e71b475782ef6b5286bd93219261c60b55ba6186f29fb"
+  },
+  "orbwalker/DownloadLinkInstall/1.0.1.11": {
+    "checked": "2026-12-31",
+    "sha256": "09f7eb0a28c8e51147a0bc511c81a64553dec7ce9f631a3d60fd1c7c2db4ff8f"
+  },
+  "orbwalker/DownloadLinkUpdate/1.0.1.11": {
+    "checked": "2026-12-31",
+    "sha256": "09f7eb0a28c8e51147a0bc511c81a64553dec7ce9f631a3d60fd1c7c2db4ff8f"
+  },
+  "paissawah/DownloadLinkInstall/20.0.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "d93ab628edb3824874ff84bea9d4e255f39654ef65b0ff96bf409126caa40e92"
+  },
+  "paissawah/DownloadLinkUpdate/20.0.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "d93ab628edb3824874ff84bea9d4e255f39654ef65b0ff96bf409126caa40e92"
+  },
+  "palantir/DownloadLinkInstall/0.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "79f6e82aeb19324562dd1ceb8ae4af43d89faa5061171cfdf47c3a3f31c6ec28"
+  },
+  "palantir/DownloadLinkUpdate/0.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "79f6e82aeb19324562dd1ceb8ae4af43d89faa5061171cfdf47c3a3f31c6ec28"
+  },
+  "pandorasbox/DownloadLinkInstall/1.7.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "70556bcc3f78f89e0c88009db2b4e72a6ba5e2ed81ac307f1bca2be35eddbc9d"
+  },
+  "pandorasbox/DownloadLinkTesting/1.6.4.2": {
+    "checked": "2026-12-31",
+    "sha256": "e77caaa9c89bea319a8b9c7df197b67c9f84c322fc59fe18af7bc5297c2bd339"
+  },
+  "pandorasbox/DownloadLinkUpdate/1.7.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "70556bcc3f78f89e0c88009db2b4e72a6ba5e2ed81ac307f1bca2be35eddbc9d"
+  },
+  "partyfinderex/DownloadLinkInstall/0.1.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "194223121a3c5ff8c3c300ab8f7980646e5a28b475d3b456a82bbad9f1c89e58"
+  },
+  "partyfinderex/DownloadLinkUpdate/0.1.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "194223121a3c5ff8c3c300ab8f7980646e5a28b475d3b456a82bbad9f1c89e58"
+  },
+  "passportcheckerreborn/DownloadLinkInstall/7.5.8.8": {
+    "checked": "2026-12-31",
+    "sha256": "8877db46dd3386ede23000f40d3a720cd4f84431d6e30a1067b6d79c8751f7ba"
+  },
+  "passportcheckerreborn/DownloadLinkUpdate/7.5.8.8": {
+    "checked": "2026-12-31",
+    "sha256": "8877db46dd3386ede23000f40d3a720cd4f84431d6e30a1067b6d79c8751f7ba"
+  },
+  "penumbraorganizer.plugin/DownloadLinkInstall/0.7.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "a9f54ed455d966a58fa56ca89f4b5b5c011f60122bc6d231c2d5a74ca25f28a0"
+  },
+  "penumbraorganizer.plugin/DownloadLinkTesting/0.7.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "a9f54ed455d966a58fa56ca89f4b5b5c011f60122bc6d231c2d5a74ca25f28a0"
+  },
+  "penumbraorganizer.plugin/DownloadLinkUpdate/0.7.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "a9f54ed455d966a58fa56ca89f4b5b5c011f60122bc6d231c2d5a74ca25f28a0"
+  },
+  "pluginpresetmanager/DownloadLinkInstall/20.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "2d6b5091f8ebdb5b7fff2945cb97da3c77e091d53aacd56cf2dcb428748660cf"
+  },
+  "pluginpresetmanager/DownloadLinkUpdate/20.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "2d6b5091f8ebdb5b7fff2945cb97da3c77e091d53aacd56cf2dcb428748660cf"
+  },
+  "prioritizer/DownloadLinkInstall/2.0.1.4": {
+    "checked": "2026-12-31",
+    "sha256": "4a9e235b492a682ac131a11a3119265d1b8ce691bb3df20a936b321c35e9c032"
+  },
+  "prioritizer/DownloadLinkUpdate/2.0.1.4": {
+    "checked": "2026-12-31",
+    "sha256": "4a9e235b492a682ac131a11a3119265d1b8ce691bb3df20a936b321c35e9c032"
+  },
+  "projectgagspeak/DownloadLinkInstall/2.2.6.0": {
+    "checked": "2026-12-31",
+    "sha256": "71a49a102848377752899ec0f1ee93583d56c88a16925ee48a537a8e5892c56d"
+  },
+  "projectgagspeak/DownloadLinkTesting/2.2.6.0": {
+    "checked": "2026-12-31",
+    "sha256": "71a49a102848377752899ec0f1ee93583d56c88a16925ee48a537a8e5892c56d"
+  },
+  "projectgagspeak/DownloadLinkUpdate/2.2.6.0": {
+    "checked": "2026-12-31",
+    "sha256": "71a49a102848377752899ec0f1ee93583d56c88a16925ee48a537a8e5892c56d"
+  },
+  "questionable/DownloadLinkInstall/16.1.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "a6b5e743e449113bd5febfd23f11427f63dde1f2df9b513dff15b91ca3ad6838"
+  },
+  "questionable/DownloadLinkTesting/16.2.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "904ce9f5b020adf5a7051eb12514a35ac547cbf485f0835ac5b835658f81801a"
+  },
+  "questionable/DownloadLinkUpdate/16.1.0.11": {
+    "checked": "2026-12-31",
+    "sha256": "a6b5e743e449113bd5febfd23f11427f63dde1f2df9b513dff15b91ca3ad6838"
+  },
+  "quicktransfer/DownloadLinkInstall/2.2.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "c18e4219ecd9f6f5946175c22bde640173702e8e90472ebc6461c3cea05dc75e"
+  },
+  "quicktransfer/DownloadLinkUpdate/2.2.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "c18e4219ecd9f6f5946175c22bde640173702e8e90472ebc6461c3cea05dc75e"
+  },
+  "reaction/DownloadLinkInstall/1.3.5.1": {
+    "checked": "2026-12-31",
+    "sha256": "eecc40b47f9e772b587ae214687b061a138301d8a0b07dc1fc2668e0d745f3ee"
+  },
+  "reaction/DownloadLinkTesting/1.3.5.1": {
+    "checked": "2026-12-31",
+    "sha256": "eecc40b47f9e772b587ae214687b061a138301d8a0b07dc1fc2668e0d745f3ee"
+  },
+  "reaction/DownloadLinkUpdate/1.3.5.1": {
+    "checked": "2026-12-31",
+    "sha256": "eecc40b47f9e772b587ae214687b061a138301d8a0b07dc1fc2668e0d745f3ee"
+  },
+  "reactionex/DownloadLinkInstall/1.0.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "7b787b922be77838de34d04a0199cd956fd3cb37c15e8f96eebb11d90636bbc1"
+  },
+  "reactionex/DownloadLinkUpdate/1.0.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "7b787b922be77838de34d04a0199cd956fd3cb37c15e8f96eebb11d90636bbc1"
+  },
+  "relictracker/DownloadLinkInstall/3.1.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "5c95882060e4d3f7a883d87e50ffa5d9b6326e9e4a355d398cf23d92af95882c"
+  },
+  "relictracker/DownloadLinkUpdate/3.1.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "5c95882060e4d3f7a883d87e50ffa5d9b6326e9e4a355d398cf23d92af95882c"
+  },
+  "repairdeez/DownloadLinkInstall/20.0.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "3ccd3740d7169031cad33ce94eceb4df29d196198ec529483fada82bf419fcbc"
+  },
+  "repairdeez/DownloadLinkUpdate/20.0.0.9": {
+    "checked": "2026-12-31",
+    "sha256": "3ccd3740d7169031cad33ce94eceb4df29d196198ec529483fada82bf419fcbc"
+  },
+  "rotationsolver/DownloadLinkInstall/7.5.8.36": {
+    "checked": "2026-12-31",
+    "sha256": "d6fdec09c73e5ccf09e1400e2c6803bbfe46fcabb57cf48631ec2f7c25a6c4f8"
+  },
+  "rotationsolver/DownloadLinkTesting/7.4.1.2": {
+    "checked": "2026-12-31",
+    "sha256": "64a8b443b8424b7d59ac81a43dd5844ec702d5e9406c3847b90939e1f1136d27"
+  },
+  "rotationsolver/DownloadLinkUpdate/7.5.8.36": {
+    "checked": "2026-12-31",
+    "sha256": "d6fdec09c73e5ccf09e1400e2c6803bbfe46fcabb57cf48631ec2f7c25a6c4f8"
+  },
+  "saucy/DownloadLinkInstall/2.3.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "a1bb7a147c7a5cfa5dde0b16837c6b88c73092c3154602ac819468ec718dc948"
+  },
+  "saucy/DownloadLinkUpdate/2.3.0.2": {
+    "checked": "2026-12-31",
+    "sha256": "a1bb7a147c7a5cfa5dde0b16837c6b88c73092c3154602ac819468ec718dc948"
+  },
+  "selectstring/DownloadLinkInstall/1.0.1.12": {
+    "checked": "2026-12-31",
+    "sha256": "64216a78560f904a218b5877df9dd4fb13bdc8269d0d009542fb874a1bb60690"
+  },
+  "selectstring/DownloadLinkTesting/1.0.1.13": {
+    "checked": "2026-12-31",
+    "sha256": "cb49965ee1b0929151472432945cea3294f4a413ba0b74a76ced70fbe851a66a"
+  },
+  "selectstring/DownloadLinkUpdate/1.0.1.12": {
+    "checked": "2026-12-31",
+    "sha256": "64216a78560f904a218b5877df9dd4fb13bdc8269d0d009542fb874a1bb60690"
+  },
+  "simpleminigames/DownloadLinkInstall/1.0.4.0": {
+    "checked": "2026-12-31",
+    "sha256": "ff081cc4b4e85e91b71aba7e8bd5b4b618808c428f98f8d58e01c748d04ee53d"
+  },
+  "simpleminigames/DownloadLinkUpdate/1.0.4.0": {
+    "checked": "2026-12-31",
+    "sha256": "ff081cc4b4e85e91b71aba7e8bd5b4b618808c428f98f8d58e01c748d04ee53d"
+  },
+  "skippy/DownloadLinkInstall/2.3.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "21fb3f144c2fd6833312e864c5217d52603894ed030a0b9be5244012d973b1fc"
+  },
+  "skippy/DownloadLinkTesting/2.3.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "21fb3f144c2fd6833312e864c5217d52603894ed030a0b9be5244012d973b1fc"
+  },
+  "skippy/DownloadLinkUpdate/2.3.2.0": {
+    "checked": "2026-12-31",
+    "sha256": "21fb3f144c2fd6833312e864c5217d52603894ed030a0b9be5244012d973b1fc"
+  },
+  "somethingneeddoing/DownloadLinkInstall/15.20": {
+    "checked": "2026-12-31",
+    "sha256": "77a8dd5b01e6b77c081496b90c068873981744fcf51f2ef9f7f699d0e82fd506"
+  },
+  "somethingneeddoing/DownloadLinkUpdate/15.20": {
+    "checked": "2026-12-31",
+    "sha256": "77a8dd5b01e6b77c081496b90c068873981744fcf51f2ef9f7f699d0e82fd506"
+  },
+  "splatoon/DownloadLinkInstall/3.9.2.34": {
+    "checked": "2026-12-31",
+    "sha256": "a2671cd086248558b7c73a2287c05e7dd1d05c2b660b9c09333d9a0b28556ffb"
+  },
+  "splatoon/DownloadLinkTesting/3.10.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "4595efad799034a52df0e43f378d2242227f51da67405aeacedabd0766db8367"
+  },
+  "splatoon/DownloadLinkUpdate/3.9.2.34": {
+    "checked": "2026-12-31",
+    "sha256": "a2671cd086248558b7c73a2287c05e7dd1d05c2b660b9c09333d9a0b28556ffb"
+  },
+  "squadronista/DownloadLinkInstall/7.5.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "3463ab605e169bda59b27390985cd8f5ddc0c42ae03d8197fcba71f5b6a8c527"
+  },
+  "squadronista/DownloadLinkUpdate/7.5.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "3463ab605e169bda59b27390985cd8f5ddc0c42ae03d8197fcba71f5b6a8c527"
+  },
+  "standalonepluginmanager/DownloadLinkInstall/1.0.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "1c2dfdbfa7d6370746a390a79aa9f9523af13d415ddea3d7b2ed3ae6abfa103e"
+  },
+  "standalonepluginmanager/DownloadLinkUpdate/1.0.0.5": {
+    "checked": "2026-12-31",
+    "sha256": "1c2dfdbfa7d6370746a390a79aa9f9523af13d415ddea3d7b2ed3ae6abfa103e"
+  },
+  "stylist/DownloadLinkInstall/2.0.0.6": {
+    "checked": "2026-12-31",
+    "sha256": "4108b9bc50876d6afb80a644f11bd84d638464c99087b1eedb95455f110bde37"
+  },
+  "stylist/DownloadLinkTesting/2.0.0.4": {
+    "checked": "2026-12-31",
+    "sha256": "651da98ddfe7540eeec031b669cc314946ae3c4ba6a16e395439f6d8f65e3819"
+  },
+  "stylist/DownloadLinkUpdate/2.0.0.6": {
+    "checked": "2026-12-31",
+    "sha256": "4108b9bc50876d6afb80a644f11bd84d638464c99087b1eedb95455f110bde37"
+  },
+  "sundouleia/DownloadLinkInstall/1.2.5.2": {
+    "checked": "2026-12-31",
+    "sha256": "3d20d18000da01cd427fc3d62782267d14fe6917e97ccf41ddd0f49323fc05d5"
+  },
+  "sundouleia/DownloadLinkTesting/1.2.5.2": {
+    "checked": "2026-12-31",
+    "sha256": "3d20d18000da01cd427fc3d62782267d14fe6917e97ccf41ddd0f49323fc05d5"
+  },
+  "sundouleia/DownloadLinkUpdate/1.2.5.2": {
+    "checked": "2026-12-31",
+    "sha256": "3d20d18000da01cd427fc3d62782267d14fe6917e97ccf41ddd0f49323fc05d5"
+  },
+  "textadvance/DownloadLinkInstall/3.3.0.1": {
+    "checked": "2026-12-31",
+    "sha256": "e1f149acb9e81aefe946ad41677fabc9a43df1ec260e452089645697d2b50778"
+  },
+  "textadvance/DownloadLinkTesting/3.2.3.0": {
+    "checked": "2026-12-31",
+    "sha256": "d507cbdf4820e3404187923ca7e83736dffd79efa43f3153f3eb47f3cda183e2"
+  },
+  "textadvance/DownloadLinkUpdate/3.3.0.1": {
+    "checked": "2026-12-31",
+    "sha256": "e1f149acb9e81aefe946ad41677fabc9a43df1ec260e452089645697d2b50778"
+  },
+  "unloaderrorfuckoff/DownloadLinkInstall/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "13501fd86fca73034c8f7554be53ee7c508421d1178b8aaff627dfba288de3d9"
+  },
+  "unloaderrorfuckoff/DownloadLinkUpdate/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "13501fd86fca73034c8f7554be53ee7c508421d1178b8aaff627dfba288de3d9"
+  },
+  "vfallguy/DownloadLinkInstall/0.0.0.13": {
+    "checked": "2026-12-31",
+    "sha256": "af3254f09c7216595c6788bcef2748adf42c50139912e46da521af1462f117ba"
+  },
+  "vfallguy/DownloadLinkUpdate/0.0.0.13": {
+    "checked": "2026-12-31",
+    "sha256": "af3254f09c7216595c6788bcef2748adf42c50139912e46da521af1462f117ba"
+  },
+  "vfaux/DownloadLinkInstall/0.0.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "7663b8d43eb974e1d4b13507618b9d24052e14ab0c2d786865c2d02a7a11f81b"
+  },
+  "vfaux/DownloadLinkUpdate/0.0.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "7663b8d43eb974e1d4b13507618b9d24052e14ab0c2d786865c2d02a7a11f81b"
+  },
+  "visland/DownloadLinkInstall/0.0.0.153": {
+    "checked": "2026-12-31",
+    "sha256": "4df09c6c582719387ff7b001dac128b4d918f2f199d0bacbf1a56ef137481c92"
+  },
+  "visland/DownloadLinkUpdate/0.0.0.153": {
+    "checked": "2026-12-31",
+    "sha256": "4df09c6c582719387ff7b001dac128b4d918f2f199d0bacbf1a56ef137481c92"
+  },
+  "viwi/DownloadLinkInstall/0.0.0.69": {
+    "checked": "2026-12-31",
+    "sha256": "27cb4aaba7e311e9624df4247b531a9e1ef8366a8c6c6178de00f2a083c07a13"
+  },
+  "viwi/DownloadLinkUpdate/0.0.0.69": {
+    "checked": "2026-12-31",
+    "sha256": "27cb4aaba7e311e9624df4247b531a9e1ef8366a8c6c6178de00f2a083c07a13"
+  },
+  "vnavmesh/DownloadLinkInstall/1.2.3.16": {
+    "checked": "2026-12-31",
+    "sha256": "d5609273d6195bac0d6b455801339a59083c2096d8f2a7fda293dd992f5d7af4"
+  },
+  "vnavmesh/DownloadLinkTesting/0.5.6.28": {
+    "checked": "2026-12-31",
+    "sha256": "8376479cd7ccd659999fb1d3eb015548c33d8c9a2efc9631f9c343f9af34ff06"
+  },
+  "vnavmesh/DownloadLinkUpdate/1.2.3.16": {
+    "checked": "2026-12-31",
+    "sha256": "d5609273d6195bac0d6b455801339a59083c2096d8f2a7fda293dd992f5d7af4"
+  },
+  "vsatisfy/DownloadLinkInstall/0.0.0.53": {
+    "checked": "2026-12-31",
+    "sha256": "5e52af8924d74005afbf49e69ebe7c80d59c0eb31ff39ccf115d57db489dd82c"
+  },
+  "vsatisfy/DownloadLinkUpdate/0.0.0.53": {
+    "checked": "2026-12-31",
+    "sha256": "5e52af8924d74005afbf49e69ebe7c80d59c0eb31ff39ccf115d57db489dd82c"
+  },
+  "wahbuttons/DownloadLinkInstall/20.0.0.6": {
+    "checked": "2026-12-31",
+    "sha256": "d4cca85554801534bb514bf06cb12d012d06c16886d6bcbe84987895a5ae4a87"
+  },
+  "wahbuttons/DownloadLinkUpdate/20.0.0.6": {
+    "checked": "2026-12-31",
+    "sha256": "d4cca85554801534bb514bf06cb12d012d06c16886d6bcbe84987895a5ae4a87"
+  },
+  "wahjumps/DownloadLinkInstall/20.0.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "ab62e32eb386e740eefcf7e936250169087e7c461f66118eb25c88e46b664925"
+  },
+  "wahjumps/DownloadLinkUpdate/20.0.0.3": {
+    "checked": "2026-12-31",
+    "sha256": "ab62e32eb386e740eefcf7e936250169087e7c461f66118eb25c88e46b664925"
+  },
+  "wahtools/DownloadLinkInstall/20.0.0.132": {
+    "checked": "2026-12-31",
+    "sha256": "c674306fe82e3fac7b0bf8cbe590312d46d03b193619ebb1a64f2245381073fa"
+  },
+  "wahtools/DownloadLinkUpdate/20.0.0.132": {
+    "checked": "2026-12-31",
+    "sha256": "c674306fe82e3fac7b0bf8cbe590312d46d03b193619ebb1a64f2245381073fa"
+  },
+  "wahventory/DownloadLinkInstall/20.0.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "5bce91f15b8814178102f9b35701f7f3f66bbdfab62f6ae5cf0bd0996bb63b6a"
+  },
+  "wahventory/DownloadLinkUpdate/20.0.0.12": {
+    "checked": "2026-12-31",
+    "sha256": "5bce91f15b8814178102f9b35701f7f3f66bbdfab62f6ae5cf0bd0996bb63b6a"
+  },
+  "waymarkstudio/DownloadLinkInstall/0.0.0.53": {
+    "checked": "2026-12-31",
+    "sha256": "c367e8eaade2d2bdc5f1fb2dcb5e59d412142eae30d1085d03a54b84155ed57a"
+  },
+  "waymarkstudio/DownloadLinkTesting/0.0.0.53": {
+    "checked": "2026-12-31",
+    "sha256": "c367e8eaade2d2bdc5f1fb2dcb5e59d412142eae30d1085d03a54b84155ed57a"
+  },
+  "waymarkstudio/DownloadLinkUpdate/0.0.0.53": {
+    "checked": "2026-12-31",
+    "sha256": "c367e8eaade2d2bdc5f1fb2dcb5e59d412142eae30d1085d03a54b84155ed57a"
+  },
+  "wextras/DownloadLinkInstall/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "a5c35c57cf8f1472c0d950901a389456afca70844146bfc1861618b6e6f78552"
+  },
+  "wextras/DownloadLinkUpdate/1.0.0.10": {
+    "checked": "2026-12-31",
+    "sha256": "a5c35c57cf8f1472c0d950901a389456afca70844146bfc1861618b6e6f78552"
+  },
+  "workshoppa/DownloadLinkInstall/9.2.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "9f4dd85452e060d0609bc4144efa73dbca5582072bba12eae612a91a3b67a9c5"
+  },
+  "workshoppa/DownloadLinkUpdate/9.2.0.0": {
+    "checked": "2026-12-31",
+    "sha256": "9f4dd85452e060d0609bc4144efa73dbca5582072bba12eae612a91a3b67a9c5"
+  },
+  "wrathcombo/DownloadLinkInstall/1.0.4.29": {
+    "checked": "2026-12-31",
+    "sha256": "29da3c80b15ed6a12761d177ce20113f53d3309ae21746adb240dfd2605bd1b3"
+  },
+  "wrathcombo/DownloadLinkTesting/1.0.4.21": {
+    "checked": "2026-12-31",
+    "sha256": "751ce424c1f20dbda992f7f38586db941d6c14c1985381a7f10302798b5db004"
+  },
+  "wrathcombo/DownloadLinkUpdate/1.0.4.29": {
+    "checked": "2026-12-31",
+    "sha256": "29da3c80b15ed6a12761d177ce20113f53d3309ae21746adb240dfd2605bd1b3"
+  },
+  "yesalready/DownloadLinkInstall/1.15.9.0": {
+    "checked": "2026-12-31",
+    "sha256": "38dfffbda3b35c494c14a3bbfd1054c93898a0d80b1990cc6ed04b67d911446c"
+  },
+  "yesalready/DownloadLinkTesting/1.10.4.0": {
+    "checked": "2026-12-31",
+    "sha256": "9e199d21f0e461e4f329e94986b90591fefa43df4ce2a3127c8c4bd91987a152"
+  },
+  "yesalready/DownloadLinkUpdate/1.15.9.0": {
+    "checked": "2026-12-31",
+    "sha256": "38dfffbda3b35c494c14a3bbfd1054c93898a0d80b1990cc6ed04b67d911446c"
+  }
+}
