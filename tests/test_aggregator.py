@@ -283,6 +283,33 @@ class SyncTests(unittest.TestCase):
             self.run_sync({ONE: []})
         self.assertEqual(self.run_sync({ONE: []}, today="2026-12-10")["removed"], 1)
 
+    def test_author_reordering_allows_other_plugin_updates(self):
+        old = entry("Saucy", Author="Taurenkey, Kage, NightmareXIV")
+        new = entry("Saucy", Author="Taurenkey, NightmareXIV, Kage")
+        self.run_sync({ONE: [old, entry("Questionable", AssemblyVersion="15.756.3.65")], TWO: []})
+        result = self.run_sync({ONE: [new, entry("Questionable", AssemblyVersion="16.1.0.10")],
+                                TWO: 304})
+        self.assertEqual(result["failed"], 0)
+        published = {item["InternalName"]: item for item in json.loads(self.manifest.read_bytes())}
+        self.assertEqual(published["Questionable"]["AssemblyVersion"], "16.1.0.10")
+        self.assertEqual(published["Saucy"]["Author"], new["Author"])
+
+    def test_author_changes_and_new_publishers_still_require_approval(self):
+        url = "https://puni.sh/api/plugins/download/7/Saucy/latest.zip"
+        old = entry(Author="A, B", DownloadLinkInstall=url)
+        self.run_sync({ONE: [old], TWO: []})
+        original = self.manifest.read_bytes()
+        for authors in ("A", "B, A, C", "B, C", "B, A, A", "B,,A", ""):
+            with self.subTest(authors=authors):
+                result = self.run_sync({ONE: [{**old, "Author": authors}], TWO: 304})
+                self.assertEqual(result["cached"], 1)
+                self.assertEqual(self.manifest.read_bytes(), original)
+        for link in (url.replace("/7/", "/8/"), url.replace("puni.sh", "other.example")):
+            with self.subTest(link=link):
+                changed = entry(Author="B, A", DownloadLinkInstall=link)
+                self.assertEqual(self.run_sync({ONE: [changed], TWO: 304})["cached"], 1)
+                self.assertEqual(self.manifest.read_bytes(), original)
+
     def test_ownership_and_host_changes_are_held(self):
         self.run_sync({ONE: [entry()], TWO: [entry("B")]})
         response = [entry(DownloadLinkInstall="https://other.example/release.zip")]

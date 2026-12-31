@@ -358,7 +358,11 @@ def publisher(url):
 
 
 def origin(entry):
-    return (str(entry.get("Author", "")).strip().casefold(),
+    author = str(entry.get("Author", "")).strip().casefold()
+    names = [name.strip() for name in author.split(",")]
+    # Preserve duplicates and compare malformed lists as opaque strings.
+    authors = tuple(sorted(names)) if all(names) else (author,)
+    return (authors,
             tuple(publisher(entry[field]) for field in LINKS if entry.get(field)))
 
 
