@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - repositories.json
+      - approved-plugins.json
+      - hosted-sync/**
       - scripts/**
       - tests/**
       - .github/workflows/**
@@ -40,11 +42,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
       - name: Test
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          node hosted-sync/check.mjs
+          node hosted-sync/test.mjs
       - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         id: state
         with:
@@ -73,6 +79,8 @@ jobs:
       - name: Publish changed index and registry
         if: inputs.operation != 'validate' && inputs.operation != 'discover' && !inputs.dry_run
         shell: bash
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           git add -- repositories.json pluginmaster.json .github/publication-state.json.gz
           if git diff --cached --quiet; then
@@ -82,7 +90,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore: synchronize Dalamud plugin index'
-          git push origin HEAD:refs/heads/main
+          auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          GIT_AUTH_HEADER="AUTHORIZATION: basic $auth" git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER push origin HEAD:refs/heads/main
           echo 'Publication pushed to main.' >> "$GITHUB_STEP_SUMMARY"
       - name: Check plugin sources
         if: inputs.operation != 'discover' && (!inputs.dry_run || inputs.operation == 'sync' || inputs.operation == 'validate')

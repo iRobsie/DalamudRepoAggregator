@@ -1,0 +1,684 @@
+{
+  "aetherremoteclient": {
+    "source": "https://raw.githubusercontent.com/aetherremote/AetherRemote/main/repo.json",
+    "author": "Mora",
+    "DownloadLinkInstall": "https://github.com/aetherremote/AetherRemote/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/aetherremote/AetherRemote/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/aetherremote/AetherRemote/releases/download/{version}/latest.zip"
+  },
+  "antiafkkick-dalamud": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/AntiAfkKick/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/AntiAfkKick/releases/download/{version}/latest.zip"
+  },
+  "ardiscard": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/80/ARDiscard/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/80/ARDiscard/versions/{version}/update/latest.zip"
+  },
+  "artisan": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Taurenkey, kawaii, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/6/Artisan/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/6/Artisan/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/6/Artisan/versions/{version}/install/testing.zip"
+  },
+  "autoduty": {
+    "source": "https://puni.sh/api/repository/erdelf",
+    "author": "erdelf, Herculezz",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/54/AutoDuty/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/54/AutoDuty/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/54/AutoDuty/versions/{version}/install/testing.zip"
+  },
+  "autohook": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Det, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/47/AutoHook/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/47/AutoHook/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/47/AutoHook/versions/{version}/install/testing.zip"
+  },
+  "automaton": {
+    "source": "https://puni.sh/api/repository/croizat",
+    "author": "croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/34/Automaton/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/34/Automaton/versions/{version}/update/latest.zip"
+  },
+  "autominion": {
+    "source": "https://puni.sh/api/repository/asuna",
+    "author": "Asuna",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/142/AutoMinion/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/142/AutoMinion/versions/{version}/update/latest.zip"
+  },
+  "autoretainer": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "kawaii, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/24/AutoRetainer/versions/{version}/install/testing.zip"
+  },
+  "avarice": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "kawaii, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/11/Avarice/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/11/Avarice/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/11/Avarice/versions/{version}/install/testing.zip"
+  },
+  "battlevest": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/Battlevest/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/Battlevest/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/Battlevest/releases/download/{version}/latest.zip"
+  },
+  "bocchi": {
+    "source": "https://ffxiv.ohkannaduh.com/plugins.json",
+    "author": "Faye, Kage",
+    "DownloadLinkInstall": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/OhKannaDuh/BOCCHI/releases/latest/download/latest.zip"
+  },
+  "bossmod": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn, xan_0",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/30/BossMod/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/30/BossMod/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/30/BossMod/versions/{version}/install/testing.zip"
+  },
+  "bossmodreborn": {
+    "source": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+    "author": "The Combat Reborn Team",
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/BossmodReborn/releases/download/{version}/latest.zip"
+  },
+  "bsthelper": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/176/BstHelper/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/176/BstHelper/versions/{version}/update/latest.zip"
+  },
+  "buildingway": {
+    "source": "https://puni.sh/api/repository/abe",
+    "author": "Abyeon",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/120/Buildingway/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/120/Buildingway/versions/{version}/update/latest.zip"
+  },
+  "bypassemote": {
+    "source": "https://raw.githubusercontent.com/Aspher0/BypassEmote/main/repo.json",
+    "author": "Aspher0",
+    "DownloadLinkInstall": "https://github.com/Aspher0/BypassEmote/releases/download/v{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Aspher0/BypassEmote/releases/download/v{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Aspher0/BypassEmote/releases/download/v{version}/latest.zip"
+  },
+  "cammy": {
+    "source": "https://raw.githubusercontent.com/UnknownX7/DalamudPluginRepo/master/pluginmaster.json",
+    "author": "UnknownX",
+    "DownloadLinkInstall": "https://github.com/UnknownX7/Cammy/releases/download/v{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/UnknownX7/Cammy/releases/download/v{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/UnknownX7/Cammy/releases/download/v{version}/latest.zip"
+  },
+  "cattweaks": {
+    "source": "https://puni.sh/api/repository/boxu",
+    "author": "Boxu",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/190/CatTweaks/versions/{version}/install/testing.zip"
+  },
+  "chattools": {
+    "source": "https://raw.githubusercontent.com/Serifine/XIV-Chat-Tools/main/repo.json",
+    "author": "Serifine",
+    "DownloadLinkInstall": "https://github.com/serifine/XIV-Chat-Tools/releases/download/{short}/ChatTools.zip",
+    "DownloadLinkUpdate": "https://github.com/serifine/XIV-Chat-Tools/releases/download/{short}/ChatTools.zip",
+    "DownloadLinkTesting": "https://github.com/serifine/XIV-Chat-Tools/releases/download/{short}/ChatTools.zip"
+  },
+  "chilledleves": {
+    "source": "https://puni.sh/api/repository/ice",
+    "author": "Ice",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/68/ChilledLeves/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/68/ChilledLeves/versions/{version}/update/latest.zip"
+  },
+  "chocoholic": {
+    "source": "https://puni.sh/api/repository/kawaii",
+    "author": "kawaii",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/116/Chocoholic/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/116/Chocoholic/versions/{version}/update/latest.zip"
+  },
+  "copeseethemeld": {
+    "source": "https://puni.sh/api/repository/xan",
+    "author": "xan_0",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/69/CopeSeetheMeld/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/69/CopeSeetheMeld/versions/{version}/update/latest.zip"
+  },
+  "deliveroo": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/79/Deliveroo/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/79/Deliveroo/versions/{version}/update/latest.zip"
+  },
+  "dropbox": {
+    "source": "https://puni.sh/api/repository/kawaii",
+    "author": "kawaii",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/27/Dropbox/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/27/Dropbox/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/27/Dropbox/versions/{version}/install/testing.zip"
+  },
+  "dsreyelocator": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/DSREyeLocator/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/DSREyeLocator/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/DSREyeLocator/releases/download/{version}/latest.zip"
+  },
+  "dynamicbridge": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV, AsunaTsuki",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/DynamicBridge/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/DynamicBridge/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/DynamicBridge/releases/download/{version}/latest.zip"
+  },
+  "explorersicebox": {
+    "source": "https://puni.sh/api/repository/ice",
+    "author": "Ice",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/64/ExplorersIcebox/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/64/ExplorersIcebox/versions/{version}/update/latest.zip"
+  },
+  "fcch": {
+    "source": "https://puni.sh/api/repository/nexai",
+    "author": "Nexai",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/149/FCCH/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/149/FCCH/versions/{version}/update/latest.zip"
+  },
+  "fctracker": {
+    "source": "https://puni.sh/api/repository/erdelf",
+    "author": "erdelf",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/135/FCTracker/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/135/FCTracker/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/135/FCTracker/versions/{version}/install/testing.zip"
+  },
+  "fflogsviewer": {
+    "source": "https://raw.githubusercontent.com/Aireil/MyDalamudPlugins/master/pluginmaster.json",
+    "author": "Aireil",
+    "DownloadLinkInstall": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Aireil/MyDalamudPlugins/raw/master/plugins/FFLogsViewer/latest.zip"
+  },
+  "fidgetspinner": {
+    "source": "https://puni.sh/api/repository/sourpuh",
+    "author": "sourpuh",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/133/FidgetSpinner/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/133/FidgetSpinner/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/133/FidgetSpinner/versions/{version}/install/testing.zip"
+  },
+  "fishnotify": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/81/FishNotify/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/81/FishNotify/versions/{version}/update/latest.zip"
+  },
+  "friendloginnotifier": {
+    "source": "https://raw.githubusercontent.com/anomalousgamer/FriendLoginNotifier/master/repo.json",
+    "author": "Anomaly",
+    "DownloadLinkInstall": "https://github.com/anomalousgamer/FriendLoginNotifier/releases/download/V{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/anomalousgamer/FriendLoginNotifier/releases/download/V{version}/latest.zip"
+  },
+  "gatherbuddyreborn": {
+    "source": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+    "author": "The Combat Reborn Team",
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/download/{version}/latest.zip"
+  },
+  "gatherchill": {
+    "source": "https://puni.sh/api/repository/ice",
+    "author": "Ice",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/138/GatherChill/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/138/GatherChill/versions/{version}/update/latest.zip"
+  },
+  "gearsetreminder": {
+    "source": "https://puni.sh/api/repository/gid",
+    "author": "Gid",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/117/GearsetReminder/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/117/GearsetReminder/versions/{version}/update/latest.zip"
+  },
+  "gearsetter": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/98/Gearsetter/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/98/Gearsetter/versions/{version}/update/latest.zip"
+  },
+  "glamourlog": {
+    "source": "https://puni.sh/api/repository/croizat",
+    "author": "croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/136/GlamourLog/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/136/GlamourLog/versions/{version}/update/latest.zip"
+  },
+  "grabbyslappy": {
+    "source": "https://raw.githubusercontent.com/CandyAppleUwU/SlappyGrabby/main/repo.json",
+    "author": "CandyApple",
+    "DownloadLinkInstall": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip",
+    "DownloadLinkTesting": "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip"
+  },
+  "henchman": {
+    "source": "https://puni.sh/api/repository/knightmore",
+    "author": "Knightmore",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/85/Henchman/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/85/Henchman/versions/{version}/update/latest.zip"
+  },
+  "hoardfarm": {
+    "source": "https://puni.sh/api/repository/jukka",
+    "author": "jukka",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/52/HoardFarm/versions/{version}/install/testing.zip"
+  },
+  "huntalerts": {
+    "source": "https://puni.sh/api/repository/asuna",
+    "author": "Asuna",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/143/HuntAlerts/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/143/HuntAlerts/versions/{version}/update/latest.zip"
+  },
+  "hunttrainassistant": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/HuntTrainAssistant/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/HuntTrainAssistant/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/HuntTrainAssistant/releases/download/{version}/latest.zip"
+  },
+  "hyperborea": {
+    "source": "https://puni.sh/api/repository/kawaii",
+    "author": "kawaii, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/45/Hyperborea/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/45/Hyperborea/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/45/Hyperborea/versions/{version}/install/testing.zip"
+  },
+  "ice": {
+    "source": "https://puni.sh/api/repository/ice",
+    "author": "Ice",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/70/ICE/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/70/ICE/versions/{version}/update/latest.zip"
+  },
+  "imagenation": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/Imagenation/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/Imagenation/releases/download/{version}/latest.zip"
+  },
+  "interjection": {
+    "source": "https://puni.sh/api/repository/sourpuh",
+    "author": "sourpuh",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/63/Interjection/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/63/Interjection/versions/{version}/update/latest.zip"
+  },
+  "kitchensink": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/95/KitchenSink/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/95/KitchenSink/versions/{version}/update/latest.zip"
+  },
+  "knightshopper": {
+    "source": "https://puni.sh/api/repository/knightmore",
+    "author": "Knightmore",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/173/Knightshopper/versions/{version}/update/latest.zip"
+  },
+  "lazyloot": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Taurenkey, Gid, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/9/LazyLoot/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/9/LazyLoot/versions/{version}/update/latest.zip"
+  },
+  "lifestream": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/Lifestream/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/Lifestream/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/Lifestream/releases/download/{version}/latest.zip"
+  },
+  "lightlesssync": {
+    "source": "https://repo.lightless-sync.org/",
+    "author": "Lightless Team",
+    "DownloadLinkInstall": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/{version}/LightlessClient.zip",
+    "DownloadLinkUpdate": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/{version}/LightlessClient.zip",
+    "DownloadLinkTesting": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient/releases/download/testing/LightlessClient.zip"
+  },
+  "mappingtherealm": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "kawaii, Knightmore, Taurenkey, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/197/MappingTheRealm/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/197/MappingTheRealm/versions/{version}/update/latest.zip"
+  },
+  "maresempiterne": {
+    "source": "https://playersync.io/download/plugin/repo.json",
+    "author": "The PlayerSync Team",
+    "DownloadLinkInstall": "https://delivery-enam.playersync.io/download/plugin/install.zip",
+    "DownloadLinkUpdate": "https://delivery-enam.playersync.io/download/plugin/install.zip",
+    "DownloadLinkTesting": "https://delivery-enam.playersync.io/download/plugin/testing.zip"
+  },
+  "marketbuddy": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Chalkos, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/131/Marketbuddy/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/131/Marketbuddy/versions/{version}/update/latest.zip"
+  },
+  "maskedcarnivale": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV, Marulu, StreetRat",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/MaskedCarnivale/releases/download/{version}/latest.zip"
+  },
+  "meownet": {
+    "source": "https://puni.sh/api/repository/kawaii",
+    "author": "kawaii",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/183/MeowNET/versions/{version}/install/testing.zip"
+  },
+  "mogmail": {
+    "source": "https://puni.sh/api/repository/nexai",
+    "author": "Nexai",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/148/Mogmail/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/148/Mogmail/versions/{version}/update/latest.zip"
+  },
+  "mogvault": {
+    "source": "https://puni.sh/api/repository/knightmore",
+    "author": "Knightmore",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/186/MogVault/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/186/MogVault/versions/{version}/update/latest.zip"
+  },
+  "necrolens": {
+    "source": "https://puni.sh/api/repository/jukka",
+    "author": "jukka",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/53/NecroLens/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/53/NecroLens/versions/{version}/update/latest.zip"
+  },
+  "noclippy": {
+    "source": "https://raw.githubusercontent.com/UnknownX7/DalamudPluginRepo/master/pluginmaster.json",
+    "author": "UnknownX",
+    "DownloadLinkInstall": "https://github.com/UnknownX7/NoClippy/releases/download/v{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/UnknownX7/NoClippy/releases/download/v{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/UnknownX7/NoClippy/releases/download/v{version}/latest.zip"
+  },
+  "objectexplorer": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/ObjectExplorer/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/ObjectExplorer/releases/download/{version}/latest.zip"
+  },
+  "orbwalker": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "kawaii, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/12/Orbwalker/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/12/Orbwalker/versions/{version}/update/latest.zip"
+  },
+  "paissawah": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/139/PaissaWah/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/139/PaissaWah/versions/{version}/update/latest.zip"
+  },
+  "palantir": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "kawaii, Ice",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/169/Palantir/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/169/Palantir/versions/{version}/update/latest.zip"
+  },
+  "pandorasbox": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Taurenkey, croizat, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/8/PandorasBox/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/8/PandorasBox/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/8/PandorasBox/versions/{version}/install/testing.zip"
+  },
+  "partyfinderex": {
+    "source": "https://puni.sh/api/repository/asuna",
+    "author": "Asuna",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/150/PartyFinderEx/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/150/PartyFinderEx/versions/{version}/update/latest.zip"
+  },
+  "passportcheckerreborn": {
+    "source": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+    "author": "The Combat Reborn Team",
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/PassportCheckerReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/PassportCheckerReborn/releases/download/{version}/latest.zip"
+  },
+  "penumbraorganizer.plugin": {
+    "source": "https://raw.githubusercontent.com/monstersghost/PenumbraOrganizerPlugin/main/repo.json",
+    "author": "Penumbra Organizer Contributors",
+    "DownloadLinkInstall": "https://github.com/monstersghost/PenumbraOrganizerPlugin/releases/download/{version}/PenumbraOrganizer.Plugin.zip",
+    "DownloadLinkUpdate": "https://github.com/monstersghost/PenumbraOrganizerPlugin/releases/download/{version}/PenumbraOrganizer.Plugin.zip",
+    "DownloadLinkTesting": "https://github.com/monstersghost/PenumbraOrganizerPlugin/releases/download/{version}/PenumbraOrganizer.Plugin.zip"
+  },
+  "pluginpresetmanager": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/105/PluginPresetManager/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/105/PluginPresetManager/versions/{version}/update/latest.zip"
+  },
+  "prioritizer": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/Prioritizer/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/Prioritizer/releases/download/{version}/latest.zip"
+  },
+  "projectgagspeak": {
+    "source": "https://raw.githubusercontent.com/Project-GagSpeak/repo/main/projectgagspeak.json",
+    "author": "Cordelia",
+    "DownloadLinkInstall": "https://files.kinkporium.studio/releases/gagspeak/{version}.zip",
+    "DownloadLinkUpdate": "https://files.kinkporium.studio/releases/gagspeak/{version}.zip",
+    "DownloadLinkTesting": "https://files.kinkporium.studio/releases/gagspeak/{version}.zip"
+  },
+  "questionable": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "the Puni.sh Quest Squad",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/94/Questionable/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/94/Questionable/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/94/Questionable/versions/{version}/install/testing.zip"
+  },
+  "quicktransfer": {
+    "source": "https://puni.sh/api/repository/kage",
+    "author": "Kage",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/144/QuickTransfer/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/144/QuickTransfer/versions/{version}/update/latest.zip"
+  },
+  "reaction": {
+    "source": "https://raw.githubusercontent.com/UnknownX7/DalamudPluginRepo/master/pluginmaster.json",
+    "author": "UnknownX",
+    "DownloadLinkInstall": "https://github.com/UnknownX7/ReAction/releases/download/v{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/UnknownX7/ReAction/releases/download/v{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/UnknownX7/ReAction/releases/download/v{version}/latest.zip"
+  },
+  "reactionex": {
+    "source": "https://puni.sh/api/repository/taurenkey",
+    "author": "Taurenkey, NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/55/ReActionEx/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/55/ReActionEx/versions/{version}/update/latest.zip"
+  },
+  "relictracker": {
+    "source": "https://puni.sh/api/repository/kage",
+    "author": "Kage",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/159/RelicTracker/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/159/RelicTracker/versions/{version}/update/latest.zip"
+  },
+  "repairdeez": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/175/RepairDeez/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/175/RepairDeez/versions/{version}/update/latest.zip"
+  },
+  "rotationsolver": {
+    "source": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+    "author": "The Combat Reborn Team",
+    "DownloadLinkInstall": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/download/{version}/latest.zip"
+  },
+  "saucy": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Taurenkey, NightmareXIV, Kage",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/7/Saucy/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/7/Saucy/versions/{version}/update/latest.zip"
+  },
+  "selectstring": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/SelectString/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/SelectString/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/SelectString/releases/download/{version}/latest.zip"
+  },
+  "simpleminigames": {
+    "source": "https://puni.sh/api/repository/asuna",
+    "author": "Asuna",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/141/SimpleMiniGames/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/141/SimpleMiniGames/versions/{version}/update/latest.zip"
+  },
+  "skippy": {
+    "source": "https://puni.sh/api/repository/boxu",
+    "author": "Boxu",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/130/Skippy/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/130/Skippy/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/130/Skippy/versions/{version}/install/testing.zip"
+  },
+  "somethingneeddoing": {
+    "source": "https://puni.sh/api/repository/croizat",
+    "author": "daemitus, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/25/SomethingNeedDoing/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/25/SomethingNeedDoing/versions/{version}/update/latest.zip"
+  },
+  "splatoon": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/10/Splatoon/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/10/Splatoon/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/10/Splatoon/versions/{version}/install/testing.zip"
+  },
+  "squadronista": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/101/Squadronista/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/101/Squadronista/versions/{version}/update/latest.zip"
+  },
+  "standalonepluginmanager": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/StandalonePluginManager/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/StandalonePluginManager/releases/download/{version}/latest.zip"
+  },
+  "stylist": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/Stylist/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/Stylist/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/Stylist/releases/download/{version}/latest.zip"
+  },
+  "sundouleia": {
+    "source": "https://raw.githubusercontent.com/Sundouleia/repo/main/sundouleia.json",
+    "author": "The Sundouleia Team",
+    "DownloadLinkInstall": "https://files.kinkporium.studio/releases/sundouleia/{version}.zip",
+    "DownloadLinkUpdate": "https://files.kinkporium.studio/releases/sundouleia/{version}.zip",
+    "DownloadLinkTesting": "https://files.kinkporium.studio/releases/sundouleia/{version}.zip"
+  },
+  "textadvance": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/TextAdvance/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/TextAdvance/releases/download/{version}/latest.zip",
+    "DownloadLinkTesting": "https://github.com/NightmareXIV/TextAdvance/releases/download/{version}/latest.zip"
+  },
+  "unloaderrorfuckoff": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/UnloadErrorFuckOff/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/UnloadErrorFuckOff/releases/download/{version}/latest.zip"
+  },
+  "vfallguy": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/41/vfallguy/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/41/vfallguy/versions/{version}/update/latest.zip"
+  },
+  "vfaux": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/29/vfaux/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/29/vfaux/versions/{version}/update/latest.zip"
+  },
+  "visland": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/28/visland/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/28/visland/versions/{version}/update/latest.zip"
+  },
+  "viwi": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/108/VIWI/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/108/VIWI/versions/{version}/update/latest.zip"
+  },
+  "vnavmesh": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn, xan_0",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/48/vnavmesh/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/48/vnavmesh/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/48/vnavmesh/versions/{version}/install/testing.zip"
+  },
+  "vsatisfy": {
+    "source": "https://puni.sh/api/repository/veyn",
+    "author": "veyn, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/58/vsatisfy/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/58/vsatisfy/versions/{version}/update/latest.zip"
+  },
+  "wahbuttons": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/181/wahbuttons/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/181/wahbuttons/versions/{version}/update/latest.zip"
+  },
+  "wahjumps": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/93/WahJumps/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/93/WahJumps/versions/{version}/update/latest.zip"
+  },
+  "wahtools": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/180/WahTools/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/180/WahTools/versions/{version}/update/latest.zip"
+  },
+  "wahventory": {
+    "source": "https://puni.sh/api/repository/wah",
+    "author": "wah",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/91/wahventory/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/91/wahventory/versions/{version}/update/latest.zip"
+  },
+  "waymarkstudio": {
+    "source": "https://puni.sh/api/repository/sourpuh",
+    "author": "sourpuh",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/62/WaymarkStudio/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/62/WaymarkStudio/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/62/WaymarkStudio/versions/{version}/install/testing.zip"
+  },
+  "wextras": {
+    "source": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "author": "NightmareXIV",
+    "DownloadLinkInstall": "https://github.com/NightmareXIV/WExtras/releases/download/{version}/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NightmareXIV/WExtras/releases/download/{version}/latest.zip"
+  },
+  "workshoppa": {
+    "source": "https://puni.sh/api/repository/vera",
+    "author": "vera.lyn",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/97/Workshoppa/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/97/Workshoppa/versions/{version}/update/latest.zip"
+  },
+  "wrathcombo": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "Team Wrath",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/60/WrathCombo/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/60/WrathCombo/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/60/WrathCombo/versions/{version}/install/testing.zip"
+  },
+  "yesalready": {
+    "source": "https://love.puni.sh/ment.json",
+    "author": "daemitus, croizat",
+    "DownloadLinkInstall": "https://puni.sh/api/plugins/download/26/YesAlready/versions/{version}/install/latest.zip",
+    "DownloadLinkUpdate": "https://puni.sh/api/plugins/download/26/YesAlready/versions/{version}/update/latest.zip",
+    "DownloadLinkTesting": "https://puni.sh/api/plugins/download/26/YesAlready/versions/{version}/install/testing.zip"
+  }
+}

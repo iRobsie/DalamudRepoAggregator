@@ -30,6 +30,29 @@ export async function watchdog(api = github, wait = sleep, now = Date.now, obser
     return "healthy";
   }
 
+  if (process.env.EXERCISE !== "true") {
+    // A delayed or incomplete workflow listing is not evidence of an outage.
+    await wait(10000);
+    const recent = await api("runs?branch=main&status=success&per_page=100");
+    const confirmed = recent.workflow_runs.find(run =>
+      run.path === ".github/workflows/sync.yml" && age(run.updated_at) <= 30);
+    if (confirmed) {
+      console.log("Healthy on independent check " + confirmed.html_url);
+      return "healthy";
+    }
+    const latest = await api(workflow + "runs?branch=main&status=success&per_page=5");
+    if (!latest.workflow_runs.length || latest.workflow_runs.some(run => !Number.isFinite(age(run.updated_at)))) {
+      throw new Error("Cannot confirm last successful sync");
+    }
+    if (latest.workflow_runs.some(run => age(run.updated_at) <= 30)) return "healthy";
+    console.log("Confirmed stale sync. Last success " + latest.workflow_runs[0].updated_at);
+    const refreshed = await api(workflow + "runs?branch=main&per_page=10");
+    if (refreshed.workflow_runs.some(run => run.conclusion === "success" && age(run.updated_at) <= 30)) {
+      return "healthy";
+    }
+    runs.unshift(...refreshed.workflow_runs);
+  }
+
   const active = runs.find(run => run.id !== observedId && run.status !== "completed" && age(run.created_at) < 17);
   let id = active?.id;
   if (!active) {

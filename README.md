@@ -6,6 +6,31 @@ I made this because I wanted to be lazy and add one URL in Dalamud instead of a 
 
 Add it under `/xlsettings → Experimental → Custom Plugin Repositories`. Keep the original repos enabled for plugins you already installed until you've verified a reinstall from the aggregate. Dalamud ties updates to the URL each plugin was installed from.
 
+## Plugin approvals
+
+The initial approved-plugins.json records the existing published set. Review a new
+plugin independently before adding its lowercase InternalName, exact manifest URL
+(source), author and each allowed download URL. Use {version} for the channel
+version or {short} for one trailing .0 omitted. Check install, update and testing
+separately. Run python scripts/manage.py sync --dry-run before committing.
+The management approval flag does not override this policy. Unapproved entries
+are held for review. A previously approved entry can remain published while a
+replacement is held. Remove the approval to revoke the plugin and verify the next
+published index. Approve a migration destination only after checking the publisher.
+
+## Package integrity
+
+Monitor package integrity runs daily on GitHub and can be dispatched manually.
+It streams public ZIPs without extracting or running them. It records first-seen
+SHA-256 values per plugin, link type and version in .github/package-hashes.json.
+New versions are sampled at the next run. Existing versions are rechecked after
+seven days to limit transfer and upstream download counts. The monitor fails on
+unavailable packages, unexpected redirects or changed bytes. It keeps the old hash
+on mismatch. Investigate the publisher and independently verify the replacement
+before manually approving a new hash. Revoke affected approvals if appropriate.
+These observations are not signatures or install-time enforcement. Mutable URLs
+may change between checks. The monitor does not stop active clients from downloading.
+
 ## Source changes
 
 Every sync checks all eligible plugins, including pinned ones, for newer stable or testing
@@ -46,6 +71,8 @@ Cloudflare dispatches sync.yml at minutes 04, 19, 34 and 49 UTC. Three minutes
 later it dispatches scheduled-sync.yml. GitHub also schedules that watchdog
 independently at 11, 26, 41 and 56. GitHub may delay or skip scheduled runs.
 
+Before automatic recovery the watchdog rechecks repository-wide successes and
+workflow-specific successes and refreshes active runs.
 The watchdog checks successful main syncs, including runs with no changes.
 After 30 minutes without success it monitors an active run or dispatches one
 recovery with the workflow token. An unsuccessful recovery fails the watchdog

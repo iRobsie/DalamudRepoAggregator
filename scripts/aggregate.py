@@ -605,6 +605,42 @@ def published_entry(url, entry):
     return entry
 
 
+def package_version(entry, field):
+    return (entry.get("TestingAssemblyVersion") if field == "DownloadLinkTesting" else None) or entry["AssemblyVersion"]
+
+
+def approved_package(rule, source, entry):
+    if not rule or rule["source"] != source or rule["author"] != entry.get("Author"):
+        return False
+    if any(key.casefold().startswith("downloadlink") and key not in LINKS for key in entry):
+        return False
+    for field in LINKS:
+        url = entry.get(field)
+        if not url:
+            continue
+        template = rule.get(field)
+        if not template:
+            return False
+        release = package_version(entry, field)
+        expected = template.replace("{version}", release).replace("{short}", release.removesuffix(".0"))
+        if url != expected:
+            return False
+    return True
+
+
+def filter_approved(chosen, previous, approvals, review):
+    for name, (source, raw) in list(chosen.items()):
+        rule = approvals.get(name)
+        if approved_package(rule, source, published_entry(source, raw)):
+            continue
+        review.append(f"{name}: plugin, publisher or package path needs approval")
+        old = previous.get(name)
+        if old and approved_package(rule, *old):
+            chosen[name] = old
+        else:
+            del chosen[name]
+
+
 def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=False):
     started = time.monotonic()
     today = today or utc_day()
@@ -653,9 +689,26 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         anchors.setdefault(name, [url, fingerprint(entry)])
     original_registry = registry
     registry = copy.deepcopy(registry)
-    moves = migrate_sources(registry, previous, entries, snapshots, fresh, client, today, counts)
+    policy = root / "approved-plugins.json"
+    approvals = None
+    if policy.exists() or root.resolve() == Path(__file__).resolve().parents[1]:
+        approvals = parse(policy.read_bytes())
+        if not isinstance(approvals, dict) or not approvals:
+            raise ValueError("missing plugin approvals")
+    movable = previous
+    if approvals is not None:
+        movable = {}
+        for name, pair in previous.items():
+            targets = announced_feeds(pair[1])
+            if targets and approvals.get(name, {}).get("source") not in targets:
+                review.append(f"{name}: source migration requires approval")
+            else:
+                movable[name] = pair
+    moves = migrate_sources(registry, movable, entries, snapshots, fresh, client, today, counts)
     enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
     chosen, duplicates, conflicts = select(entries, registry, anchors, review=review)
+    if approvals is not None:
+        filter_approved(chosen, previous, approvals, review)
     pins = {key.lower(): url for key, url in registry["overrides"].items()}
     for item in registry["repositories"]:
         if item["url"] in enabled:
