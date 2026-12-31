@@ -498,6 +498,20 @@ def select(entries_by_url, registry, previous, *, review=None):
     return chosen, duplicate, conflicts
 
 
+def published_entry(url, entry):
+    # PlayerSync's stable update.zip returns 404 for this verified release.
+    base = "https://delivery-enam.playersync.io/download/plugin/"
+    if (url == "https://playersync.io/download/plugin/repo.json"
+            and entry["InternalName"] == "MareSempiterne"
+            and entry["AssemblyVersion"] == "1.15.6.4"
+            and entry.get("Author") == "The PlayerSync Team"
+            and entry["DalamudApiLevel"] == 15
+            and entry.get("DownloadLinkInstall") == base + "install.zip"
+            and entry.get("DownloadLinkUpdate") == base + "update.zip"):
+        return {**entry, "DownloadLinkUpdate": entry["DownloadLinkInstall"]}
+    return entry
+
+
 def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=False):
     started = time.monotonic()
     today = today or utc_day()
@@ -547,8 +561,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
             for name in item.get("include", []):
                 if name.lower() not in entries.get(item["url"], {}):
                     review.append(f"{name}: missing from configured include source")
-    output = [retain_count(entry, previous.get(name, (None, None))[1])
-              for name, (_, entry) in chosen.items()]
+    output = [retain_count(published_entry(url, entry), previous.get(name, (None, None))[1])
+              for name, (url, entry) in chosen.items()]
     written = (json.dumps(output, ensure_ascii=True, allow_nan=False, sort_keys=True,
                           indent=2) + "\n").encode()
     if len(written) > MAX_MANIFEST:
@@ -588,6 +602,9 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         report["published"] = True
     report["seconds"] = round(time.monotonic()-started, 2)
     print(json.dumps(report, sort_keys=True))
+    if os.getenv("SOURCE_CHECK_OUTPUT"):
+        with open(os.environ["SOURCE_CHECK_OUTPUT"], "a", encoding="utf-8") as stream:
+            stream.write(f"source_reviews={len(review)}\n")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:

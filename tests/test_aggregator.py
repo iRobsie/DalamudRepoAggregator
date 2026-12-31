@@ -284,6 +284,33 @@ class SyncTests(unittest.TestCase):
             self.run_sync({ONE: []})
         self.assertEqual(self.run_sync({ONE: []}, today="2026-12-10")["removed"], 1)
 
+    def test_playersync_repair_only_affects_verified_release(self):
+        url = "https://playersync.io/download/plugin/repo.json"
+        base = "https://delivery-enam.playersync.io/download/plugin/"
+        old = entry("MareSempiterne", AssemblyVersion="1.15.6.4", Author="The PlayerSync Team",
+                    DownloadLinkInstall=base + "install.zip", DownloadLinkUpdate=base + "update.zip",
+                    TestingAssemblyVersion="1.15.6.12", DownloadLinkTesting=base + "testing.zip")
+        self.config = registry(url)
+        self.run_sync({url: [old]})
+        actual = json.loads(self.manifest.read_bytes())[0]
+        self.assertEqual(actual, {**old, "DownloadLinkUpdate": old["DownloadLinkInstall"]})
+        with gzip.open(self.root / ".github/publication-state.json.gz") as stream:
+            self.assertEqual(json.load(stream)["sources"][url]["entries"]["maresempiterne"], old)
+        self.assertFalse(self.run_sync({url: 304})["changed"])
+        new = {**old, "AssemblyVersion": "1.15.6.5"}
+        self.run_sync({url: [new]})
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0], new)
+
+    def test_healthy_updates_publish_before_failed_source_check(self):
+        self.run_sync({ONE: [entry()], TWO: [entry("B")]})
+        output = self.root / "step-output"
+        with patch.dict("os.environ", SOURCE_CHECK_OUTPUT=str(output)):
+            self.run_sync({ONE: ValueError("offline"), TWO: [entry("B", AssemblyVersion="2.0")]})
+        self.assertEqual(output.read_text(), "source_reviews=1\n")
+        current = {item["InternalName"]: item for item in json.loads(self.manifest.read_bytes())}
+        self.assertEqual(current["B"]["AssemblyVersion"], "2.0")
+        self.assertEqual(current["Example"]["AssemblyVersion"], "1.9")
+
     def test_source_review_keeps_owner_until_verified_move(self):
         old = entry(Changelog="DON'T INSTALL THIS! ONLY UPDATE FROM IT!")
         new = entry(Author="Other", AssemblyVersion="1.10")
