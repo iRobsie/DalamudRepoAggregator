@@ -39,3 +39,20 @@ The index also includes selected plugins from:
 Standalone feeds also come from [Aether Remote](https://github.com/aetherremote/AetherRemote), [Aspher0](https://github.com/Aspher0/BypassEmote), [Serifine](https://github.com/serifine/XIV-Chat-Tools), [xan_0](https://github.com/xanunderscore/CopeSeetheMeld), [Aireil](https://github.com/Aireil/FFLogsViewer), and [CandyApple](https://github.com/CandyAppleUwU/SlappyGrabby). Thanks also to the teams behind [Lightless Sync](https://git.lightless-sync.org/Lightless-Sync/LightlessClient), [PlayerSync](https://playersync.io/), [Project GagSpeak](https://github.com/Project-GagSpeak/client), and [Sundouleia](https://github.com/Sundouleia/client).
 
 An optional per-feed `include` list in the registry limits what this index publishes from that feed. I maintain the index, not the plugins. The plugins belong to their respective creators; the index links to upstream downloads and does not host or modify their packages.
+
+## Hosted sync watchdog
+
+Cloudflare dispatches sync.yml at minutes 04, 19, 34 and 49 UTC. Three minutes
+later it dispatches scheduled-sync.yml. GitHub also schedules that watchdog
+independently at 11, 26, 41 and 56. GitHub may delay or skip scheduled runs.
+
+The watchdog checks successful main syncs, including runs with no changes.
+After 30 minutes without success it monitors an active run or dispatches one
+recovery with the workflow token. An unsuccessful recovery fails the watchdog
+run. Enable GitHub Actions failure notifications to receive alerts. A total
+Actions outage prevents both recovery and notification until service resumes.
+
+Use Run workflow on Plugin sync watchdog with exercise enabled to verify a
+real sync. Test locally with node hosted-sync/check.mjs and node hosted-sync/test.mjs.
+Deploy hosted-sync/wrangler.toml to the existing Worker with its
+GITHUB_DISPATCH_TOKEN secret preserved. No local task is required.

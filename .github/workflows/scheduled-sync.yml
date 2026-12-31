@@ -1,15 +1,33 @@
-name: Scheduled plugin index sync
+name: Plugin sync watchdog
 on:
+  workflow_dispatch:
+    inputs:
+      exercise:
+        description: Run and verify one recovery even when healthy
+        type: boolean
+        default: false
   schedule:
     - cron: '11-56/15 * * * *'
 
 permissions:
   contents: read
+  actions: write
+
+concurrency:
+  group: plugin-sync-watchdog
+  cancel-in-progress: false
 
 jobs:
-  sync:
-    permissions:
-      contents: write
-    uses: ./.github/workflows/sync.yml
-    with:
-      operation: sync
+  watchdog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check successful sync and verify recovery
+        env:
+          EXERCISE: ${{ inputs.exercise || false }}
+          GH_TOKEN: ${{ github.token }}
+        run: node hosted-sync/watchdog.mjs
