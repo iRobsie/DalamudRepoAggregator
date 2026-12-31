@@ -427,7 +427,33 @@ def fingerprint(entry):
                                   if key != "DownloadCount"})).hexdigest()
 
 
-def select(entries_by_url, registry, previous):
+def retirement_notice(entry):
+    text = " ".join(entry.get(key) or "" for key in ("Changelog", "Punchline", "Description"))
+    return bool(re.search(
+        r"\b(?:don['’]t install this|do not install this|only update from (?:it|this)|"
+        r"(?:moved|moving|migrated|relocated|switch) to (?:the )?[^!?\n]{0,50}repo(?:sitory)?|"
+        r"(?:repo(?:sitory)?|feed|plugin) (?:has moved|is retired|is deprecated|is no longer updated)|"
+        r"new (?:repo(?:sitory)?|feed) (?:url|location))\b", text, re.I))
+
+
+def source_reviews(candidates, chosen, overrides):
+    issues = []
+    for name in sorted((candidates.keys() | overrides.keys()) - chosen.keys()):
+        issues.append(f"{name}: no verified source selected")
+    for name, (selected, current) in chosen.items():
+        if retirement_notice(current):
+            issues.append(f"{name}: selected source announces a move or retirement")
+        for url, candidate in candidates[name]:
+            if url == selected:
+                continue
+            for key in ("AssemblyVersion", "TestingAssemblyVersion"):
+                if candidate.get(key) and (not current.get(key)
+                                           or version(candidate[key]) > version(current[key])):
+                    issues.append(f"{name}: newer {key} {candidate[key]} at {url} than {selected}")
+    return issues
+
+
+def select(entries_by_url, registry, previous, *, review=None):
     candidates = defaultdict(list)
     settings = {item["url"]: item for item in registry["repositories"]}
     for url, entries in entries_by_url.items():
@@ -467,6 +493,8 @@ def select(entries_by_url, registry, previous):
             continue
         # A version number, display author, or shared hosting domain cannot establish ownership.
         conflicts.append(f"{name}: multiple nonidentical publishers; explicit override required")
+    if review is not None:
+        review.extend(source_reviews(candidates, chosen, overrides))
     return chosen, duplicate, conflicts
 
 
@@ -488,6 +516,7 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
                 for item in prior}
     enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
     snapshots, entries = {}, {}
+    review = []
     counts, diagnostics = Counter(), []
 
     def update(url):
@@ -496,6 +525,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for url, (snapshot, status, invalid, error) in zip(enabled, pool.map(update, enabled)):
             counts[status] += 1
+            if status in ("cached", "failed") or invalid:
+                review.append(f"{url}: {error or 'invalid entries skipped'}")
             counts["invalid"] += sum(invalid.values())
             if error or invalid:
                 diagnostics.append(f"{url}: {error or 'invalid entries skipped'}; {dict(invalid)}")
@@ -510,7 +541,12 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     anchors = state.get("anchors", {})
     for name, (url, entry) in previous.items():
         anchors.setdefault(name, [url, fingerprint(entry)])
-    chosen, duplicates, conflicts = select(entries, registry, anchors)
+    chosen, duplicates, conflicts = select(entries, registry, anchors, review=review)
+    for item in registry["repositories"]:
+        if item["url"] in enabled:
+            for name in item.get("include", []):
+                if name.lower() not in entries.get(item["url"], {}):
+                    review.append(f"{name}: missing from configured include source")
     output = [retain_count(entry, previous.get(name, (None, None))[1])
               for name, (_, entry) in chosen.items()]
     written = (json.dumps(output, ensure_ascii=True, allow_nan=False, sort_keys=True,
@@ -528,14 +564,16 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     preserve = (bool(enabled) and not success and not intentional) or (
         failed and prior and len(unintended_removals) > len(prior) / 3) or (
         not output and prior and not intentional and (failed or any(entries.values())))
-    for message in diagnostics + conflicts:
+    review.extend(f"{name}: previously published plugin disappeared" for name in sorted(unintended_removals))
+    for message in diagnostics + conflicts + review:
         print(message)
     current = {entry["InternalName"].lower(): entry for entry in output}
     report = dict(configured=len(configured), enabled=len(enabled), disabled=len(explicitly_disabled),
                   fetched=counts["fetched"], unchanged=counts["unchanged"], failed=len(enabled)-success,
                   cached=counts["cached"], expired=counts["expired"], invalid=counts["invalid"],
                   discovered=sum(map(len, entries.values())), unique=len(chosen), duplicates=duplicates,
-                  conflicts=len(conflicts), added=len(current.keys()-previous.keys()),
+                  source_reviews=len(review), conflicts=len(conflicts),
+                  added=len(current.keys()-previous.keys()),
                   updated=sum(current[k] != previous[k][1] for k in current.keys() & previous.keys()),
                   removed=len(previous.keys()-current.keys()), published=False, changed=False)
     if not preserve and not dry_run:
@@ -544,7 +582,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         state_bytes = encode({"sources": snapshots, "selected": {k: v[0] for k, v in chosen.items()},
                               "anchors": anchors, "manifest_sha256": hashlib.sha256(written).hexdigest()})
         atomic(cache_path, state_bytes)
-        if report["changed"] or not fallback.exists():
+        if (report["changed"] or not fallback.exists()
+                or state.get("selected") != {k: v[0] for k, v in chosen.items()}):
             atomic(fallback, gzip.compress(state_bytes, mtime=0))
         report["published"] = True
     report["seconds"] = round(time.monotonic()-started, 2)
@@ -554,6 +593,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         with open(summary, "a", encoding="utf-8") as stream:
             stream.write("### Synchronization\n\n" + "\n".join(
                 f"- {key}: {value}" for key, value in report.items()) + "\n")
+            for issue in review:
+                stream.write(f"- Source review: {issue}\n")
     if preserve:
         if not dry_run and state and snapshots:
             atomic(cache_path, encode({**state, "sources": {**cached, **snapshots}}))

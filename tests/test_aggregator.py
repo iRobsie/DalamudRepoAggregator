@@ -1,5 +1,6 @@
 
 import datetime as dt
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -282,6 +283,39 @@ class SyncTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_sync({ONE: []})
         self.assertEqual(self.run_sync({ONE: []}, today="2026-12-10")["removed"], 1)
+
+    def test_source_review_keeps_owner_until_verified_move(self):
+        old = entry(Changelog="DON'T INSTALL THIS! ONLY UPDATE FROM IT!")
+        new = entry(Author="Other", AssemblyVersion="1.10")
+        self.run_sync({ONE: [old], TWO: []})
+        result = self.run_sync({ONE: 304, TWO: [new]})
+        self.assertEqual(result["source_reviews"], 2)
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0]["AssemblyVersion"], "1.9")
+        self.config["overrides"]["Example"] = TWO
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304})["source_reviews"], 0)
+        self.assertEqual(json.loads(self.manifest.read_bytes())[0]["AssemblyVersion"], "1.10")
+
+    def test_source_review_checks_pinned_testing_and_include_filter(self):
+        self.config["overrides"]["Example"] = ONE
+        self.config["repositories"][1]["include"] = ["B"]
+        other = entry(TestingAssemblyVersion="2.0", DownloadLinkTesting="/test.zip")
+        result = self.run_sync({ONE: [entry()], TWO: [entry("B"), other]})
+        self.assertEqual(result["source_reviews"], 0)
+        self.config["repositories"][1]["include"].append("Example")
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304})["source_reviews"], 1)
+        self.config["repositories"][1]["include"] = ["B", "Missing"]
+        self.assertEqual(self.run_sync({ONE: 304, TWO: 304})["source_reviews"], 1)
+
+    def test_source_rename_persists_even_when_manifest_is_identical(self):
+        same = entry(DownloadLinkInstall="https://one.example/release.zip")
+        self.config = registry(ONE)
+        self.run_sync({ONE: [same]})
+        self.config = registry(TWO)
+        result = self.run_sync({TWO: [same]})
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["source_reviews"], 0)
+        with gzip.open(self.root / ".github/publication-state.json.gz") as stream:
+            self.assertEqual(json.load(stream)["selected"], {"example": TWO})
 
     def test_author_reordering_allows_other_plugin_updates(self):
         old = entry("Saucy", Author="Taurenkey, Kage, NightmareXIV")

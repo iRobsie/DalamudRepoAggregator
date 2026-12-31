@@ -106,7 +106,7 @@
       ]
     },
     {
-      "url": "https://raw.githubusercontent.com/serifine/XIV-Chat-Scanner/main/repo.json",
+      "url": "https://raw.githubusercontent.com/Serifine/XIV-Chat-Tools/main/repo.json",
       "include": [
         "ChatTools"
       ]

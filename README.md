@@ -6,6 +6,16 @@ I made this because I wanted to be lazy and add one URL in Dalamud instead of a 
 
 Add it under `/xlsettings → Experimental → Custom Plugin Repositories`. Keep the original repos enabled for plugins you already installed until you've verified a reinstall from the aggregate. Dalamud ties updates to the URL each plugin was installed from.
 
+## Source changes
+
+Every sync checks all eligible plugins, including pinned ones, for newer stable or testing
+versions at competing feeds, retirement notices, missing entries and failed upstream checks.
+Review the synchronization summary when a source is flagged. Verify the publisher's migration
+notice or canonical repository redirect, plugin identity, API levels and download locations
+before changing a feed. Update a renamed feed in place or select the confirmed destination
+for just the moved plugin in `repositories.json`. Preserve unrelated publishers and include lists.
+A higher version alone never authorizes a publisher change. Verify the next sync and the public index.
+
 ## Sources and credits
 
 Thanks to [goatcorp and the Dalamud contributors](https://github.com/goatcorp/Dalamud), [Puni.sh](https://puni.sh/), [NightmareXIV](https://github.com/NightmareXIV), [OhKannaDuh](https://github.com/OhKannaDuh), and all the authors and maintainers behind the [upstream feeds](repositories.json).
