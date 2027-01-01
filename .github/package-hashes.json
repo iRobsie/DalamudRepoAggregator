@@ -747,9 +747,17 @@
     "checked": "2026-12-31",
     "sha256": "5c95882060e4d3f7a883d87e50ffa5d9b6326e9e4a355d398cf23d92af95882c"
   },
+  "relictracker/DownloadLinkInstall/3.1.0.6": {
+    "checked": "2027-01-01",
+    "sha256": "34007b7e1e82c900864afbce187ef0778b4f3f54458f99125201f3211d2bceac"
+  },
   "relictracker/DownloadLinkUpdate/3.1.0.5": {
     "checked": "2026-12-31",
     "sha256": "5c95882060e4d3f7a883d87e50ffa5d9b6326e9e4a355d398cf23d92af95882c"
+  },
+  "relictracker/DownloadLinkUpdate/3.1.0.6": {
+    "checked": "2027-01-01",
+    "sha256": "34007b7e1e82c900864afbce187ef0778b4f3f54458f99125201f3211d2bceac"
   },
   "repairdeez/DownloadLinkInstall/20.0.0.9": {
     "checked": "2026-12-31",
@@ -971,9 +979,17 @@
     "checked": "2027-01-01",
     "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
   },
+  "wahtools/DownloadLinkInstall/20.0.0.134": {
+    "checked": "2027-01-01",
+    "sha256": "fb0748112e5e62edefafcdb896ea3304ca043f2bebdee8120ee2ffe01652acf5"
+  },
   "wahtools/DownloadLinkTesting/20.0.0.133": {
     "checked": "2027-01-01",
     "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
+  },
+  "wahtools/DownloadLinkTesting/20.0.0.134": {
+    "checked": "2027-01-01",
+    "sha256": "fb0748112e5e62edefafcdb896ea3304ca043f2bebdee8120ee2ffe01652acf5"
   },
   "wahtools/DownloadLinkUpdate/20.0.0.132": {
     "checked": "2026-12-31",
@@ -982,6 +998,10 @@
   "wahtools/DownloadLinkUpdate/20.0.0.133": {
     "checked": "2027-01-01",
     "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
+  },
+  "wahtools/DownloadLinkUpdate/20.0.0.134": {
+    "checked": "2027-01-01",
+    "sha256": "fb0748112e5e62edefafcdb896ea3304ca043f2bebdee8120ee2ffe01652acf5"
   },
   "wahventory/DownloadLinkInstall/20.0.0.12": {
     "checked": "2026-12-31",
