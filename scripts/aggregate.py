@@ -611,6 +611,35 @@ def package_version(entry, field):
     return (entry.get("TestingAssemblyVersion") if field == "DownloadLinkTesting" else None) or entry["AssemblyVersion"]
 
 
+def channel_templates(rule, field):
+    """Derive only missing channels from an approved package location."""
+    if rule.get(field):
+        return {rule[field]}
+    testing = field == "DownloadLinkTesting"
+    targets = set()
+    for key in LINKS:
+        template = rule.get(key)
+        if not template:
+            continue
+        # Puni.sh separates install and update endpoints for the same package.
+        puni = re.fullmatch(
+            r"(https://puni\.sh/api/plugins/download/[0-9]+/[^/?#]+/versions/\{version\}/)"
+            r"(?:install|update)/(?:latest|testing)\.zip", template)
+        if puni:
+            suffix = {"DownloadLinkInstall": "install/latest.zip",
+                      "DownloadLinkUpdate": "update/latest.zip",
+                      "DownloadLinkTesting": "install/testing.zip"}
+            targets.add(puni[1] + suffix[field])
+            continue
+        # Other feeds reuse a release asset or put named ZIPs side by side.
+        targets.add(template)
+        if template.endswith(("/latest.zip", "/install.zip", "/update.zip", "/testing.zip")):
+            directory = template.rsplit("/", 1)[0]
+            filenames = ("testing",) if testing else ("latest", "update" if field == "DownloadLinkUpdate" else "install")
+            targets.update(f"{directory}/{name}.zip" for name in filenames)
+    return targets
+
+
 def approved_package(rule, source, entry):
     if not rule or rule["source"] != source or rule["author"] != entry.get("Author"):
         return False
@@ -620,12 +649,10 @@ def approved_package(rule, source, entry):
         url = entry.get(field)
         if not url:
             continue
-        template = rule.get(field)
-        if not template:
-            return False
         release = package_version(entry, field)
-        expected = template.replace("{version}", release).replace("{short}", release.removesuffix(".0"))
-        if url != expected:
+        expected = {template.replace("{version}", release).replace("{short}", release.removesuffix(".0"))
+                    for template in channel_templates(rule, field)}
+        if url not in expected:
             return False
     return True
 

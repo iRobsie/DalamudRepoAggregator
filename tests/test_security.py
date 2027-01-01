@@ -37,6 +37,39 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(chosen, previous)
             self.assertEqual(len(review), 2)
 
+    def test_puni_channel_additions_and_versions(self):
+        base = "https://puni.sh/api/plugins/download/180/WahTools/versions/"
+        source = "https://puni.sh/api/repository/wah"
+        stable = dict(source=source, author="wah",
+                      DownloadLinkInstall=base + "{version}/install/latest.zip",
+                      DownloadLinkUpdate=base + "{version}/update/latest.zip")
+        testing = dict(source=source, author="wah",
+                       DownloadLinkTesting=base + "{version}/install/testing.zip")
+        entry = dict(Author="wah", AssemblyVersion="20.0.0.133", TestingAssemblyVersion="20.0.0.134",
+                     DownloadLinkInstall=base + "20.0.0.133/install/latest.zip",
+                     DownloadLinkUpdate=base + "20.0.0.133/update/latest.zip",
+                     DownloadLinkTesting=base + "20.0.0.134/install/testing.zip")
+        for rule in (stable, testing):
+            self.assertTrue(approved_package(rule, source, entry))
+        for before, after in [("/180/", "/181/"), ("WahTools", "Other"), ("puni.sh", "other.org"),
+                              ("134", "133"), ("testing.zip", "testing.zip?x=1"),
+                              ("testing.zip", "other.zip"), ("install/", "../")]:
+            url = entry["DownloadLinkTesting"].replace(before, after)
+            self.assertFalse(approved_package(stable, source, dict(entry, DownloadLinkTesting=url)))
+        self.assertFalse(approved_package(stable, "other", entry))
+        self.assertFalse(approved_package(stable, source, dict(entry, Author="other")))
+
+    def test_shared_asset_and_explicit_channel_pin(self):
+        template = "https://github.com/org/repo/releases/download/v{version}/latest.zip"
+        rule = dict(source="feed", author="A", DownloadLinkInstall=template)
+        entry = dict(Author="A", AssemblyVersion="1.0", TestingAssemblyVersion="2.0",
+                     DownloadLinkInstall=template.format(version="1.0"),
+                     DownloadLinkTesting=template.format(version="2.0"))
+        self.assertTrue(approved_package(rule, "feed", entry))
+        entry["DownloadLinkTesting"] = entry["DownloadLinkTesting"].replace("latest.zip", "testing.zip")
+        self.assertTrue(approved_package(rule, "feed", entry))
+        self.assertFalse(approved_package(dict(rule, DownloadLinkTesting=template), "feed", entry))
+
     def test_integrity(self):
         ledger = {}
         today = dt.date.today()

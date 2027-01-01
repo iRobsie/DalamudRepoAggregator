@@ -32,6 +32,13 @@ plugin independently before adding its lowercase InternalName, exact manifest UR
 (source), author and each allowed download URL. Use {version} for the channel
 version or {short} for one trailing .0 omitted. Check install, update and testing
 separately. Run python scripts/manage.py sync --dry-run before committing.
+For an approved plugin, new stable and testing versions publish automatically.
+Missing channel rules can reuse the approved versioned asset, a matching sibling
+ZIP (latest, install, update or testing) or the corresponding Puni.sh endpoint
+under the same plugin ID and name. Explicit channel rules take precedence.
+Source, author and unrelated path changes still require review. Adding a testing
+channel does not enable testing in your client.
+
 The management approval flag does not override this policy. Unapproved entries
 are held for review. A previously approved entry can remain published while a
 replacement is held. Remove the approval to revoke the plugin and verify the next
