@@ -143,6 +143,10 @@
     "checked": "2026-12-31",
     "sha256": "6ff1a12143d90187e737e9628acfe5dd203866054af65edeebe91f81c4423fff"
   },
+  "bossmodreborn/DownloadLinkTesting/7.5.8.40": {
+    "checked": "2027-01-01",
+    "sha256": "76e8edcb4dd361cf9b00943bec30cef7093428065384caaab7d696a3c54fb027"
+  },
   "bossmodreborn/DownloadLinkUpdate/7.5.8.39": {
     "checked": "2026-12-31",
     "sha256": "b1b3a44f51158e291f5dc0471b915ee112b910d25e4ad9735445d301224532a8"
@@ -363,9 +367,17 @@
     "checked": "2026-12-31",
     "sha256": "48f71328bced69dea5d899a258a7d3e67462ab1c42fe48fd0c14de229c523dc3"
   },
+  "gatherchill/DownloadLinkInstall/1.0.0.23": {
+    "checked": "2027-01-01",
+    "sha256": "d6e57306258a40f65d8e3169909bd5694322d194bdda02858ba55b8244d08e0b"
+  },
   "gatherchill/DownloadLinkUpdate/1.0.0.21": {
     "checked": "2026-12-31",
     "sha256": "48f71328bced69dea5d899a258a7d3e67462ab1c42fe48fd0c14de229c523dc3"
+  },
+  "gatherchill/DownloadLinkUpdate/1.0.0.23": {
+    "checked": "2027-01-01",
+    "sha256": "d6e57306258a40f65d8e3169909bd5694322d194bdda02858ba55b8244d08e0b"
   },
   "gearsetreminder/DownloadLinkInstall/1.0.0.4": {
     "checked": "2026-12-31",
@@ -755,6 +767,10 @@
     "checked": "2026-12-31",
     "sha256": "64a8b443b8424b7d59ac81a43dd5844ec702d5e9406c3847b90939e1f1136d27"
   },
+  "rotationsolver/DownloadLinkTesting/7.5.8.37": {
+    "checked": "2027-01-01",
+    "sha256": "2c384356917f23ceed28ee8214bbef6a71a8f4b4a99dbc552a950261ad8fdb34"
+  },
   "rotationsolver/DownloadLinkUpdate/7.5.8.36": {
     "checked": "2026-12-31",
     "sha256": "d6fdec09c73e5ccf09e1400e2c6803bbfe46fcabb57cf48631ec2f7c25a6c4f8"
@@ -951,9 +967,21 @@
     "checked": "2026-12-31",
     "sha256": "c674306fe82e3fac7b0bf8cbe590312d46d03b193619ebb1a64f2245381073fa"
   },
+  "wahtools/DownloadLinkInstall/20.0.0.133": {
+    "checked": "2027-01-01",
+    "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
+  },
+  "wahtools/DownloadLinkTesting/20.0.0.133": {
+    "checked": "2027-01-01",
+    "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
+  },
   "wahtools/DownloadLinkUpdate/20.0.0.132": {
     "checked": "2026-12-31",
     "sha256": "c674306fe82e3fac7b0bf8cbe590312d46d03b193619ebb1a64f2245381073fa"
+  },
+  "wahtools/DownloadLinkUpdate/20.0.0.133": {
+    "checked": "2027-01-01",
+    "sha256": "ffc6235a7472f530402b07dea7ec2897565b02419fd7b46e17797165f765cce8"
   },
   "wahventory/DownloadLinkInstall/20.0.0.12": {
     "checked": "2026-12-31",
