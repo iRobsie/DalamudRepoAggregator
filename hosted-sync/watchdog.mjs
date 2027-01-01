@@ -19,11 +19,35 @@ async function github(path, method = "GET") {
   return response.json();
 }
 
+// Keep the Actions review alert while distinguishing it from a failed publication.
+async function publishedWithHolds(api, run) {
+  if (run.conclusion !== "failure" || !Number.isSafeInteger(run.id)) return false;
+  const { jobs, total_count } = await api("runs/" + run.id + "/jobs?filter=latest");
+  if (total_count !== 1 || jobs.length !== 1 || jobs[0].conclusion !== "failure") return false;
+  const steps = jobs[0].steps ?? [];
+  const failures = steps.filter(step => step.conclusion === "failure");
+  const published = failures.length === 1 && failures[0].name === "Published with pending plugin approvals"
+    && ["Manage and synchronize", "Publish changed index and registry", "Queue new plugins for human approval"]
+      .every(name => steps.some(step => step.name === name && step.conclusion === "success"));
+  if (published) console.log("Index synchronized with approvals pending " + run.html_url);
+  return published;
+}
+
 export async function watchdog(api = github, wait = sleep, now = Date.now, observedId = null) {
   const workflow = "workflows/sync.yml/";
   const { workflow_runs: runs } = await api(workflow + "runs?branch=main&per_page=100");
   const minute = 60000;
   const age = date => (now() - Date.parse(date)) / minute;
+  const checked = new Set();
+  async function recentPublication(list) {
+    for (const run of list) {
+      if (age(run.updated_at) <= 30 && !checked.has(run.id)) {
+        checked.add(run.id);
+        if (await publishedWithHolds(api, run)) return true;
+      }
+    }
+    return false;
+  }
   const success = runs.find(run => run.conclusion === "success" && age(run.updated_at) <= 30);
   if (success && process.env.EXERCISE !== "true") {
     console.log("Healthy. Last successful sync " + success.html_url + " at " + success.updated_at);
@@ -31,6 +55,7 @@ export async function watchdog(api = github, wait = sleep, now = Date.now, obser
   }
 
   if (process.env.EXERCISE !== "true") {
+    if (await recentPublication(runs)) return "healthy";
     // A delayed or incomplete workflow listing is not evidence of an outage.
     await wait(10000);
     const recent = await api("runs?branch=main&status=success&per_page=100");
@@ -50,6 +75,7 @@ export async function watchdog(api = github, wait = sleep, now = Date.now, obser
     if (refreshed.workflow_runs.some(run => run.conclusion === "success" && age(run.updated_at) <= 30)) {
       return "healthy";
     }
+    if (await recentPublication(refreshed.workflow_runs)) return "healthy";
     runs.unshift(...refreshed.workflow_runs);
   }
 
@@ -70,6 +96,7 @@ export async function watchdog(api = github, wait = sleep, now = Date.now, obser
       console.log("Verified successful sync " + run.html_url);
       return "recovered";
     }
+    if (await publishedWithHolds(api, run)) return "healthy";
     if (active && observedId === null) {
       // Recheck for a concurrent success before making one recovery attempt.
       return watchdog(api, wait, now, id);

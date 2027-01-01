@@ -10,7 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from aggregate import encode, load_approvals, sync
 from approval_queue import BOT, branch, enqueue, proposal
-from test_aggregator import ONE, Responses, entry, registry
+from test_aggregator import ONE, TWO, Responses, entry, registry
 
 
 def candidate(version="1.0"):
@@ -96,6 +96,14 @@ class QueueTests(unittest.TestCase):
                 self.assertEqual((result["unique"], result["source_reviews"]), (1, 0))
                 self.assertEqual(json.loads(queue.read_bytes()), {})
                 changed = dict(candidate(), DownloadLinkInstall="https://example.org/unexpected.zip")
-                result = sync(root, registry(ONE), Responses(**{ONE: [changed]}))
-                self.assertEqual(result["source_reviews"], 1)
+                audit = root / "audit.txt"
+                with patch.dict(os.environ, {"SOURCE_CHECK_OUTPUT": str(audit)}):
+                    result = sync(root, registry(ONE), Responses(**{ONE: [changed]}))
+                    self.assertEqual(result["source_reviews"], 1)
+                    self.assertEqual(audit.read_text(), "source_reviews=1\napproval_only=true\n")
+                    audit.write_text("")
+                    mixed = Responses(**{ONE: [changed], TWO: ValueError("unavailable")})
+                    result = sync(root, registry(ONE, TWO), mixed)
+                    self.assertEqual(result["source_reviews"], 2)
+                    self.assertNotIn("approval_only", audit.read_text())
                 self.assertEqual(json.loads(queue.read_bytes()), {})

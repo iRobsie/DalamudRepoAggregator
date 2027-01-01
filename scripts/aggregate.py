@@ -752,13 +752,14 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
         anchors.setdefault(name, [url, fingerprint(entry)])
     original_registry = registry
     registry = copy.deepcopy(registry)
+    approval_reviews = []
     movable = previous
     if approvals is not None:
         movable = {}
         for name, pair in previous.items():
             targets = announced_feeds(pair[1])
             if targets and approvals.get(name, {}).get("source") not in targets:
-                review.append(f"{name}: source migration requires approval")
+                approval_reviews.append(f"{name}: source migration requires approval")
             else:
                 movable[name] = pair
     moves = migrate_sources(registry, movable, entries, snapshots, fresh, client, today, counts)
@@ -767,7 +768,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     queue = os.getenv("APPROVAL_QUEUE") if not dry_run else None
     pending = {} if queue else None
     if approvals is not None:
-        filter_approved(chosen, previous, approvals, review, pending=pending, fresh=fresh, anchors=anchors)
+        filter_approved(chosen, previous, approvals, approval_reviews, pending=pending, fresh=fresh, anchors=anchors)
+        review.extend(approval_reviews)
     pins = {key.lower(): url for key, url in registry["overrides"].items()}
     for item in registry["repositories"]:
         if item["url"] in enabled:
@@ -824,6 +826,8 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     if os.getenv("SOURCE_CHECK_OUTPUT"):
         with open(os.environ["SOURCE_CHECK_OUTPUT"], "a", encoding="utf-8") as stream:
             stream.write(f"source_reviews={len(review)}\n")
+            if report["published"] and approval_reviews and len(approval_reviews) == len(review) and not failed:
+                stream.write("approval_only=true\n")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:

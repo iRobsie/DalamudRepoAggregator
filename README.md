@@ -100,7 +100,11 @@ independently at 11, 26, 41 and 56. GitHub may delay or skip scheduled runs.
 Before automatic recovery the watchdog rechecks repository-wide successes and
 workflow-specific successes and refreshes active runs.
 The watchdog checks successful main syncs, including runs with no changes.
-After 30 minutes without success it monitors an active run or dispatches one
+An approval-only alert still fails the sync for GitHub notifications. The watchdog
+counts it as a completed publication only when synchronization, publication and
+queue processing succeeded and the sole failure is the dedicated approval step.
+This also applies to a running sync or a recovery that finishes with a hold.
+After 30 minutes without a confirmed publication it monitors an active run or dispatches one
 recovery with the workflow token. An unsuccessful recovery fails the watchdog
 run. Enable GitHub Actions failure notifications to receive alerts. A total
 Actions outage prevents both recovery and notification until service resumes.

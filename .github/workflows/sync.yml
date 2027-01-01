@@ -109,6 +109,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/approval_queue.py
+      - name: Published with pending plugin approvals
+        if: steps.sync.outputs.approval_only == 'true'
+        run: |
+          echo "::error::Index synchronized. Review held plugin changes in the synchronization summary."
+          exit 1
       - name: Check plugin sources
         if: inputs.operation != 'discover' && (!inputs.dry_run || inputs.operation == 'sync' || inputs.operation == 'validate')
         env:
