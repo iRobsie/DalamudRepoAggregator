@@ -92,7 +92,7 @@ jobs:
         env:
           PUSH_TOKEN: ${{ github.token }}
         run: |
-          git add -- repositories.json pluginmaster.json .github/publication-state.json.gz
+          git add -- repositories.json pluginmaster.json .github/publication-state.json.gz .github/approval-alerts.json
           if git diff --cached --quiet; then
             echo 'Publication unchanged.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -115,7 +115,7 @@ jobs:
           echo "::error::Index synchronized. Review held plugin changes in the synchronization summary."
           exit 1
       - name: Check plugin sources
-        if: inputs.operation != 'discover' && (!inputs.dry_run || inputs.operation == 'sync' || inputs.operation == 'validate')
+        if: steps.sync.outputs.approval_unchanged != 'true' && inputs.operation != 'discover' && (!inputs.dry_run || inputs.operation == 'sync' || inputs.operation == 'validate')
         env:
           REVIEWS: ${{ steps.sync.outputs.source_reviews }}
         run: |

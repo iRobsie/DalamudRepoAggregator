@@ -531,12 +531,14 @@ def retirement_notice(entry):
         r"new (?:repo(?:sitory)?|feed) (?:url|location))\b", text, re.I))
 
 
-def source_reviews(candidates, chosen, overrides):
+def source_reviews(candidates, chosen, overrides, migration_reviews=None):
     issues = []
     for name in sorted((candidates.keys() | overrides.keys()) - chosen.keys()):
         issues.append(f"{name}: no verified source selected")
     for name, (selected, current) in chosen.items():
-        if retirement_notice(current):
+        if migration_reviews is not None and announced_feeds(current):
+            migration_reviews[name] = (selected, current)
+        elif retirement_notice(current):
             issues.append(f"{name}: selected source announces a move or retirement")
         for url, candidate in candidates[name]:
             if url == selected:
@@ -548,7 +550,7 @@ def source_reviews(candidates, chosen, overrides):
     return issues
 
 
-def select(entries_by_url, registry, previous, *, review=None):
+def select(entries_by_url, registry, previous, *, review=None, migration_reviews=None):
     candidates = defaultdict(list)
     settings = {item["url"]: item for item in registry["repositories"]}
     for url, entries in entries_by_url.items():
@@ -589,7 +591,7 @@ def select(entries_by_url, registry, previous, *, review=None):
         # A version number, display author, or shared hosting domain cannot establish ownership.
         conflicts.append(f"{name}: multiple nonidentical publishers; explicit override required")
     if review is not None:
-        review.extend(source_reviews(candidates, chosen, overrides))
+        review.extend(source_reviews(candidates, chosen, overrides, migration_reviews))
     return chosen, duplicate, conflicts
 
 
@@ -672,7 +674,16 @@ def load_approvals(root):
     return rules
 
 
-def filter_approved(chosen, previous, approvals, review, *, pending=None, fresh=(), anchors=()):
+def approval_signature(source, entry, rule):
+    # Ignore volatile metadata such as counters, timestamps and descriptions.
+    fields = {key: value for key, value in entry.items()
+              if key in ("Author", "AssemblyVersion", "TestingAssemblyVersion",
+                         "DalamudApiLevel", "TestingDalamudApiLevel", "IsTestingExclusive")
+              or key.casefold().startswith("downloadlink")}
+    return hashlib.sha256(encode([source, fields, sorted(announced_feeds(entry)), rule])).hexdigest()
+
+
+def filter_approved(chosen, previous, approvals, review, *, pending=None, fresh=(), anchors=(), alerts=None):
     for name, (source, raw) in list(chosen.items()):
         rule = approvals.get(name)
         if approved_package(rule, source, published_entry(source, raw)):
@@ -683,6 +694,8 @@ def filter_approved(chosen, previous, approvals, review, *, pending=None, fresh=
                 pending[name] = [source, raw]
             del chosen[name]
             continue
+        if alerts is not None:
+            alerts[name + "/package"] = approval_signature(source, raw, rule)
         review.append(f"{name}: plugin, publisher or package path needs approval")
         old = previous.get(name)
         if old and approved_package(rule, *old):
@@ -753,22 +766,27 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
     original_registry = registry
     registry = copy.deepcopy(registry)
     approval_reviews = []
+    alerts = {}
     movable = previous
     if approvals is not None:
         movable = {}
         for name, pair in previous.items():
             targets = announced_feeds(pair[1])
-            if targets and approvals.get(name, {}).get("source") not in targets:
-                approval_reviews.append(f"{name}: source migration requires approval")
-            else:
+            if not targets or approvals.get(name, {}).get("source") in targets:
                 movable[name] = pair
     moves = migrate_sources(registry, movable, entries, snapshots, fresh, client, today, counts)
     enabled = [item["url"] for item in registry["repositories"] if item.get("enabled", True)]
-    chosen, duplicates, conflicts = select(entries, registry, anchors, review=review)
+    migration_reviews = {} if approvals is not None else None
+    chosen, duplicates, conflicts = select(entries, registry, anchors, review=review,
+                                           migration_reviews=migration_reviews)
     queue = os.getenv("APPROVAL_QUEUE") if not dry_run else None
     pending = {} if queue else None
     if approvals is not None:
-        filter_approved(chosen, previous, approvals, approval_reviews, pending=pending, fresh=fresh, anchors=anchors)
+        for name, pair in migration_reviews.items():
+            alerts[name + "/migration"] = approval_signature(*pair, approvals.get(name))
+            approval_reviews.append(f"{name}: source migration requires approval")
+        filter_approved(chosen, previous, approvals, approval_reviews, pending=pending,
+                        fresh=fresh, anchors=anchors, alerts=alerts)
         review.extend(approval_reviews)
     pins = {key.lower(): url for key, url in registry["overrides"].items()}
     for item in registry["repositories"]:
@@ -819,15 +837,27 @@ def sync(root, registry, client, workers=12, today=None, approve=False, dry_run=
             original_registry.update(registry)
             atomic(root / "repositories.json", (json.dumps(registry, indent=2) + "\n").encode())
         report["published"] = True
+    repeated = False
     if queue and report["published"]:
         atomic(Path(queue), encode(pending))
+        alert_path = root / ".github" / "approval-alerts.json"
+        prior_alerts = read_json(alert_path, {})
+        changed = sorted(key for key, value in alerts.items() if prior_alerts.get(key) != value)
+        repeated = bool(alerts) and not changed
+        # A failed feed is not evidence that a hold has cleared.
+        if failed or counts["invalid"]:
+            alerts = {**prior_alerts, **alerts}
+        atomic(alert_path, (json.dumps(alerts, indent=2, sort_keys=True) + "\n").encode())
+        report["new_approval_alerts"] = len(changed)
+        for key in changed:
+            print(f"New or changed approval: {key}")
     report["seconds"] = round(time.monotonic()-started, 2)
     print(json.dumps(report, sort_keys=True))
     if os.getenv("SOURCE_CHECK_OUTPUT"):
         with open(os.environ["SOURCE_CHECK_OUTPUT"], "a", encoding="utf-8") as stream:
             stream.write(f"source_reviews={len(review)}\n")
             if report["published"] and approval_reviews and len(approval_reviews) == len(review) and not failed:
-                stream.write("approval_only=true\n")
+                stream.write("approval_unchanged=true\n" if repeated else "approval_only=true\n")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:

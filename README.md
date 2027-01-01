@@ -100,7 +100,12 @@ independently at 11, 26, 41 and 56. GitHub may delay or skip scheduled runs.
 Before automatic recovery the watchdog rechecks repository-wide successes and
 workflow-specific successes and refreshes active runs.
 The watchdog checks successful main syncs, including runs with no changes.
-An approval-only alert still fails the sync for GitHub notifications. The watchdog
+New or changed approval holds fail the sync once for GitHub notifications.
+Unchanged holds stay in the summary and do not fail subsequent runs. The tracked
+.github/approval-alerts.json stores fingerprints of the source, author, versions,
+API levels, channel links, migration targets and approval rule. A clean resolution
+clears the fingerprint so a recurrence can alert again. Download counts and timestamps
+do not trigger alerts. Independent failures still fail the workflow. The watchdog
 counts it as a completed publication only when synchronization, publication and
 queue processing succeeded and the sole failure is the dedicated approval step.
 This also applies to a running sync or a recovery that finishes with a hold.
