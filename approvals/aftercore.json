@@ -1,0 +1,9 @@
+{
+  "aftercore": {
+    "source": "https://raw.githubusercontent.com/AdysonLN/angelsgarden/listing/repo.json",
+    "author": "Adyson",
+    "DownloadLinkInstall": "https://github.com/AdysonLN/Aftercore/releases/download/v{version}/Aftercore.zip",
+    "DownloadLinkUpdate": "https://github.com/AdysonLN/Aftercore/releases/download/v{version}/Aftercore.zip",
+    "DownloadLinkTesting": "https://github.com/AdysonLN/Aftercore/releases/download/v{version}/Aftercore.zip"
+  }
+}

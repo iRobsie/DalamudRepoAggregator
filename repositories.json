@@ -152,6 +152,12 @@
       "include": [
         "Sundouleia"
       ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/AdysonLN/angelsgarden/listing/repo.json",
+      "include": [
+        "Aftercore"
+      ]
     }
   ],
   "overrides": {
