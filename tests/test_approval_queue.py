@@ -48,6 +48,13 @@ class QueueTests(unittest.TestCase):
         self.rows.append(row())
         return {"number": 1}
 
+    def test_plugin_prefixed_release_tag(self):
+        for tag, expected in [("Example-v1.0", "Example-v{version}"), ("Other-v1.0", "Other-v1.0")]:
+            url = "https://github.com/org/repo/releases/download/{}/Example.zip"
+            raw = dict(candidate(), DownloadLinkInstall=url.format(tag))
+            rule = json.loads(proposal("example", ONE, raw)[0])["example"]
+            self.assertEqual(rule["DownloadLinkInstall"], url.format(expected))
+
     def test_no_duplicate_or_rejected_version(self):
         self.assertEqual(enqueue(self.pending, {}, self.request), 1)
         self.assertEqual(enqueue(self.pending, {}, self.request), 0)

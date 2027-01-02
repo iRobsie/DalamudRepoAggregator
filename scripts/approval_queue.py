@@ -56,7 +56,8 @@ def proposal(name, source, raw):
         if "{" in url or "}" in url:
             raise ValueError("unexpected URL template")
         version = re.escape(package_version(entry, field))
-        rule[field] = re.sub(r"(?<=/)([vV]?)" + version + r"(?=/|\.zip$)", r"\g<1>{version}", url)
+        prefix = r"(?<=/)((?:" + re.escape(entry["InternalName"]) + r"-[vV]|[vV]?))"
+        rule[field] = re.sub(prefix + version + r"(?=/|\.zip$)", r"\g<1>{version}", url)
     if not approved_package(rule, source, entry):
         raise ValueError("unsupported download fields")
     content = json.dumps({name: rule}, indent=2) + "\n"
