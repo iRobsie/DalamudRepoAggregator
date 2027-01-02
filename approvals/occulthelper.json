@@ -1,9 +1,0 @@
-{
-  "occulthelper": {
-    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
-    "author": "OhKannaDuh (fork maintained by T3chnicalD3ath)",
-    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/OccultHelper-v{version}/OccultHelper.zip",
-    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/OccultHelper-v{version}/OccultHelper.zip",
-    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/OccultHelper-v{version}/OccultHelper.zip"
-  }
-}

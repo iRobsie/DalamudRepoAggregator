@@ -158,9 +158,6 @@
       "include": [
         "Aftercore"
       ]
-    },
-    {
-      "url": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json"
     }
   ],
   "overrides": {

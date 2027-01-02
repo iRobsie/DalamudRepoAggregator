@@ -1,9 +1,0 @@
-{
-  "pingwatcher": {
-    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
-    "author": "karashiiro (fork maintained by T3chnicalD3ath Inc.)",
-    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/PingWatcher-v{version}/PingWatcher.zip",
-    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/PingWatcher-v{version}/PingWatcher.zip",
-    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/PingWatcher-v{version}/PingWatcher.zip"
-  }
-}

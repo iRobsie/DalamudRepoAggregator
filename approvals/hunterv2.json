@@ -1,9 +1,0 @@
-{
-  "hunterv2": {
-    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
-    "author": "T3chnicalD3ath Inc.",
-    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/HunterV2-v{version}/HunterV2.zip",
-    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/HunterV2-v{version}/HunterV2.zip",
-    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/HunterV2-v{version}/HunterV2.zip"
-  }
-}

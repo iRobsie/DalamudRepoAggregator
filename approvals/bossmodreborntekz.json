@@ -1,9 +1,0 @@
-{
-  "bossmodreborntekz": {
-    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
-    "author": "The Combat Reborn Team (fork maintained by t3knical)",
-    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/BossModRebornTekz-v{version}/BossModRebornTekz.zip",
-    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/BossModRebornTekz-v{version}/BossModRebornTekz.zip",
-    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/BossModRebornTekz-v{version}/BossModRebornTekz.zip"
-  }
-}

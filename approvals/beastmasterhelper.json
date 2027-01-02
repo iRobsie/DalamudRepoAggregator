@@ -1,9 +1,0 @@
-{
-  "beastmasterhelper": {
-    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
-    "author": "Anmi (fork maintained by T3chnicalD3ath Inc.)",
-    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/BeastMasterHelper-v{version}/BeastMasterHelper.zip",
-    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/BeastMasterHelper-v{version}/BeastMasterHelper.zip",
-    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/BeastMasterHelper-v{version}/BeastMasterHelper.zip"
-  }
-}
