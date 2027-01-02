@@ -1,0 +1,9 @@
+{
+  "bardperformancehelper": {
+    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
+    "author": "T3chnicalD3ath Inc.",
+    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/BardPerformanceHelper-v{version}/BardPerformanceHelper.zip",
+    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/BardPerformanceHelper-v{version}/BardPerformanceHelper.zip",
+    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/BardPerformanceHelper-v{version}/BardPerformanceHelper.zip"
+  }
+}

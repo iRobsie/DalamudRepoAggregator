@@ -1,0 +1,9 @@
+{
+  "reactionhelper": {
+    "source": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
+    "author": "T3chnicalD3ath Inc.",
+    "DownloadLinkInstall": "https://github.com/t3knical/DalamudPlugins/releases/download/ReactionHelper-v{version}/ReactionHelper.zip",
+    "DownloadLinkUpdate": "https://github.com/t3knical/DalamudPlugins/releases/download/ReactionHelper-v{version}/ReactionHelper.zip",
+    "DownloadLinkTesting": "https://github.com/t3knical/DalamudPlugins/releases/download/ReactionHelper-v{version}/ReactionHelper.zip"
+  }
+}
